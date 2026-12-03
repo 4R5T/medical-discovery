@@ -13,6 +13,7 @@ const X = JSON.parse(fs.readFileSync(R + "s11_extra.json"));
 const M6 = JSON.parse(fs.readFileSync(R + "m6_population.json"));
 const M7 = JSON.parse(fs.readFileSync(R + "m7_population_forecast.json"));
 const M8 = JSON.parse(fs.readFileSync(R + "m8_recognition.json"));
+const M10 = JSON.parse(fs.readFileSync(R + "m10_leak_summary.json"));
 const OUT = process.argv[2] || "deck.pptx";
 
 const THEME = {
@@ -131,7 +132,7 @@ s.addNotes(`早期数据本身有信息（比常数好），回落是统计规�
 
 // ---------- 4. Finding 2: decomposition
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "发现" });
-s.addText("模型的准主要来自认出药和试验；认不出时证据才开始有用", { placeholder: "title" });
+s.addText("模型的准主要来自认出药和试验；证据的增益取决于它已知多少", { placeholder: "title" });
 const c7 = (c) => avg(MODELS.map((m) => (c === "abspop" ? M8.cells[m].blind_nodata_abspop : M7.cells[m][c]) * 100));
 const conds = [
   ["什么都不给", c7("blind_nodata_nopop")],
@@ -157,9 +158,11 @@ T(s, "会被认出", { x: 8.7, y: 1.65, w: 4, h: 0.4, fontSize: 15, bold: true, 
 T(s, `药名遮蔽后，模型仍能从试验描述里认出 ${pr(rf)} 的药物；改写成抽象人群属性，也还有 ${pr(ra)}。回顾性的“准”大量来自认出试验。`, { x: 8.7, y: 2.05, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
 T(s, "已知身份时", { x: 8.7, y: 3.45, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
 T(s, `加入早期数据，误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点，置信区间都含 0。扰动实验显示模型会处理样本量（与贝叶斯相关 0.62–0.72）。`, { x: 8.7, y: 3.85, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
-T(s, "认不出时", { x: 8.7, y: 5.25, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
-T(s, `“抽象人群 + 早期数据”比贝叶斯准 ${pp(Math.min(...un))}–${pp(Math.max(...un))} 个百分点，早期数据带来 +${pp(Math.min(...ug))} 到 +${pp(Math.max(...ug))}：证据被记忆盖住，而不是没用。`, { x: 8.7, y: 5.65, w: 4, h: 1.2, fontSize: 13, color: C.text1, valign: "top" });
-s.addNotes("全场最重要的一页。信息越接近“这是哪项试验”，误差越低；但认出试验不是推理。认不出时，人群推理加早期证据才比贝叶斯好。");
+const S19 = JSON.parse(fs.readFileSync(R + "s19_review_checks.json"));
+const sb = MODELS.map((m) => S19.statistical_transport_baseline.models[m].llm_minus_stat[0] * 100);
+T(s, "不给身份时", { x: 8.7, y: 5.25, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
+T(s, `在探针未检出识别的配对上，“抽象人群 + 早期数据”比贝叶斯准，也比用同样人群类别的统计模型准 ${pp(Math.min(...sb))}–${pp(Math.max(...sb))} 个百分点。`, { x: 8.7, y: 5.65, w: 4, h: 1.2, fontSize: 13, color: C.text1, valign: "top" });
+s.addNotes("全场最重要的一页。信息越接近“这是哪项试验”，误差越低；但认出试验不是推理。早期数据单独有信息，已知身份时检测不到增益；“认不出时证据更有用”经直接交互检验不成立，未写入结论。");
 
 // ---------- 5. Conclusion
 pres.addSection({ title: "结论" });
@@ -168,8 +171,8 @@ s.addText("公开历史试验测不出“AI 从证据中发现”；需要模型
 const P = fs.readFileSync(R + "m5_predictions.tsv", "utf8").trim().split("\n");
 const nP = P.length - 1;
 const cols = [
-  ["结论", "公开历史试验里，模型的准主要来自认出药和试验，后续试验又大多换了人群；证据只在模型认不出时才有贡献。这套数据测不出发现能力，但指向了下一个问题：跨人群迁移。"],
-  ["已经做了", `前瞻预测登记：${nP} 对“早期单元→尚未出结果的单药后续试验”（多数 2027–2028 完成），贝叶斯与 3 个模型的预测已存档并用 git 提交时间做时间戳。`],
+  ["结论", "公开历史试验里，模型的准主要来自认出药和试验，后续试验又大多换了人群；已知身份时早期证据测不出增益。这套数据测不出发现能力，但指向了下一个问题：跨人群迁移。"],
+  ["已经做了", `前瞻预测登记：${nP} 对“早期单元→尚未出结果的单药后续试验”（多数 2027–2028 完成），其中 ${M10.clean_pairs} 对经探针未见已发表结果；贝叶斯与 3 个模型的预测（含因子条件）已存档，git 提交做时间戳。`],
   ["想请老师判断", "① 用院内数据检验“跨人群迁移”：在模型没见过的本院亚人群上预测疗效，可行吗（病种、年份、IRB）；② 后期缓解率作“证实”标准是否站得住；③ 愿否定期给出专家预测作人类基线。"],
 ];
 const big = [[`${pr(rf)}`, "药名遮蔽后仍能认出药物的试验比例"], [`${nP}`, "对已登记的前瞻预测"], ["3", "件事想请老师判断"]];

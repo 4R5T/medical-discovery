@@ -33,6 +33,32 @@ def corr(a, b):
     return float(np.corrcoef(a, b)[0, 1])
 
 
+def _resid(y, x):
+    X = np.c_[np.ones(len(x)), x]
+    return y - X @ np.linalg.lstsq(X, y, rcond=None)[0]
+
+
+def partial_beyond_bayes(g: pd.DataFrame) -> dict:
+    """Partial correlation of later ORR with the forecast controlling for the Bayes estimate, and R^2 gain.
+    (Change-score correlations share the early raw / Bayes term and are inflated; this is the clean test.)"""
+    def pc(d):
+        return float(np.corrcoef(_resid(d.later.values, d.shr.values), _resid(d.pred.values, d.shr.values))[0, 1])
+
+    def r2(d, cols):
+        X = np.c_[np.ones(len(d)), d[cols].values]
+        y = d.later.values
+        b = np.linalg.lstsq(X, y, rcond=None)[0]
+        return float(1 - ((y - X @ b) ** 2).sum() / ((y - y.mean()) ** 2).sum())
+
+    drugs = g.drug.unique()
+    bs = []
+    for _ in range(1000):
+        s = pd.concat([g[g.drug == x] for x in RNG.choice(drugs, len(drugs))])
+        bs.append(pc(s))
+    return {"partial_corr": [round(pc(g), 3), round(float(np.percentile(bs, 2.5)), 3), round(float(np.percentile(bs, 97.5)), 3)],
+            "r2_bayes": round(r2(g, ["shr"]), 3), "r2_bayes_plus_forecast": round(r2(g, ["shr", "pred"]), 3)}
+
+
 def summarise(g: pd.DataFrame) -> dict:
     cm, cb = corr(g.model_delta, g.actual_delta), corr(g.bayes_delta, g.actual_delta)
     drugs = g.drug.unique()
@@ -62,8 +88,9 @@ def main() -> None:
         u = Di.loc[t["unit_id"]]
         al = {norm_name(a) for a in str(u.aliases).split("|")} | {u.drug}
         recog[(t["later_nct"], t["model"])] = mentions_drug(str(p.get("drug_guess", "")), al) or t["later_nct"] in str(p.get("nct_guess", "")).upper()
-    F = pd.DataFrame([{"unit_id": t["unit_id"], "later_nct": t["later_nct"], "model": t["model"], "pred": max(0.0, float(p.get("predicted_orr_pct", np.nan)) / 100)}
-                      for t, p in _results("m8f") if t["cond"] == "blind_data_abspop"])
+    FA = pd.DataFrame([{"unit_id": t["unit_id"], "later_nct": t["later_nct"], "model": t["model"], "cond": t["cond"], "pred": max(0.0, float(p.get("predicted_orr_pct", np.nan)) / 100)}
+                       for t, p in _results("m8f")])
+    F = FA[FA.cond == "blind_data_abspop"]
     out = {"condition": "identity hidden + abstract later population + early data", "models": {}}
     for m in MODELS:
         g = F[F.model == m].merge(P, on=["unit_id", "later_nct"])
@@ -72,7 +99,12 @@ def main() -> None:
         u = g[~g.recognised]
         by_rel = {r: {"n": int(len(x)), "actual_delta": round(float(x.actual_delta.mean()), 4), "model_delta": round(float(x.model_delta.mean()), 4),
                       "bayes_delta": round(float(x.bayes_delta.mean()), 4)} for r, x in u.groupby("relation") if len(x) >= 6}
-        out["models"][m] = {"all": summarise(g), "unrecognised": summarise(u), "unrecognised_by_relation": by_rel}
+        g2 = FA[(FA.model == m) & (FA.cond == "blind_nodata_abspop")].merge(P, on=["unit_id", "later_nct"])
+        g2["recognised"] = [recog.get((l, m), False) for l in g2.later_nct]
+        for d_ in (u, g2):
+            d_["later"] = d_.lr / d_.ln
+        out["models"][m] = {"all": summarise(g), "unrecognised": summarise(u), "unrecognised_by_relation": by_rel,
+                            "beyond_bayes_unrecognised": {"abstract_pop_plus_data": partial_beyond_bayes(u), "abstract_pop_only": partial_beyond_bayes(g2[~g2.recognised])}}
     (ROOT / "report/s17_transport.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=1))
 

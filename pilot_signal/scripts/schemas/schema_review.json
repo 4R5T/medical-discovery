@@ -1,0 +1,40 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "issues"
+ ],
+ "properties": {
+  "issues": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "severity",
+     "claim",
+     "problem",
+     "evidence_or_check",
+     "fix"
+    ],
+    "properties": {
+     "severity": {
+      "type": "string"
+     },
+     "claim": {
+      "type": "string"
+     },
+     "problem": {
+      "type": "string"
+     },
+     "evidence_or_check": {
+      "type": "string"
+     },
+     "fix": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

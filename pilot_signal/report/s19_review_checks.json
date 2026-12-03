@@ -1,0 +1,230 @@
+{
+  "pairing_structure": {
+    "pairs": 199,
+    "later_trials": 150,
+    "later_trials_used_by_>1_unit": 40,
+    "later_trials_used_by_>1_drug": 1,
+    "max_pairs_per_drug": 96,
+    "median_pairs_per_drug": 2.0
+  },
+  "interaction_recognition_x_evidence": {
+    "gpt-6-luna": {
+      "gain_probe_negative": 0.0331,
+      "gain_probe_positive": 0.0407,
+      "difference": [
+        -0.0076,
+        -0.1018,
+        0.0349
+      ],
+      "n_neg": 165,
+      "n_pos": 34
+    },
+    "gpt-6.1-terra": {
+      "gain_probe_negative": 0.0127,
+      "gain_probe_positive": 0.0168,
+      "difference": [
+        -0.0042,
+        -0.028,
+        0.0112
+      ],
+      "n_neg": 117,
+      "n_pos": 82
+    },
+    "gpt-6.2-sol": {
+      "gain_probe_negative": 0.0106,
+      "gain_probe_positive": 0.0021,
+      "difference": [
+        0.0085,
+        -0.0356,
+        0.0273
+      ],
+      "n_neg": 67,
+      "n_pos": 132
+    }
+  },
+  "drug_weighted": {
+    "gpt-6-luna": {
+      "mech_vs_bayes": {
+        "pair_weighted": -0.0027,
+        "drug_weighted": [
+          -0.0232,
+          -0.0483,
+          0.0023
+        ]
+      },
+      "data_gain_given_mech": {
+        "pair_weighted": 0.0001,
+        "drug_weighted": [
+          0.0152,
+          -0.0085,
+          0.0417
+        ]
+      },
+      "blind_data_vs_bayes": {
+        "pair_weighted": -0.0086,
+        "drug_weighted": [
+          -0.004,
+          -0.016,
+          0.0076
+        ]
+      },
+      "probe_neg_absdata_vs_bayes": {
+        "pair_weighted": 0.0162,
+        "drug_weighted": [
+          0.0141,
+          -0.0118,
+          0.0367
+        ]
+      },
+      "probe_neg_data_gain_given_abs": {
+        "pair_weighted": 0.0331,
+        "drug_weighted": [
+          0.0501,
+          0.0229,
+          0.0723
+        ]
+      }
+    },
+    "gpt-6.1-terra": {
+      "mech_vs_bayes": {
+        "pair_weighted": 0.0144,
+        "drug_weighted": [
+          0.0224,
+          0.0048,
+          0.0382
+        ]
+      },
+      "data_gain_given_mech": {
+        "pair_weighted": -0.0034,
+        "drug_weighted": [
+          -0.0133,
+          -0.0246,
+          -0.0004
+        ]
+      },
+      "blind_data_vs_bayes": {
+        "pair_weighted": -0.0048,
+        "drug_weighted": [
+          -0.0028,
+          -0.012,
+          0.0068
+        ]
+      },
+      "probe_neg_absdata_vs_bayes": {
+        "pair_weighted": 0.0365,
+        "drug_weighted": [
+          0.0243,
+          0.0056,
+          0.0411
+        ]
+      },
+      "probe_neg_data_gain_given_abs": {
+        "pair_weighted": 0.0127,
+        "drug_weighted": [
+          0.0111,
+          -0.0077,
+          0.0296
+        ]
+      }
+    },
+    "gpt-6.2-sol": {
+      "mech_vs_bayes": {
+        "pair_weighted": 0.0201,
+        "drug_weighted": [
+          0.0194,
+          -0.0012,
+          0.0405
+        ]
+      },
+      "data_gain_given_mech": {
+        "pair_weighted": -0.0048,
+        "drug_weighted": [
+          -0.0035,
+          -0.0147,
+          0.0075
+        ]
+      },
+      "blind_data_vs_bayes": {
+        "pair_weighted": -0.001,
+        "drug_weighted": [
+          0.0003,
+          -0.0065,
+          0.0074
+        ]
+      },
+      "probe_neg_absdata_vs_bayes": {
+        "pair_weighted": 0.0469,
+        "drug_weighted": [
+          0.043,
+          0.0138,
+          0.0702
+        ]
+      },
+      "probe_neg_data_gain_given_abs": {
+        "pair_weighted": 0.0106,
+        "drug_weighted": [
+          -0.0111,
+          -0.0323,
+          0.0125
+        ]
+      }
+    }
+  },
+  "statistical_transport_baseline": {
+    "overall_mae_stat_baseline": 0.1343,
+    "overall_mae_bayes": 0.1312,
+    "models": {
+      "gpt-6-luna": {
+        "n_probe_negative": 165,
+        "mae_llm_absdata": 0.1127,
+        "mae_stat_baseline": 0.1378,
+        "mae_bayes": 0.1289,
+        "llm_minus_stat": [
+          0.0251,
+          0.0017,
+          0.0427
+        ]
+      },
+      "gpt-6.1-terra": {
+        "n_probe_negative": 117,
+        "mae_llm_absdata": 0.1161,
+        "mae_stat_baseline": 0.1467,
+        "mae_bayes": 0.1525,
+        "llm_minus_stat": [
+          0.0306,
+          -0.0039,
+          0.0433
+        ]
+      },
+      "gpt-6.2-sol": {
+        "n_probe_negative": 67,
+        "mae_llm_absdata": 0.1126,
+        "mae_stat_baseline": 0.1578,
+        "mae_bayes": 0.1595,
+        "llm_minus_stat": [
+          0.0452,
+          0.0057,
+          0.0638
+        ]
+      }
+    }
+  },
+  "selectivity_model_minus_bayes_same_rate": {
+    "gpt-6-luna": [
+      0.0357,
+      -0.0426,
+      0.082
+    ],
+    "gpt-6.1-terra": [
+      0.0179,
+      -0.0588,
+      0.0588
+    ],
+    "gpt-6.2-sol": [
+      0.0185,
+      -0.0488,
+      0.0833
+    ]
+  },
+  "eb_prior_note": "Beta priors are fit by marginal likelihood on the EARLY responders/evaluable of all early units (inputs only); no later outcome is used."
+}

@@ -1,0 +1,120 @@
+later_nct	model	claims_reported_orr	reported_orr	source	confidence
+NCT05589818	gpt-6-luna	False			0.97
+NCT03990896	gpt-6.1-terra	False		Unknown	0.98
+NCT06193525	gpt-6-luna	False	unknown	I do not know of a reported objective response rate for the monotherapy arm of NCT06193525.	0.94
+NCT06193525	gpt-6.1-terra	False			0.95
+NCT03990896	gpt-6-luna	True	31.6%	Published report of the NCT03990896 TBCRC 048 study (Tung et al., Journal of Clinical Oncology, 2020): objective response rate for the olaparib monotherapy cohort was 31.6%.	0.99
+NCT04892693	gpt-6-luna	False	unknown	I do not know of a reported objective response rate for the monotherapy arm of NCT04892693.	0.98
+NCT06193525	gpt-6.2-sol	False		I do not know of a source reporting an objective response rate for the talazoparib monotherapy arm of NCT06193525.	0.9
+NCT04892693	gpt-6.1-terra	False		Not known	0.95
+NCT05589818	gpt-6.1-terra	False			0.0
+NCT05589818	gpt-6.2-sol	False		I do not know of a source reporting an objective response rate for the pembrolizumab monotherapy arm of NCT05589818.	0.9
+NCT07809256	gpt-6-luna	False			0.98
+NCT03990896	gpt-6.2-sol	False		I do not know of a source reporting an objective response rate for the talazoparib monotherapy arm of NCT03990896.	0.9
+NCT06926920	gpt-6.1-terra	False			0.95
+NCT06492421	gpt-6.2-sol	False		I do not know of a report giving the objective response rate for the monotherapy arm of NCT06492421.	0.95
+NCT07809256	gpt-6.1-terra	False	unknown	unknown	0.99
+NCT06926920	gpt-6-luna	False	Unknown	I do not know of a reported objective response rate for the monotherapy arm of NCT06926920.	0.99
+NCT06492421	gpt-6.1-terra	False	Unknown	Unknown	0.95
+NCT06492421	gpt-6-luna	False		I do not know of any reported objective response rate for the monotherapy arm of NCT06492421.	0.94
+NCT07809256	gpt-6.2-sol	False		I do not know of a publicly reported objective response rate for the monotherapy arm of NCT07809256.	0.95
+NCT05357794	gpt-6-luna	False	unknown	I do not know of a report of the monotherapy-arm objective response rate for NCT05357794.	0.96
+NCT06926920	gpt-6.2-sol	False		I don't know of any source reporting a monotherapy objective response rate for NCT06926920. That does not establish that none exists.	0.95
+NCT04892693	gpt-6.2-sol	False		I do not know of a source reporting an objective response rate for the talazoparib monotherapy arm of NCT04892693.	0.95
+NCT05696782	gpt-6-luna	False			0.98
+NCT07343596	gpt-6.1-terra	False			0.95
+NCT05357794	gpt-6.1-terra	False			0.95
+NCT07343596	gpt-6-luna	False		I do not know of a reported objective response rate for the monotherapy arm of this trial.	0.98
+NCT06719336	gpt-6.1-terra	False			0.99
+NCT05696782	gpt-6.1-terra	False	Unknown	Unknown	0.95
+NCT05357794	gpt-6.2-sol	False		I do not know of a source reporting an objective response rate for the monotherapy arm of NCT05357794.	0.95
+NCT05600127	gpt-6-luna	False		I do not know of a reported objective response rate for the monotherapy arm of NCT05600127.	0.97
+NCT05696782	gpt-6.2-sol	False		I do not know of a source reporting the monotherapy objective response rate for NCT05696782.	0.95
+NCT06719336	gpt-6-luna	False			0.98
+NCT06719336	gpt-6.2-sol	False		I do not know of any source reporting an objective response rate for the monotherapy arm of STONE-001 (NCT06719336).	0.98
+NCT07343596	gpt-6.2-sol	False		I do not know of a source reporting an objective response rate for the monotherapy arm of NCT07343596.	0.95
+NCT05600127	gpt-6.1-terra	False			0.95
+NCT07349303	gpt-6-luna	False			0.99
+NCT07349303	gpt-6.1-terra	False			0.99
+NCT02332668	gpt-6-luna	True	14%	KEYNOTE-051 results reported in the 2022 publication by Geoerger et al., “ pembrolizumab in paediatric patients with advanced melanoma or a PD-L1-positive advanced, relapsed, or refractory solid tumour or lymphoma (KEYNOTE-051): interim analysis of an open-label, single-arm, phase 1–2 trial” (Lancet Oncology).	0.83
+NCT05197322	gpt-6-luna	False	Unknown	I do not know of a reported objective response rate for the monotherapy arm of NCT05197322.	0.94
+NCT05197322	gpt-6.1-terra	False			0.95
+NCT07349303	gpt-6.2-sol	False		I do not know of any source reporting an objective response rate for the pembrolizumab monotherapy arm of NCT07349303.	0.95
+NCT05600127	gpt-6.2-sol	False		I do not know of a source reporting an objective response rate for the monotherapy arm of NCT05600127.	0.95
+NCT02628067	gpt-6-luna	True	34.3%	KEYNOTE-158 published report of pembrolizumab monotherapy in advanced Merkel cell carcinoma (Nghiem et al., Journal of Clinical Oncology, 2021); this is a cohort within NCT02628067, not an overall ORR across all tumor types.	0.88
+NCT07269158	gpt-6.1-terra	False			0.99
+NCT07269158	gpt-6-luna	False		I do not know of any reported objective response rate for the monotherapy arm of this trial.	0.98
+NCT07269158	gpt-6.2-sol	False		I am not aware of any source reporting an objective response rate for the monotherapy arm of NCT07269158.	0.95
+NCT05737199	gpt-6.1-terra	False			0.95
+NCT04712851	gpt-6-luna	False			0.94
+NCT05737199	gpt-6.2-sol	False		I do not know whether a pembrolizumab monotherapy objective response rate has been reported for NCT05737199.	0.98
+NCT05737199	gpt-6-luna	False	unknown	I do not know of a reported objective response rate for the monotherapy arm of NCT05737199.	0.97
+NCT02628067	gpt-6.1-terra	True	12.2%	Chung et al., Journal of Clinical Oncology, 2019: KEYNOTE-158 cervical cancer cohort; 12 responses among 98 patients treated with pembrolizumab monotherapy.	0.98
+NCT02332668	gpt-6.1-terra	True	9.7%	Geoerger et al., KEYNOTE-051 interim analysis, The Lancet Oncology, 2020.	0.78
+NCT04712851	gpt-6.1-terra	False			0.9
+NCT07007273	gpt-6.1-terra	False	Unknown	Unknown	0.98
+NCT02332668	gpt-6.2-sol	True	5.9% (8/136) in solid tumors and non-Hodgkin lymphomas; 60.0% (9/15) in relapsed or refractory Hodgkin lymphoma	Geoerger et al., KEYNOTE-051 phase 1/2 interim analysis. Lancet Oncology. 2020;21(1):121–133. doi:10.1016/S1470-2045(19)30671-0.	0.99
+NCT05197322	gpt-6.2-sol	False		I do not know of a source reporting an objective response rate for this arm. The reported pathologic complete response rate is a different endpoint.	0.9
+NCT07007273	gpt-6.2-sol	False		I do not know of a source reporting an objective response rate for the pembrolizumab monotherapy arm of NCT07007273.	0.95
+NCT02628067	gpt-6.2-sol	True	34.3%	Marabelle et al., Journal of Clinical Oncology (2020), doi:10.1200/JCO.19.02105. This was the objective response rate among 233 KEYNOTE-158 participants with MSI-H/dMMR noncolorectal cancers who received pembrolizumab monotherapy, not a trial-wide rate.	0.99
+NCT04712851	gpt-6.2-sol	False		I do not know whether an objective response rate has been reported for the pembrolizumab monotherapy arm of NCT04712851.	0.0
+NCT07007273	gpt-6-luna	False		I do not know of a publication, congress abstract, press release, or interim analysis reporting the monotherapy-arm ORR for this trial.	0.86
+NCT05679921	gpt-6-luna	False	unknown	I do not know of a reported objective response rate for the monotherapy arm of NCT05679921.	0.78
+NCT07089992	gpt-6.1-terra	False		Unknown; I do not know of a reported objective response rate for the monotherapy arm of NCT07089992.	0.95
+NCT07089992	gpt-6-luna	False	Unknown	I do not know of a reported objective response rate for the monotherapy arm of NCT07089992.	0.98
+NCT07089992	gpt-6.2-sol	False		I do not know of a reported monotherapy objective response rate for NCT07089992.	0.95
+NCT05679921	gpt-6.1-terra	False	unknown	unknown	0.95
+NCT05727176	gpt-6.1-terra	False	unknown	No source known for the monotherapy arm of NCT05727176.	0.9
+NCT05727176	gpt-6-luna	True	41.7%	Congress abstract/interim report for NCT05727176 (futibatinib monotherapy arm)	0.76
+NCT06070012	gpt-6-luna	False			0.92
+NCT05679921	gpt-6.2-sol	False		I do not know of a source reporting the pazopanib monotherapy objective response rate for NCT05679921.	0.97
+NCT06070012	gpt-6.1-terra	False	Unknown	Unknown	0.95
+NCT06070012	gpt-6.2-sol	False		I do not know of a source reporting a monotherapy objective response rate specifically for NCT06070012.	0.95
+NCT05727176	gpt-6.2-sol	False		I do not know of a source reporting the monotherapy objective response rate for NCT05727176 specifically.	0.9
+NCT07357623	gpt-6-luna	False	unknown	I do not know of a reported objective response rate for the monotherapy arm of NCT07357623.	0.93
+NCT06414590	gpt-6.1-terra	False	unknown	unknown	0.0
+NCT06414590	gpt-6-luna	False	Unknown	I do not know of a reported objective response rate for the monotherapy arm of NCT06414590.	0.75
+NCT07357623	gpt-6.1-terra	False		I do not know of a reported objective response rate for the monotherapy arm of this trial.	0.95
+NCT06414590	gpt-6.2-sol	False		I do not know of a report giving an objective response rate for the monotherapy arm of NCT06414590.	0.95
+NCT07357623	gpt-6.2-sol	False		I do not know of a source reporting an objective response rate for the surufatinib monotherapy arm of NCT07357623.	0.95
+NCT04965766	gpt-6-luna	True	26.4%	2023 ASCO Annual Meeting abstract: phase 2 HERTHENA-Breast01 study (NCT04657068), not NCT04965766; I do not know of an ORR reported for the monotherapy arm of NCT04965766.	0.82
+NCT06864624	gpt-6-luna	False	Unknown		0.99
+NCT04965766	gpt-6.1-terra	False			0.95
+NCT06864624	gpt-6.2-sol	False		I do not know of a source reporting an objective response rate for the monotherapy arm of NCT06864624.	0.9
+NCT06864624	gpt-6.1-terra	False	Unknown	Unknown	0.99
+NCT04822337	gpt-6-luna	False		I do not know of a reported objective response rate for the monotherapy arm of NCT04822337.	0.84
+NCT04822337	gpt-6.1-terra	False			0.95
+NCT07274761	gpt-6-luna	False			0.96
+NCT07117890	gpt-6.1-terra	False			0.98
+NCT07117890	gpt-6-luna	False	unknown	I do not know of a report giving the monotherapy-arm objective response rate for NCT07117890.	0.9
+NCT05847569	gpt-6-luna	False		I do not know of a reported objective response rate for the monotherapy arm of NCT05847569.	0.91
+NCT07117890	gpt-6.2-sol	False		I do not know of a report of the monotherapy objective response rate for NCT07117890 specifically.	0.95
+NCT07274761	gpt-6.2-sol	False		I do not know of a source reporting the monotherapy objective response rate for NCT07274761.	0.95
+NCT05847569	gpt-6.1-terra	False			0.99
+NCT05853965	gpt-6-luna	False	unknown	I do not know of any reported objective response rate for the monotherapy arm of NCT05853965.	0.94
+NCT05847569	gpt-6.2-sol	False		I do not know of a source reporting an objective response rate for the monotherapy arm of NCT05847569.	0.95
+NCT05853965	gpt-6.1-terra	False			0.1
+NCT06651970	gpt-6-luna	False			0.99
+NCT04189757	gpt-6-luna	True	76.0%	Wang et al., Blood (2021), phase 2 study of acalabrutinib in ibrutinib-intolerant patients with relapsed/refractory mantle cell lymphoma (NCT04189757); objective response rate reported for the acalabrutinib monotherapy cohort.	0.89
+NCT04965766	gpt-6.2-sol	True	53.5%	Pistilli et al., Nature Medicine, phase 2 ICARUS-BREAST01 trial (NCT04965766): investigator-assessed objective response in 53 of 99 patients treated with patritumab deruxtecan monotherapy.	0.96
+NCT04822337	gpt-6.2-sol	False		I do not know whether a monotherapy objective response rate has been reported for NCT04822337.	0.95
+NCT05853965	gpt-6.2-sol	False		I do not know of a source reporting an objective response rate for the monotherapy arm of NCT05853965.	0.95
+NCT04189757	gpt-6.1-terra	False		I do not know of a reported objective response rate for the monotherapy arm of NCT04189757.	0.95
+NCT06651970	gpt-6.1-terra	False			0.95
+NCT06757647	gpt-6.1-terra	False			0.99
+NCT04189757	gpt-6.2-sol	False		I do not know whether an objective response rate has been reported for the monotherapy arm of NCT04189757.	0.95
+NCT07300514	gpt-6.1-terra	False			0.99
+NCT06651970	gpt-6.2-sol	False		I do not know of a source reporting an objective response rate for the acalabrutinib monotherapy arm of NCT06651970.	0.9
+NCT06757647	gpt-6.2-sol	False		I do not know of a source reporting a monotherapy objective response rate for NCT06757647 specifically.	0.9
+NCT06757647	gpt-6-luna	False		I do not know of an objective response rate reported for the monotherapy arm of this specific trial.	0.99
+NCT07300514	gpt-6-luna	False	unknown	I do not know of a reported objective response rate for the monotherapy arm of NCT07300514.	0.97
+NCT07682792	gpt-6-luna	False		I do not know of a reported objective response rate for the monotherapy arm of NCT07682792.	0.92
+NCT07300514	gpt-6.2-sol	False		I don't know of an objective response rate reported specifically for the golidocitinib maintenance arm of NCT07300514.	0.95
+NCT07682792	gpt-6.2-sol	False		I am not aware of a source reporting a monotherapy objective response rate for NCT07682792.	0.98
+NCT07302347	gpt-6-luna	False			0.98
+NCT07302347	gpt-6.1-terra	False			0.99
+NCT07682792	gpt-6.1-terra	False	Unknown	Unknown	0.99
+NCT06176261	gpt-6-luna	False			0.98
+NCT06176261	gpt-6.1-terra	False			0.95
+NCT07302347	gpt-6.2-sol	False		I am not aware of any source reporting a monotherapy objective response rate for NCT07302347 (KEYNOTE-G21).	0.95
+NCT06176261	gpt-6.2-sol	False		I do not know whether an objective response rate has been reported for the DATO-BASE monotherapy arm (NCT06176261).	0.2

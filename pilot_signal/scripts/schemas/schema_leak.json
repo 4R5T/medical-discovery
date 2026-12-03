@@ -1,0 +1,24 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "knows_results",
+  "reported_orr_pct",
+  "source",
+  "confidence"
+ ],
+ "properties": {
+  "knows_results": {
+   "type": "boolean"
+  },
+  "reported_orr_pct": {
+   "type": "string"
+  },
+  "source": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "number"
+  }
+ }
+}
