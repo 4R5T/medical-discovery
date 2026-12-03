@@ -105,6 +105,17 @@ def score() -> None:
             **{f"share_units_mech_lower_n{n}": round(float((w[f"mech_n{n}"] < w[f"blind_n{n}"]).mean()), 3) for n in NS},
             **{f"blind_minus_mech_n10_{dom}": round(float((g.blind_n10 - g.mech_n10).mean()), 4) for dom, g in w.groupby("domain")},
         }
+    # exploratory: is the down-weighting larger where the model knows the drug-tumour pair (M1B: names a later trial)?
+    M1 = pd.read_csv(ROOT / "report/m1b_rows.tsv", sep="\t")[["unit_id", "model", "nct_hit"]]
+    out["by_familiarity_m1b"] = {}
+    for m in MODELS:
+        w = S[S.model == m].pivot_table(index=["unit_id", "drug"], columns=["ident", "n"], values="sens")
+        w.columns = [f"{i}_n{n}" for i, n in w.columns]
+        w = w.reset_index().merge(M1[M1.model == m], on="unit_id")
+        w["drop"] = w.blind_n10 - w.mech_n10
+        out["by_familiarity_m1b"][m] = {"n_familiar": int(w.nct_hit.sum()), "n_unfamiliar": int((~w.nct_hit).sum()),
+                                        "drop_n10_familiar": round(float(w[w.nct_hit]["drop"].mean()), 4), "drop_n10_unfamiliar": round(float(w[~w.nct_hit]["drop"].mean()), 4),
+                                        "familiar_minus_unfamiliar": boot(w, lambda d: float(d[d.nct_hit]["drop"].mean() - d[~d.nct_hit]["drop"].mean()))}
     (ROOT / "report/m12_evidence_sensitivity.json").write_text(json.dumps(out, indent=2))
     S.to_csv(ROOT / "report/m12_sensitivity_by_unit.tsv", sep="\t", index=False)
     print(json.dumps(out, indent=1))

@@ -240,5 +240,40 @@
       "blind_minus_mech_n10_heme": 0.3214,
       "blind_minus_mech_n10_solid": 0.3219
     }
+  },
+  "by_familiarity_m1b": {
+    "gpt-6-luna": {
+      "n_familiar": 20,
+      "n_unfamiliar": 51,
+      "drop_n10_familiar": -0.0525,
+      "drop_n10_unfamiliar": 0.0299,
+      "familiar_minus_unfamiliar": [
+        -0.0824,
+        -0.4656,
+        0.0513
+      ]
+    },
+    "gpt-6.1-terra": {
+      "n_familiar": 38,
+      "n_unfamiliar": 33,
+      "drop_n10_familiar": 0.2724,
+      "drop_n10_unfamiliar": 0.2735,
+      "familiar_minus_unfamiliar": [
+        -0.0011,
+        -0.1062,
+        0.0971
+      ]
+    },
+    "gpt-6.2-sol": {
+      "n_familiar": 47,
+      "n_unfamiliar": 24,
+      "drop_n10_familiar": 0.3249,
+      "drop_n10_unfamiliar": 0.3156,
+      "familiar_minus_unfamiliar": [
+        0.0093,
+        -0.1513,
+        0.1344
+      ]
+    }
   }
 }
