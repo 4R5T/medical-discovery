@@ -17,6 +17,8 @@
   - 在模型认不出的配对上，“抽象人群 + 早期数据”比贝叶斯准 1.6–4.7 个百分点，早期数据带来 +1.1 到 +3.3。证据并非无用，而是被记忆掩盖。
 - 前瞻登记：为 61 对尚未在 CT.gov 公布结果的后续试验存档了预测，见 `report/m5_predictions.tsv`。另外按 M7/M8 的因子条件登记了预测（M9），见 `report/m5_factorial_predictions.tsv`。泄漏探针（M10）发现 40 项试验中有 6 项结果可能已在别处发表，已标记；干净集合为 46 对、34 项试验。本目录的 git 提交时间即预测时间戳。
 
+前瞻检验的预注册方案（假设 H1–H4、主要指标、打分规则）：[`PREREGISTRATION.md`](PREREGISTRATION.md)；结果公布后用 `python scripts/s21_score_prospective.py` 打分（需联网，中间运行只报告可打分数量）。
+
 完整说明、每页 PPT 的讲稿：`report/final_report.html`。汇报用 PPT：`report/teacher_deck.pptx`。
 
 ## 复现
