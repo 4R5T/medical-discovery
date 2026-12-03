@@ -82,16 +82,26 @@
             0.699
           ],
           "r2_bayes": 0.365,
-          "r2_bayes_plus_forecast": 0.495
+          "r2_bayes_plus_forecast": 0.495,
+          "calibration_slope": [
+            0.852,
+            0.579,
+            1.085
+          ]
         },
         "abstract_pop_only": {
           "partial_corr": [
             0.216,
-            -0.073,
-            0.392
+            -0.032,
+            0.401
           ],
           "r2_bayes": 0.365,
-          "r2_bayes_plus_forecast": 0.395
+          "r2_bayes_plus_forecast": 0.395,
+          "calibration_slope": [
+            0.608,
+            0.243,
+            0.878
+          ]
         }
       }
     },
@@ -103,8 +113,8 @@
         "corr_bayes": 0.352,
         "corr_diff": [
           0.329,
-          0.038,
-          0.585
+          0.021,
+          0.592
         ],
         "n_big_change": 96,
         "direction_model": 0.802,
@@ -117,8 +127,8 @@
         "corr_bayes": 0.418,
         "corr_diff": [
           0.292,
-          0.035,
-          0.524
+          0.047,
+          0.511
         ],
         "n_big_change": 65,
         "direction_model": 0.769,
@@ -166,20 +176,30 @@
         "abstract_pop_plus_data": {
           "partial_corr": [
             0.6,
-            0.32,
-            0.78
+            0.365,
+            0.761
           ],
           "r2_bayes": 0.206,
-          "r2_bayes_plus_forecast": 0.492
+          "r2_bayes_plus_forecast": 0.492,
+          "calibration_slope": [
+            0.883,
+            0.689,
+            1.117
+          ]
         },
         "abstract_pop_only": {
           "partial_corr": [
             0.476,
-            0.304,
-            0.635
+            0.282,
+            0.633
           ],
           "r2_bayes": 0.206,
-          "r2_bayes_plus_forecast": 0.386
+          "r2_bayes_plus_forecast": 0.386,
+          "calibration_slope": [
+            0.928,
+            0.642,
+            1.261
+          ]
         }
       }
     },
@@ -191,8 +211,8 @@
         "corr_bayes": 0.352,
         "corr_diff": [
           0.382,
-          0.059,
-          0.65
+          0.055,
+          0.633
         ],
         "n_big_change": 96,
         "direction_model": 0.833,
@@ -205,8 +225,8 @@
         "corr_bayes": 0.5,
         "corr_diff": [
           0.204,
-          -0.032,
-          0.425
+          -0.039,
+          0.434
         ],
         "n_big_change": 41,
         "direction_model": 0.78,
@@ -248,20 +268,30 @@
         "abstract_pop_plus_data": {
           "partial_corr": [
             0.613,
-            0.343,
-            0.757
+            0.357,
+            0.745
           ],
           "r2_bayes": 0.249,
-          "r2_bayes_plus_forecast": 0.531
+          "r2_bayes_plus_forecast": 0.531,
+          "calibration_slope": [
+            0.933,
+            0.67,
+            1.368
+          ]
         },
         "abstract_pop_only": {
           "partial_corr": [
             0.448,
-            0.28,
-            0.801
+            0.282,
+            0.776
           ],
           "r2_bayes": 0.249,
-          "r2_bayes_plus_forecast": 0.4
+          "r2_bayes_plus_forecast": 0.4,
+          "calibration_slope": [
+            0.761,
+            0.508,
+            1.21
+          ]
         }
       }
     }

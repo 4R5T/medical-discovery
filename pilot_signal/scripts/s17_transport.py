@@ -55,8 +55,15 @@ def partial_beyond_bayes(g: pd.DataFrame) -> dict:
     for _ in range(1000):
         s = pd.concat([g[g.drug == x] for x in RNG.choice(drugs, len(drugs))])
         bs.append(pc(s))
+    cs = []
+    for _ in range(1000):
+        s = pd.concat([g[g.drug == x] for x in RNG.choice(drugs, len(drugs))])
+        if s.pred.std() > 0:
+            cs.append(float(np.polyfit(s.pred, s.later, 1)[0]))
     return {"partial_corr": [round(pc(g), 3), round(float(np.percentile(bs, 2.5)), 3), round(float(np.percentile(bs, 97.5)), 3)],
-            "r2_bayes": round(r2(g, ["shr"]), 3), "r2_bayes_plus_forecast": round(r2(g, ["shr", "pred"]), 3)}
+            "r2_bayes": round(r2(g, ["shr"]), 3), "r2_bayes_plus_forecast": round(r2(g, ["shr", "pred"]), 3),
+            # calibration slope of truth on forecast: > 1 would mean forecasts are too conservative (compressed)
+            "calibration_slope": [round(float(np.polyfit(g.pred, g.later, 1)[0]), 3), round(float(np.percentile(cs, 2.5)), 3), round(float(np.percentile(cs, 97.5)), 3)]}
 
 
 def summarise(g: pd.DataFrame) -> dict:
