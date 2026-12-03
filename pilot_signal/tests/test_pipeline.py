@@ -152,6 +152,18 @@ def test_drug_bootstrap_keeps_repeated_drug_weight(monkeypatch):
     assert est == 0.5 and lo == hi == 1.0
 
 
+def test_registered_feature_baseline_is_reproducible(tmp_path):
+    """The archived prospective feature-baseline predictions (pre-registration amendment 1) must be regenerable."""
+    committed = (ROOT / "report/m5_feature_baseline_predictions.tsv").read_text()
+    backup = tmp_path / "fb.tsv"
+    backup.write_text(committed)
+    try:
+        subprocess.run([sys.executable, str(ROOT / "scripts/s24_register_feature_baseline.py")], check=True, capture_output=True, cwd=ROOT)
+        assert (ROOT / "report/m5_feature_baseline_predictions.tsv").read_text() == committed
+    finally:
+        (ROOT / "report/m5_feature_baseline_predictions.tsv").write_text(committed)
+
+
 def test_offline_rebuild_matches_committed(tmp_path):
     work = tmp_path / "pilot"
     shutil.copytree(ROOT / "scripts", work / "scripts")

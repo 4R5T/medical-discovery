@@ -1,0 +1,42 @@
+{
+  "selection_metric": "drug-weighted LODO MAE (mean of per-drug MAE), as in the pre-registered primary metric",
+  "variant": "ridge_offset_bayes",
+  "alpha": 1000.0,
+  "retrospective_lodo_mae_drug_weighted": 0.144,
+  "retrospective_bayes_mae_drug_weighted": 0.1456,
+  "retrospective_bayes_mae_pair_weighted": 0.1312,
+  "features": [
+    "biomarker_selected",
+    "first_line",
+    "later_line",
+    "relapsed_refractory",
+    "non_metastatic",
+    "shr",
+    "heme",
+    "later_phase3",
+    "log_early_n"
+  ],
+  "n_train_pairs": 199,
+  "n_prospective_pairs": 61,
+  "grid_lodo_mae": {
+    "ridge_all@1": 0.15,
+    "ridge_all@10": 0.1493,
+    "ridge_all@100": 0.1519,
+    "ridge_all@1000": 0.1711,
+    "ridge_all@10000": 0.1801,
+    "ridge_offset_bayes@1": 0.1499,
+    "ridge_offset_bayes@10": 0.1489,
+    "ridge_offset_bayes@100": 0.1444,
+    "ridge_offset_bayes@1000": 0.144,
+    "ridge_offset_bayes@10000": 0.1476
+  },
+  "prospective_feature_prevalence": {
+    "biomarker_selected": 0.574,
+    "first_line": 0.262,
+    "later_line": 0.492,
+    "relapsed_refractory": 0.098,
+    "non_metastatic": 0.328,
+    "heme": 0.164,
+    "later_phase3": 0.082
+  }
+}

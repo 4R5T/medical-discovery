@@ -1,7 +1,8 @@
 """Score the pre-registered prospective forecasts (see PREREGISTRATION.md).
 
 Fetches the registry's later trials from the CT.gov current API, extracts monotherapy ORR with the frozen v4 parser,
-and computes the pre-registered contrasts H1-H4 (drug-weighted MAE, drug bootstrap) when enough pairs are scorable.
+and computes the pre-registered contrasts H1-H4 (drug-weighted MAE, drug bootstrap) when enough pairs are scorable,
+plus the secondary contrasts H5-H6 of amendment 1 (matched identity cue; LLM vs registered feature baseline).
 Interim runs only report counts. `--dry-run-retrospective` scores the same pipeline on retrospective M7/M8 pairs
 (known outcomes) to check the code path.
 Usage: python scripts/s21_score_prospective.py [--final] [--dry-run-retrospective]
@@ -25,6 +26,8 @@ MIN_N, MIN_PAIRS = 10, 25
 RNG = np.random.default_rng(2026)
 HYP = {"H1": ("bayes", "mech_nodata_nopop"), "H2": ("mech_nodata_nopop", "m5_masked"),
        "H3": ("bayes", "blind_data_abspop"), "H4": ("blind_nodata_abspop", "blind_data_abspop")}
+# amendment 1 (2026-12-03, after the retrospective second review, before any prospective outcome): secondary contrasts
+HYP2 = {"H5": ("blind_nodata_nopop", "mech_nodata_nopop"), "H6": ("feature", "blind_data_abspop")}
 
 
 def later_orr(rec: dict, aliases: set, tumor: tuple) -> tuple[int, int] | None:
@@ -46,15 +49,18 @@ def drug_weighted_diff(df: pd.DataFrame, a: str, b: str) -> list[float]:
     return [round(est, 4), round(float(np.percentile(vals, 2.5)), 4), round(float(np.percentile(vals, 97.5)), 4)]
 
 
-def analyse(T: pd.DataFrame) -> dict:
+def analyse(T: pd.DataFrame, hyp: dict = HYP) -> dict:
     out = {}
+    need = {c for ab in hyp.values() for c in ab}
     for m in MODELS:
-        cols = {"bayes": "shrunk_orr", "m5_masked": f"{m}|masked__pred"} | {c: f"{m}|{c}" for c in ("mech_nodata_nopop", "blind_data_abspop", "blind_nodata_abspop")}
+        cols = {"bayes": "shrunk_orr", "m5_masked": f"{m}|masked__pred", "feature": "feature_baseline_pred"} | {
+            c: f"{m}|{c}" for c in ("mech_nodata_nopop", "blind_data_abspop", "blind_nodata_abspop", "blind_nodata_nopop")}
+        cols = {k: v for k, v in cols.items() if k in need}
         df = T.rename(columns={v: k for k, v in cols.items()})
         if not all(k in df.columns for k in cols):
             continue
         df = df.dropna(subset=list(cols) + ["truth"])
-        out[m] = {h: drug_weighted_diff(df, a, b) for h, (a, b) in HYP.items()}
+        out[m] = {h: drug_weighted_diff(df, a, b) for h, (a, b) in hyp.items()}
     return out
 
 
@@ -73,18 +79,22 @@ def main() -> None:
         rows = []
         for m in MODELS:
             g = W[W.model == m].merge(P, on=["unit_id", "later_nct"])
-            rows.append(g.assign(**{f"{m}|{c}": g[c] for c in ("mech_nodata_nopop", "blind_data_abspop", "blind_nodata_abspop")},
-                                 **{f"{m}|masked__pred": g["mech_data_pop"]}, truth=g.lr / g.ln, shrunk_orr=g.shr)
-                        [["unit_id", "later_nct", "drug", "truth", "shrunk_orr", f"{m}|mech_nodata_nopop", f"{m}|blind_data_abspop", f"{m}|blind_nodata_abspop", f"{m}|masked__pred"]])
+            conds = ("mech_nodata_nopop", "blind_data_abspop", "blind_nodata_abspop", "blind_nodata_nopop")
+            rows.append(g.assign(**{f"{m}|{c}": g[c] for c in conds}, **{f"{m}|masked__pred": g["mech_data_pop"]}, truth=g.lr / g.ln, shrunk_orr=g.shr,
+                                 feature_baseline_pred=g.shr)
+                        [["unit_id", "later_nct", "drug", "truth", "shrunk_orr", "feature_baseline_pred"] + [f"{m}|{c}" for c in conds] + [f"{m}|masked__pred"]])
         T = rows[0]
         for r in rows[1:]:
-            T = T.merge(r.drop(columns=["drug", "truth", "shrunk_orr"]), on=["unit_id", "later_nct"])
-        res = {"mode": "dry-run on retrospective pairs (M5 'masked' replaced by M7 mech_data_pop)", "pairs": int(len(T)), "results": analyse(T)}
+            T = T.merge(r.drop(columns=["drug", "truth", "shrunk_orr", "feature_baseline_pred"]), on=["unit_id", "later_nct"])
+        res = {"mode": "dry-run on retrospective pairs (M5 'masked' replaced by M7 mech_data_pop; feature baseline replaced by Bayes)",
+               "pairs": int(len(T)), "results": analyse(T), "secondary_amendment1": analyse(T, HYP2)}
         print(json.dumps(res, indent=1))
         return
     A = pd.read_csv(ROOT / "report/m5_predictions.tsv", sep="\t")
     B = pd.read_csv(ROOT / "report/m5_factorial_predictions.tsv", sep="\t")
     T = A.merge(B[["unit_id", "later_nct"] + [c for c in B.columns if "|" in c]], on=["unit_id", "later_nct"], how="left")
+    Fb = pd.read_csv(ROOT / "report/m5_feature_baseline_predictions.tsv", sep="\t")[["unit_id", "later_nct", "feature_baseline_pred"]]
+    T = T.merge(Fb, on=["unit_id", "later_nct"], how="left")
     recs = {r["protocolSection"]["identificationModule"]["nctId"]: r for r in fetch_by_ids(sorted(T.later_nct.unique()), ROOT / f"raw/cache_score_{dt.date.today()}", batch=50)}
     truth = []
     for t in T.itertuples():
@@ -101,6 +111,7 @@ def main() -> None:
     if args.final or out["scorable_primary"] >= MIN_PAIRS:
         out["primary"] = analyse(primary)
         out["sensitivity_all_pairs"] = analyse(T)
+        out["secondary_amendment1"] = analyse(primary, HYP2)
     else:
         out["note"] = f"interim: fewer than {MIN_PAIRS} scorable primary pairs; effects not reported (see PREREGISTRATION.md)"
     (ROOT / f"report/prospective_scores_{dt.date.today()}.json").write_text(json.dumps(out, indent=2))

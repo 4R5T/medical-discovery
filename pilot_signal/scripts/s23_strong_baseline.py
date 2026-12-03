@@ -6,7 +6,7 @@
    the EB prior uses early data only; M6 read registry text, not results). Ridge regression with
    leave-one-drug-out (LODO) prediction and inner-LODO choice of the penalty; two variants (all features penalised;
    Bayes estimate as an unpenalised offset, features model the residual; all features plus coarse tumour dummies); the
-   headline uses the variant with the lowest overall LODO MAE and all variants are reported. The LLM is compared with it on all
+   headline uses nested selection (variant and penalty chosen inside each outer fold); all variants are reported. The LLM is compared with it on all
    pairs, on probe-negative pairs (M8 abstract recognition), on doubly-clean pairs (also no outcome claim in M11),
    and on post-cutoff pairs (results posted from 2024-07-01).
 2. Outcome knowledge within pair: does a model that recalls the later trial's ORR (M11, within 5 pp) forecast that
@@ -97,6 +97,31 @@ def lodo_predict(X: np.ndarray, y: np.ndarray, drug: np.ndarray, offset: np.ndar
     return pred, chosen
 
 
+def lodo_predict_nested(variants: dict, y: np.ndarray, drug: np.ndarray) -> tuple[np.ndarray, list]:
+    """LODO where the variant AND the penalty are chosen inside each outer training set (inner LODO MAE).
+    variants: name -> (X, offset or None). Addresses selecting the baseline on the evaluation pairs."""
+    pred, chosen = np.zeros(len(y)), []
+    for d in np.unique(drug):
+        tr, te = drug != d, drug == d
+        best = None
+        for name, (X, offset) in variants.items():
+            off = np.zeros(len(y)) if offset is None else offset
+            yy = y - off
+            for a in ALPHAS:
+                errs = []
+                for d2 in np.unique(drug[tr]):
+                    itr, ite = tr & (drug != d2), drug == d2
+                    errs.append(np.abs(np.clip(off[ite] + ridge_fit(X[itr], yy[itr], a)(X[ite]), 0, 1) - y[ite]).mean())
+                if best is None or np.mean(errs) < best[0]:
+                    best = (np.mean(errs), name, a)
+        _, name, a = best
+        X, offset = variants[name]
+        off = np.zeros(len(y)) if offset is None else offset
+        pred[te] = np.clip(off[te] + ridge_fit(X[tr], (y - off)[tr], a)(X[te]), 0, 1)
+        chosen.append(f"{name}@{a:g}")
+    return pred, chosen
+
+
 def boot_drug(df: pd.DataFrame, stat) -> list:
     """Drug-cluster bootstrap. Each draw relabels repeated drugs (drug#i) so drug-weighted statistics keep the sampling weights."""
     drugs = df.drug.unique()
@@ -167,8 +192,11 @@ def main() -> None:
     y, dr = P.later.values, P.drug.values
     fits = {"ridge_all": lodo_predict(X.values.astype(float), y, dr), "ridge_offset_bayes": lodo_predict(X.values.astype(float), y, dr, offset=P.shr.values),
             "ridge_all_plus_tumor": lodo_predict(Xt.values.astype(float), y, dr)}
+    fits["nested_variant_selection"] = lodo_predict_nested({"ridge_all": (X.values.astype(float), None), "ridge_offset_bayes": (X.values.astype(float), P.shr.values),
+                                                            "ridge_all_plus_tumor": (Xt.values.astype(float), None)}, y, dr)
     mae = {k: float(np.abs(v[0] - y).mean()) for k, v in fits.items()}
-    best = min(mae, key=mae.get)  # headline uses the variant with the lowest overall LODO MAE (conservative for the LLM); all are reported
+    # headline: nested selection (variant and penalty chosen inside each outer fold), fixed after the second review; all variants reported
+    best = "nested_variant_selection"
     pred, alphas = fits[best]
     P = P.assign(feat=pred, **{f"feat_{k}": v[0] for k, v in fits.items()})
     recs = {r["protocolSection"]["identificationModule"]["nctId"]: r for r in load_records(ROOT, "later_records")}
@@ -181,7 +209,7 @@ def main() -> None:
                  probe_neg=[not recog.get((l, m), False) for l, m in zip(W.later_nct, W.model)])
     out = {"features": list(X.columns), "feature_prevalence": {c: round(float(X[c].mean()), 3) for c in X.columns if c.islower() and X[c].isin([0, 1]).all()},
            "baseline_mae_lodo": {k: round(v, 4) for k, v in mae.items()}, "baseline_used": best,
-           "alpha_chosen_counts": {str(a): alphas.count(a) for a in ALPHAS},
+           "nested_choice_counts": {c: alphas.count(c) for c in sorted(set(alphas))},
            "overall": {"mae_feature_lodo": round(float((P.feat - P.later).abs().mean()), 4), "mae_bayes": round(float((P.shr - P.later).abs().mean()), 4),
                        "feature_better_than_bayes": boot_drug(P.assign(e_feat=(P.feat - P.later).abs(), e_bayes=(P.shr - P.later).abs()),
                                                               lambda d: float((d.e_bayes - d.e_feat).mean()))},
@@ -200,7 +228,7 @@ def main() -> None:
         out["llm_minus_each_variant"][m] = {name: {k: boot_drug(sub, lambda d, k=k: float(((d[f"feat_{k}"] - d.later).abs() - d.e_llm).mean())) for k in fits}
                                             for name, sub in subsets(g)}
     (ROOT / "report/s23_strong_baseline.json").write_text(json.dumps(out, indent=2))
-    print(json.dumps({k: out[k] for k in ("baseline_mae_lodo", "baseline_used", "overall", "alpha_chosen_counts", "feature_prevalence", "knowledge_rates")}, indent=1))
+    print(json.dumps({k: out[k] for k in ("baseline_mae_lodo", "baseline_used", "overall", "nested_choice_counts", "feature_prevalence", "knowledge_rates")}, indent=1))
     print(json.dumps(out["fe_checks"]))
     for m, r in out["llm_vs_feature"].items():
         for s, v in r.items():

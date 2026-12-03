@@ -51,6 +51,7 @@ models() {
   $PY scripts/codex_runner.py --tasks runs/m9f_tasks.jsonl --out runs/m9f --workers "$W"
   $PY scripts/s20_leak_probe.py build
   $PY scripts/codex_runner.py --tasks runs/m10_tasks.jsonl --out runs/m10 --workers "$W"
+  $PY scripts/s24_register_feature_baseline.py > /dev/null   # registered prospective feature baseline (deterministic)
   $PY scripts/s22_temporal.py build
   $PY scripts/codex_runner.py --tasks runs/m11_tasks.jsonl --out runs/m11 --workers "$W"
 }

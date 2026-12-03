@@ -166,9 +166,10 @@ const dc = MODELS.map((m) => S23.llm_vs_feature[m].doubly_clean);
 const lb = dc.map((d) => d.llm_better_than_bayes[0] * 100);
 const lf = MODELS.flatMap((m) => Object.values(S23.llm_minus_each_variant[m].doubly_clean).map((v) => v[0] * 100));
 const lbSig = dc.filter((d) => d.llm_better_than_bayes[1] > 0).length;
+const lbSigDw = dc.filter((d) => d.llm_better_than_bayes_drug_weighted[1] > 0).length;
 T(s, "不给身份时", { x: 8.7, y: 5.25, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
-T(s, `在两种探针都阴性的配对上，“抽象人群 + 早期数据”比贝叶斯准 ${pp(Math.min(...lb))}–${pp(Math.max(...lb))} 个百分点（${lbSig}/3 个模型显著）；相对同等信息的透明统计模型多 ${Math.round(Math.min(...lf))}–${Math.round(Math.max(...lf))} 个百分点，显著与否取决于统计模型的设定。`, { x: 8.7, y: 5.65, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
-s.addNotes("全场最重要的一页。信息越接近“这是哪项试验”，误差越低；但认出试验不是推理。早期数据单独有信息，已知身份时检测不到增益；“认不出时证据更有用”经直接交互检验不成立，未写入结论。");
+T(s, `在两种探针都阴性的配对上，“抽象人群 + 早期数据”比贝叶斯准 ${pp(Math.min(...lb))}–${pp(Math.max(...lb))} 个百分点（配对等权 ${lbSig}/3 显著，药物等权 ${lbSigDw}/3）；相对同等信息的透明统计模型多 ${Math.round(Math.min(...lf))}–${Math.round(Math.max(...lf))} 个百分点，显著与否取决于统计模型的设定。`, { x: 8.7, y: 5.65, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
+s.addNotes("全场最重要的一页。信息越接近“这是哪项试验”，误差越低；但认出试验不是推理。早期数据单独有信息，已知身份时检测不到增益；“认不出时证据更有用”经直接交互检验不成立，已撤回。记得具体结果与更准的预测相关（逐对关联，非因果）。");
 
 // ---------- 5. Conclusion
 pres.addSection({ title: "结论" });
@@ -178,7 +179,7 @@ const P = fs.readFileSync(R + "m5_predictions.tsv", "utf8").trim().split("\n");
 const nP = P.length - 1;
 const cols = [
   ["结论", "公开历史试验里，模型的准主要来自认出药和试验，后续试验又大多换了人群；已知身份时早期证据测不出增益。这套数据测不出发现能力，但指向了下一个问题：跨人群迁移。"],
-  ["已经做了", `前瞻预测登记：${nP} 对“早期单元→尚未出结果的单药后续试验”（多数 2027–2028 完成），其中 ${M10.clean_pairs} 对经探针未见已发表结果；贝叶斯与 3 个模型的预测（含因子条件）已存档，git 提交做时间戳。`],
+  ["已经做了", `前瞻预测登记：${nP} 对“早期单元→尚未出结果的单药后续试验”（多数 2027–2028 完成），其中 ${M10.clean_pairs} 对经探针未见已发表结果；贝叶斯、透明统计基线与 3 个模型的预测（含因子条件）已存档，分析规则已预注册。`],
   ["想请老师判断", "① 用院内数据检验“跨人群迁移”：在模型没见过的本院亚人群上预测疗效，可行吗（病种、年份、IRB）；② 后期缓解率作“证实”标准是否站得住；③ 愿否定期给出专家预测作人类基线。"],
 ];
 const big = [[`${pr(rf)}`, "药名遮蔽后仍能认出药物的试验比例"], [`${nP}`, "对已登记的前瞻预测"], ["3", "件事想请老师判断"]];
