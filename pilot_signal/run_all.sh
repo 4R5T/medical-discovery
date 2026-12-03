@@ -51,6 +51,8 @@ models() {
   $PY scripts/codex_runner.py --tasks runs/m9f_tasks.jsonl --out runs/m9f --workers "$W"
   $PY scripts/s20_leak_probe.py build
   $PY scripts/codex_runner.py --tasks runs/m10_tasks.jsonl --out runs/m10 --workers "$W"
+  $PY scripts/s22_temporal.py build
+  $PY scripts/codex_runner.py --tasks runs/m11_tasks.jsonl --out runs/m11 --workers "$W"
 }
 score() {
   $PY scripts/m1a_score.py
@@ -65,6 +67,7 @@ score() {
   [ -f runs/m9f/results.jsonl ] && $PY scripts/s18_m5_factorial.py table > /dev/null
   [ -f runs/m10/results.jsonl ] && $PY scripts/s20_leak_probe.py score > /dev/null
   $PY scripts/s19_review_checks.py > /dev/null
+  [ -f runs/m11/results.jsonl ] && $PY scripts/s22_temporal.py score > /dev/null
   $PY scripts/s13_report.py
 }
 case "$stage" in

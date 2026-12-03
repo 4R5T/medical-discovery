@@ -20,6 +20,7 @@ M8 = json.load(open(R / "m8_recognition.json")) if (R / "m8_recognition.json").e
 S17 = json.load(open(R / "s17_transport.json")) if (R / "s17_transport.json").exists() else None
 S19 = json.load(open(R / "s19_review_checks.json"))
 M10 = json.load(open(R / "m10_leak_summary.json"))
+S22 = json.load(open(R / "s22_temporal.json"))
 MODELS = ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"]
 
 
@@ -249,6 +250,27 @@ def review_section() -> str:
 """
 
 
+def temporal_section() -> str:
+    T = S22
+    per = list(next(iter(T["outcome_knowledge"].values())).keys())
+    krows = "".join(f"<tr><td>{p_}</td>" + "".join(f"<td class=n>{T['outcome_knowledge'][m][p_]['correct_within_5pp']:.0%}（{T['outcome_knowledge'][m][p_]['claims']:.0%}）</td>" for m in MODELS) + f"<td class=n>{T['outcome_knowledge'][MODELS[0]][p_]['n']}</td></tr>" for p_ in per)
+    lab = [("ia", "只给机制 比 贝叶斯（身份优势）"), ("g_mech", "已知机制时加早期数据"), ("g_abs", "隐藏身份 + 抽象人群时加早期数据"), ("blinddata_vs_bayes", "隐藏身份只给数据 比 贝叶斯")]
+    rows = ""
+    for k, l in lab:
+        rows += f"<tr><td>{l}</td>" + "".join(f"<td class=n>{ci3(T['models'][m][k]['pre'])}</td><td class=n>{ci3(T['models'][m][k]['post'])}</td><td class=n>{ci3(T['models'][m][k]['post_minus_pre'])}</td>" for m in MODELS) + "</tr>"
+    wrows = "".join(f"<tr><td>{m}</td><td class=n>{ci3(T['models'][m]['ia']['within_drug_post_minus_pre'])}</td><td class=n>{ci3(T['models'][m]['g_abs']['within_drug_post_minus_pre'])}</td></tr>" for m in MODELS)
+    hdr = "".join(f"<th class=n>{m}：前</th><th class=n>后</th><th class=n>后−前</th>" for m in MODELS)
+    return f"""<h3>3.13 时间留出：结果在模型截止之后才出现的试验</h3>
+<p>这是对“身份优势来自记忆”最直接的检验，不依赖模型自报是否认识。模型自报的知识截止：Luna 2024-06，Terra 2024-08，Sol 约 2025-12（gpt-5.6 系列 2024-06）。我用 M11 验证：对每项后期试验，问模型是否知道它报告的单药缓解率，报出的数值与真值相差 ≤5 个百分点才算“真知道”。下表为真知道的比例（括号内为自称知道的比例），按 CT.gov 结果首次公布时间分组：</p>
+<div class="scroll"><table><thead><tr><th>结果公布</th>{''.join(f'<th class=n>{m}</th>' for m in MODELS)}<th class=n>试验数</th></tr></thead><tbody>{krows}</tbody></table></div>
+<p>结果知识随公布时间下降，Luna 和 Terra 在 2024 年下半年以后几乎为 0，Sol 晚一年左右，与自报截止一致（Luna 常自称知道却报错数）。据此以 2024-07-01 为界，把 {T['pairs_pre']} 对分为截止前、{T['pairs_post']} 对（{T['drugs_post']} 个药）为截止后，比较误差下降（正值 = 后者更准；按药 bootstrap）：</p>
+<div class="scroll"><table><thead><tr><th>对比</th>{hdr}</tr></thead><tbody>{rows}</tbody></table></div>
+<p>只用两个时期都出现的 {len(T['shared_drugs'])} 个药，在药内比较截止后减截止前：</p>
+<div class="scroll"><table><thead><tr><th>模型</th><th class=n>身份优势的变化</th><th class=n>“抽象人群上加数据”增益的变化</th></tr></thead><tbody>{wrows}</tbody></table></div>
+<p><b>解读。</b>身份优势在截止前显著（Terra、Sol），截止后消失，三个模型“后−前”的区间都排除 0；只看同时出现在两期的药，方向一致但只有 {len(T['shared_drugs'])} 个药，区间很宽。这是“认识这个药”的优势主要来自记住结果的最直接证据。在截止后、隐藏身份并给出抽象人群时，加早期数据对三个模型都有正增益（区间排除 0），但这个增益在药内比较里并没有比截止前更大，所以不能说“记忆缺席时证据才有用”；更稳妥的说法是：没有记忆可用时，人群信息加早期数据是模型最好的组合，而只给早期数据的模型并不比贝叶斯好（Sol 截止后显著变差）。注意结果可能先于 CT.gov 在论文中发表，截止后组仍可能有少量记忆。</p>
+"""
+
+
 def s8_table():
     keys = [("bayes_p20_ge_0.5", "贝叶斯 P(≥20%) ≥0.5"), ("raw_ge_20pct", "早期原始值 ≥20%")] + [(f"{m}|masked", f"{m}（隐藏药名）") for m in MODELS]
     rows = [f"<tr><td>申办方实际</td><td class=n>100%</td><td class=n>{S8['sponsor_baseline']['precision_confirmed_among_pursued']:.0%}</td><td class=n>100%</td><td class=n>0</td><td class=n>0</td></tr>"]
@@ -327,7 +349,7 @@ def main() -> None:
 <section class="band top"><div class="wrap">
 <p class="meta">个人阅读版 · 2026-12-03 · 数据快照 2026-12-02（ClinicalTrials.gov 当前记录）· 模型经 Codex CLI 调用</p>
 <h1>早期信号试点：AI 的判断来自证据，还是来自“认识这个药”</h1>
-<p class="lede">在 {a1['n_units']} 个经过 4 轮独立核查的“早期癌种信号 → 后期单药缓解率”单元（{a1['n_drugs']} 个药）上，隐藏药名的 GPT-6 系列模型比贝叶斯收缩准 {rng([-d[0] for d in m2d])} 个百分点。但这份优势<b class="red">全部来自身份知识</b>：只给机制、不给早期数据时误差 {rng(mech)}，同样准甚至更准；在此基础上加入早期数据，误差变化 {srng(eg)} 个百分点，置信区间都含 0。身份完全隐藏时，模型与贝叶斯收缩未检出稳定差异（{rng(blind)} 对 {pp(a1['mae_shrunk'][0])}）。另一个限定同样重要：后续单药试验大多换了人群。模型判读加 20 对复核估计，只有约 {M6["spotcheck"]["est_comparable_share"]:.0%}（{M6["spotcheck"]["est_comparable_share_ci"][0]:.0%}–{M6["spotcheck"]["est_comparable_share_ci"][1]:.0%}）的“早期队列 → 后期试验”配对人群可比，其余换了线数、标志物或治疗场景，所以这里的“后期结果”主要是“这个药后来去了哪类人群”的结果。进一步的因子实验（3.9–3.12）显示，最能预测后期结果的是后期试验招什么人群，但这类描述本身就能让模型认出试验（遮蔽药名后仍有 49–81% 被认出药物）。不给身份、只给抽象人群时，“人群 + 早期数据”比贝叶斯和一个统计迁移基线都准；早期数据的额外价值则取决于模型已经知道多少：已知身份时检测不到，最弱的模型在只给人群时仍能稳定获益。回顾性公开数据因此测不出“从证据中发现”；我已为 {len(P5)} 对尚未出结果的后续试验登记了预测（其中 {M10["clean_pairs"]} 对经泄漏探针未见已发表结果），作为泄漏风险较低的前瞻检验，分析规则已预注册（<code>PREREGISTRATION.md</code>）。</p>
+<p class="lede">在 {a1['n_units']} 个经过 4 轮独立核查的“早期癌种信号 → 后期单药缓解率”单元（{a1['n_drugs']} 个药）上，隐藏药名的 GPT-6 系列模型比贝叶斯收缩准 {rng([-d[0] for d in m2d])} 个百分点。但这份优势<b class="red">全部来自身份知识</b>：只给机制、不给早期数据时误差 {rng(mech)}，同样准甚至更准；在此基础上加入早期数据，误差变化 {srng(eg)} 个百分点，置信区间都含 0。身份完全隐藏时，模型与贝叶斯收缩未检出稳定差异（{rng(blind)} 对 {pp(a1['mae_shrunk'][0])}）。另一个限定同样重要：后续单药试验大多换了人群。模型判读加 20 对复核估计，只有约 {M6["spotcheck"]["est_comparable_share"]:.0%}（{M6["spotcheck"]["est_comparable_share_ci"][0]:.0%}–{M6["spotcheck"]["est_comparable_share_ci"][1]:.0%}）的“早期队列 → 后期试验”配对人群可比，其余换了线数、标志物或治疗场景，所以这里的“后期结果”主要是“这个药后来去了哪类人群”的结果。时间留出检验（3.13）进一步确认了身份优势与记忆有关：对结果在模型知识截止之后才公布的后期试验，“只给机制”的优势消失，三个模型截止前后之差的区间都排除 0。进一步的因子实验（3.9–3.12）显示，最能预测后期结果的是后期试验招什么人群，但这类描述本身就能让模型认出试验（遮蔽药名后仍有 49–81% 被认出药物）。不给身份、只给抽象人群时，“人群 + 早期数据”比贝叶斯和一个统计迁移基线都准；早期数据的额外价值则取决于模型已经知道多少：已知身份时检测不到，最弱的模型在只给人群时仍能稳定获益。回顾性公开数据因此测不出“从证据中发现”；我已为 {len(P5)} 对尚未出结果的后续试验登记了预测（其中 {M10["clean_pairs"]} 对经泄漏探针未见已发表结果），作为泄漏风险较低的前瞻检验，分析规则已预注册（<code>PREREGISTRATION.md</code>）。</p>
 <div class="kpis">
 <div class="kpi"><div class="n">{a1['n_units']}</div><div class="t">干净的可比单元（{a1['n_drugs']} 个药）；4 轮核查后残余错误：早期 {e4w}/{len(e4)}，配对 {l4w}/{len(l4)}</div></div>
 <div class="kpi"><div class="n red">≈0</div><div class="t">已知机制时早期数据的增益（{srng(eg)} 个百分点）</div></div>
@@ -392,12 +414,12 @@ def main() -> None:
 <h3>3.8 后续试验和早期队列是同一群人吗（M6）</h3>
 <p>两个模型（{" 与 ".join(["gpt-6.2-sol", "gpt-6.1-terra"])}）各自阅读早期队列与每项后期单药试验的标题、条件、单药臂和入组标准（药名遮蔽），判断人群是否可直接比较缓解率。{M6["pairs"]} 对中两者一致判“可比”的只有 {M6["pairs_comparable_both"]} 对（“可比”判断一致率 {M6["classifier_agreement"]:.0%}）。独立 agent 对照原始记录复核了 20 对：与分类结果一致 {M6["spotcheck"]["agree_with_both_rule"]}/20，分歧全部是分类器过严（都判不可比的配对中 {M6["spotcheck"]["both_false_comparable"]} 实际可比，至少一方判可比的 {M6["spotcheck"]["either_true_comparable"]} 都可比）。按分层外推，可比配对约占 {M6["spotcheck"]["est_comparable_share"]:.0%}（{M6["spotcheck"]["est_comparable_share_ci"][0]:.0%}–{M6["spotcheck"]["est_comparable_share_ci"][1]:.0%}）。gpt-6.2-sol 给出的关系：{"，".join(f"{k} {v}" for k, v in M6["relations"]["gpt-6.2-sol"].items())}。抽查的理由与原始记录相符，例如早期为铂类后进展、后期为一线高 PD-L1；早期为甲状腺髓样癌、后期为分化型甲状腺癌（这也暴露了癌种分类的粒度不足）。</p>
 <p>按严格规则筛出的人群匹配子集只有 {M6["matched_units"]} 个单元；即使按复核后的估计，可比配对也只有几十对、分散在更少的单元上，样本不足以单独重做拆解。含义：本研究的“证实”是“这个药之后在申办方选择的人群里表现如何”，不是“同一人群里信号是否复现”。早期数据对这种结果的预测力天然有限，模型的身份优势里可能包含“知道药后来用在哪类人群”。这不推翻“回顾性数据测不出证据利用”的结论，但改变了它的解释：问题不只是记忆，也在于公开登记几乎不提供同一人群的对照。</p>
-{m7_section()}{m8_section()}{transport_section()}{review_section()}
+{m7_section()}{m8_section()}{transport_section()}{review_section()}{temporal_section()}
 </div></section>
 
 <section class="band" style="background:var(--soft)"><div class="wrap">
 <h2>4. 这些结果意味着什么</h2>
-<div class="box"><p><b>研究价值判断。</b>作为“AI 做医学发现”的评估，公开历史试验数据走不通：模型能认出大部分药和试验，已知身份时早期证据测不出增益；同一人群的对照又几乎不存在，所以无法回答“模型会不会利用新证据”。作为一项方法学结果，“身份 × 证据”拆解加记忆探针加前瞻登记，是一个清楚、可复用的诊断，适合写成 AI 评估方向的短文或 workshop 论文（新意中等）；对医学期刊而言，回归均值和申办方行为的发现偏已知，价值有限。</p></div>
+<div class="box"><p><b>研究价值判断。</b>作为“AI 做医学发现”的评估，公开历史试验数据走不通：模型能认出大部分药和试验，身份优势在截止后的试验上消失（3.13），已知身份时早期证据测不出增益；同一人群的对照又几乎不存在，所以回顾性数据无法回答“模型会不会利用新证据”。作为一项方法学结果，“身份 × 证据”拆解加记忆探针加前瞻登记，是一个清楚、可复用的诊断，适合写成 AI 评估方向的短文或 workshop 论文（新意中等）；对医学期刊而言，回归均值和申办方行为的发现偏已知，价值有限。</p></div>
 <div class="box"><p><b>值得带到下一阶段的问题。</b>这批数据里真正有科学含量的能力，是“跨人群迁移”：给定一个药在早期队列里的结果，预测它在另一类人群（换了线数、标志物或场景）里会怎样。在探针未检出识别的配对上，模型用“抽象人群 + 早期数据”比贝叶斯准，也比只用粗粒度人群类别的统计迁移模型准 2.5–4.5 个百分点（3.12）；但对换线这类变化的幅度判断还不清楚（3.11：小组均值低估，整体校准未见系统压缩）。这正好可以用院内数据检验：在模型没见过的本院亚人群上，比较 LLM agent 与统计迁移方法（如按协变量重加权）的预测，并预先规定主要终点。</p></div>
 <h3>对原有设想的直接意见</h3>
 <ol>
@@ -417,7 +439,7 @@ def main() -> None:
 </ul>
 <h3>如果写成论文</h3>
 <p><b>题目（暂定）：</b>Do LLMs learn from early clinical evidence? An identity × evidence decomposition of oncology trial forecasts。</p>
-<p><b>核心主张：</b>用历史试验评估 AI 的“从证据中发现”会被身份知识主导。被测模型对后期结果的预测优势来自认识药物，早期人体证据在其上没有可测的增量；而且公开登记里的后续试验大多换了人群，同一人群的对照几乎不存在。</p>
+<p><b>核心主张：</b>用历史试验评估 AI 的“从证据中发现”会被身份知识主导，而身份优势在模型截止之后的试验上消失，说明它主要是记忆。被测模型对后期结果的预测优势来自认识药物，早期人体证据在其上没有可测的增量；而且公开登记里的后续试验大多换了人群，同一人群的对照几乎不存在。</p>
 <p><b>贡献：</b></p>
 <ol>
 <li>一个经过 4 轮记录级核查的“早期癌种信号 → 后期单药结果”数据集，报告残余错误率。</li>
@@ -431,7 +453,7 @@ def main() -> None:
 <li>图 2：回归均值。</li>
 <li>图 3：因子拆解柱图。</li>
 <li>图 4：人群因子实验（M7）。</li>
-<li>图 5：时间切分。</li>
+<li>图 5：时间留出（结果知识随时间下降；截止前后的身份优势）。</li>
 <li>表：如果按 AI 或贝叶斯规则决定跟进。</li>
 </ul>
 <p><b>合适的去处：</b>ML4H Findings，或 AI for Science / 评测类 workshop。</p>
@@ -473,7 +495,8 @@ def main() -> None:
 <p class="note">可能被问：低信号组后期为什么变高？答：多半换了人群（3.8），比如换成标志物阳性或更早线；同一人群的对照在登记里几乎不存在，这是主要局限。</p></div>
 <div class="slide"><h3>第 4 页 · 核心发现：模型的准，主要来自认出药和试验</h3>
 <p><b>讲解思路：</b>先看柱图的顺序：什么都不给最差，只给早期数据约等于贝叶斯，给机制更好，给后期人群最好。然后点破：人群描述会让模型认出试验。最后讲清楚证据到底在哪里有用。</p>
-<div class="script">这一页是全场最重要的。我们把能给模型的信息拆成三样：药是什么、早期数据、后期试验招的人群，组合着给。只给早期数据，模型和贝叶斯差不多；给它机制，准一些；给它后期试验的人群描述，误差最低。但这里有个陷阱：哪怕把药名遮掉，模型也能从试验描述里认出药物，最强的模型能认出八成；改写成抽象的人群属性，也还能认出一半。所以回顾性的“准”很大一部分来自认出试验。早期数据本身是有信息的，但一旦模型知道这是什么药，再给它早期数据就测不出增益。不告诉它是什么药、只告诉它后期招什么人群时，“人群加早期数据”比贝叶斯准，也比一个用同样人群类别的统计模型准两到四个百分点。我原本以为“认不出试验时证据更有用”，但直接检验没有支持，所以没写进结论。</div>
+<div class="script">这一页是全场最重要的。我们把能给模型的信息拆成三样：药是什么、早期数据、后期试验招的人群，组合着给。只给早期数据，模型和贝叶斯差不多；给它机制，准一些；给它后期试验的人群描述，误差最低。但这里有个陷阱：哪怕把药名遮掉，模型也能从试验描述里认出药物，最强的模型能认出八成；改写成抽象的人群属性，也还能认出一半。所以回顾性的“准”很大一部分来自认出试验。更直接的证据是时间：对结果在模型知识截止之后才公布的试验，“知道这是什么药”的优势就消失了，三个模型都一样。早期数据本身是有信息的，但一旦模型知道这是什么药，再给它早期数据就测不出增益。不告诉它是什么药、只告诉它后期招什么人群时，“人群加早期数据”比贝叶斯准，也比一个用同样人群类别的统计模型准两到四个百分点。我原本以为“认不出试验时证据更有用”，但直接检验没有支持，所以没写进结论。</div>
+<p class="note">可能被问：模型的知识截止是自己说的，可信吗？答：我们另外测了它“是否真的知道每项试验的结果”，这个比例随结果公布时间下降，在自报截止之后接近 0，两者吻合。</p>
 <p class="note">可能被问：这些对比做了很多次，会不会有偶然？答：会，所以只把在不同加权方式下都稳定的结论写进结论，分层结果都标为探索性；定论要靠前瞻登记和院内数据。</p></div>
 <div class="slide"><h3>第 5 页 · 结论与下一步</h3>
 <p><b>讲解思路：</b>先给判断，再说已经做了的前瞻登记，最后把需要老师拍板的三件事说清楚。</p>

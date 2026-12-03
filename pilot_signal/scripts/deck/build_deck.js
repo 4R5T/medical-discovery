@@ -14,6 +14,7 @@ const M6 = JSON.parse(fs.readFileSync(R + "m6_population.json"));
 const M7 = JSON.parse(fs.readFileSync(R + "m7_population_forecast.json"));
 const M8 = JSON.parse(fs.readFileSync(R + "m8_recognition.json"));
 const M10 = JSON.parse(fs.readFileSync(R + "m10_leak_summary.json"));
+const S22 = JSON.parse(fs.readFileSync(R + "s22_temporal.json"));
 const OUT = process.argv[2] || "deck.pptx";
 
 const THEME = {
@@ -154,8 +155,9 @@ const rf = MODELS.map((m) => M8.recognition[m].drug_named), ra = MODELS.map((m) 
 const un = MODELS.map((m) => M8.by_abstract_recognition[`${m}|recognised=False`].abs_pop_plus_data_vs_bayes[0] * 100);
 const ug = MODELS.map((m) => M8.by_abstract_recognition[`${m}|recognised=False`].evidence_gain_given_abs_pop[0] * 100);
 const pr = (xs) => `${Math.round(Math.min(...xs) * 100)}–${Math.round(Math.max(...xs) * 100)}%`;
-T(s, "会被认出", { x: 8.7, y: 1.65, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
-T(s, `药名遮蔽后，模型仍能从试验描述里认出 ${pr(rf)} 的药物；改写成抽象人群属性，也还有 ${pr(ra)}。回顾性的“准”大量来自认出试验。`, { x: 8.7, y: 2.05, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
+T(s, "会被认出，且是记忆", { x: 8.7, y: 1.65, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
+const iaPre = MODELS.map((m) => S22.models[m].ia.pre[0] * 100), iaPost = MODELS.map((m) => S22.models[m].ia.post[0] * 100);
+T(s, `药名遮蔽后仍能认出 ${pr(rf)} 的药物。结果在模型截止后才公布的试验上，“只给机制”的优势从 ${sgn(Math.min(...iaPre))}~${sgn(Math.max(...iaPre))} 变为 ${sgn(Math.min(...iaPost))}~${sgn(Math.max(...iaPost))}：主要是记忆。`, { x: 8.7, y: 2.05, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
 T(s, "已知身份时", { x: 8.7, y: 3.45, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
 T(s, `加入早期数据，误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点，置信区间都含 0。扰动实验显示模型会处理样本量（与贝叶斯相关 0.62–0.72）。`, { x: 8.7, y: 3.85, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
 const S19 = JSON.parse(fs.readFileSync(R + "s19_review_checks.json"));

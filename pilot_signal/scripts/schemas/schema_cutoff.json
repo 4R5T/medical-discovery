@@ -1,0 +1,16 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "cutoff",
+  "latest_event"
+ ],
+ "properties": {
+  "cutoff": {
+   "type": "string"
+  },
+  "latest_event": {
+   "type": "string"
+  }
+ }
+}
