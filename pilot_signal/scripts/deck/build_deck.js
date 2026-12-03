@@ -160,7 +160,10 @@ const KF = JSON.parse(fs.readFileSync(R + "s23_strong_baseline.json")).knowledge
 const kf = ["mech_nodata_pop", "blind_nodata_pop"].map((c) => KF[c][0] * 100);
 T(s, `药名遮蔽后仍能认出 ${pr(rf)} 的药物。同一配对上，记得该试验结果的模型在给出后期人群描述时准 ${pp(Math.min(...kf))}–${pp(Math.max(...kf))} 个百分点；只给机制时检测不到。`, { x: 8.7, y: 2.05, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
 T(s, "已知身份时", { x: 8.7, y: 3.45, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
-T(s, `加入早期数据，误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点，置信区间都含 0。扰动实验显示模型会处理样本量（与贝叶斯相关 0.62–0.72）。`, { x: 8.7, y: 3.85, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
+const M12 = JSON.parse(fs.readFileSync(R + "m12_evidence_sensitivity.json"));
+const sb10 = ["gpt-6.1-terra", "gpt-6.2-sol"].map((m) => M12.cells[m].blind_n10.sensitivity[0]), sm10 = ["gpt-6.1-terra", "gpt-6.2-sol"].map((m) => M12.cells[m].mech_n10.sensitivity[0]);
+const f2 = (x) => x.toFixed(2);
+T(s, `加入早期数据，误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点，区间都含 0。反事实实验：只改早期数据时，给出机制后 Terra、Sol 对数据的反应从 ${f2(Math.min(...sb10))}–${f2(Math.max(...sb10))} 降到 ${f2(Math.min(...sm10))}–${f2(Math.max(...sm10))}（n=10）。`, { x: 8.7, y: 3.85, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
 const S23 = JSON.parse(fs.readFileSync(R + "s23_strong_baseline.json"));
 const dc = MODELS.map((m) => S23.llm_vs_feature[m].doubly_clean);
 const lb = dc.map((d) => d.llm_better_than_bayes[0] * 100);

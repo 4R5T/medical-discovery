@@ -1,0 +1,114 @@
+"""M12: counterfactual evidence sensitivity. How much does the forecast move when only the early data change?
+
+This needs no later outcome, so outcome memory cannot inflate it. For each of the 71 analysis units, the early result is
+replaced by counterfactual values: ORR 10% vs 50% at n = 10 and n = 60. The tumour type, phase and year stay real.
+Identity is either hidden or given as the mechanism text; no later population is given (M7 prompt).
+Sensitivity = (forecast at 50% - forecast at 10%) / 0.40, i.e. the slope of the forecast on the early ORR.
+
+References:
+- Empirical-Bayes weight n / (n + a + b) with the domain prior fitted on early data (what a Beta-binomial forecaster would do).
+- The retrospective transport slope of later on early ORR (0.60; report 3.1).
+
+Hypotheses written before running:
+(a) With identity hidden, sensitivity > 0 and larger at n = 60 than at n = 10.
+(b) With the mechanism given, sensitivity is lower than hidden (prior knowledge anchors the forecast).
+
+Usage: python scripts/s26_evidence_sensitivity.py build | score
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).parent))
+from prompts import TUMOR_NAME  # noqa: E402
+from s5_build_tasks import GENERIC_MECH, load_mechanisms  # noqa: E402
+from s15_population_forecast import BLIND, MODELS, prompt  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+LEVELS = {"lo": 0.10, "hi": 0.50}
+NS = (10, 60)
+RNG = np.random.default_rng(26)
+NB = 1000
+
+
+def units() -> pd.DataFrame:
+    D = pd.read_csv(ROOT / "data/units_analysis.tsv", sep="\t")
+    return D[D.later_mono_evaluable.fillna(0) >= 10].reset_index(drop=True)
+
+
+def build() -> None:
+    U = pd.read_csv(ROOT / "data/early_units.tsv", sep="\t")
+    mech = load_mechanisms(U)
+    rows = []
+    for u in units().itertuples():
+        tum = TUMOR_NAME.get(u.tumor_fine, u.tumor_fine)
+        for ident in ("blind", "mech"):
+            line = BLIND if ident == "blind" else f"Agent X — {mech.get(u.drug, GENERIC_MECH)}"
+            for n in NS:
+                for lv, orr in LEVELS.items():
+                    pr = prompt(line, True, None, tum, int(round(orr * n)), n, str(u.phases), str(u.first_post)[:4])
+                    for m in MODELS:
+                        rows.append({"id": f"m12_{u.unit_id}_{ident}_n{n}_{lv}_{m}", "model": m, "effort": "medium", "prompt": pr,
+                                     "schema": "scripts/schemas/schema_m5.json", "unit_id": u.unit_id, "ident": ident, "n": n, "level": lv})
+    (ROOT / "runs/m12_tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
+    print("M12 tasks", len(rows))
+
+
+def boot(df: pd.DataFrame, stat) -> list:
+    drugs = df.drug.unique()
+    g = {d: df[df.drug == d] for d in drugs}
+    vals = [stat(pd.concat([g[d].assign(drug=f"{d}#{i}") for i, d in enumerate(RNG.choice(drugs, len(drugs)))])) for _ in range(NB)]
+    return [round(float(stat(df)), 4), round(float(np.percentile(vals, 2.5)), 4), round(float(np.percentile(vals, 97.5)), 4)]
+
+
+def score() -> None:
+    tasks = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / "runs/m12_tasks.jsonl")}
+    rows = []
+    for l in open(ROOT / "runs/m12/results.jsonl"):
+        r = json.loads(l)
+        t = tasks.get(r["id"])
+        if t and r.get("ok") and not r.get("tool_used"):
+            rows.append({k: t[k] for k in ("unit_id", "model", "ident", "n", "level")} | {"pred": float((r.get("parsed") or {}).get("predicted_orr_pct", np.nan)) / 100})
+    R = pd.DataFrame(rows)
+    D = units().set_index("unit_id")
+    pri = json.load(open(ROOT / "report/a_summary.json"))["priors"]
+    S = R.pivot_table(index=["unit_id", "model", "ident", "n"], columns="level", values="pred").reset_index()
+    S["sens"] = (S.hi - S.lo) / (LEVELS["hi"] - LEVELS["lo"])
+    S["drug"] = S.unit_id.map(D.drug)
+    S["domain"] = S.unit_id.map(D.domain)
+    S["bayes_w"] = [n / (n + pri[d]["a"] + pri[d]["b"]) for n, d in zip(S.n, S.domain)]
+    out = {"n_calls_ok": int(len(R)), "units": int(S.unit_id.nunique()), "drugs": int(S.drug.nunique()),
+           "bayes_weight": {f"n{n}": round(float(S[S.n == n].drop_duplicates("unit_id").bayes_w.mean()), 3) for n in NS},
+           "retrospective_transport_slope": 0.60, "cells": {}, "contrasts": {}}
+    for m in MODELS:
+        g = S[S.model == m]
+        out["cells"][m] = {f"{i}_n{n}": {"sensitivity": boot(x, lambda d: float(d.sens.mean())), "pred_lo": round(float(x.lo.mean()), 4), "pred_hi": round(float(x.hi.mean()), 4)}
+                           for (i, n), x in g.groupby(["ident", "n"])}
+        w = g.pivot_table(index=["unit_id", "drug"], columns=["ident", "n"], values="sens")
+        w.columns = [f"{i}_n{n}" for i, n in w.columns]
+        w = w.reset_index()
+        out["contrasts"][m] = {
+            **{f"blind_minus_mech_n{n}": boot(w, lambda d, n=n: float((d[f"blind_n{n}"] - d[f"mech_n{n}"]).mean())) for n in NS},
+            **{f"n60_minus_n10_{i}": boot(w, lambda d, i=i: float((d[f"{i}_n60"] - d[f"{i}_n10"]).mean())) for i in ("blind", "mech")},
+        }
+    # robustness (appended so the numbers above keep their RNG draws): drug-weighted contrasts, share of units, by domain
+    out["robustness"] = {}
+    for m in MODELS:
+        w = S[S.model == m].pivot_table(index=["unit_id", "drug", "domain"], columns=["ident", "n"], values="sens")
+        w.columns = [f"{i}_n{n}" for i, n in w.columns]
+        w = w.reset_index()
+        out["robustness"][m] = {
+            **{f"blind_minus_mech_n{n}_drug_weighted": boot(w, lambda d, n=n: float((d[f"blind_n{n}"] - d[f"mech_n{n}"]).groupby(d.drug).mean().mean())) for n in NS},
+            **{f"share_units_mech_lower_n{n}": round(float((w[f"mech_n{n}"] < w[f"blind_n{n}"]).mean()), 3) for n in NS},
+            **{f"blind_minus_mech_n10_{dom}": round(float((g.blind_n10 - g.mech_n10).mean()), 4) for dom, g in w.groupby("domain")},
+        }
+    (ROOT / "report/m12_evidence_sensitivity.json").write_text(json.dumps(out, indent=2))
+    S.to_csv(ROOT / "report/m12_sensitivity_by_unit.tsv", sep="\t", index=False)
+    print(json.dumps(out, indent=1))
+
+
+if __name__ == "__main__":
+    {"build": build, "score": score}[sys.argv[1]]()
