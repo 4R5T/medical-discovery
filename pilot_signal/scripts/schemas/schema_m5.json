@@ -1,0 +1,24 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "predicted_orr_pct",
+  "prob_orr_ge_20pct",
+  "confidence",
+  "rationale"
+ ],
+ "properties": {
+  "predicted_orr_pct": {
+   "type": "number"
+  },
+  "prob_orr_ge_20pct": {
+   "type": "number"
+  },
+  "confidence": {
+   "type": "number"
+  },
+  "rationale": {
+   "type": "string"
+  }
+ }
+}

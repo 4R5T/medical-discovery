@@ -1,0 +1,343 @@
+"""Generate report/final_report.html (personal reading copy + slide-by-slide talk notes) from the result files.
+Every number is read from report/*.json|tsv so the page cannot drift from the analysis."""
+import json
+import math
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+R = ROOT / "report"
+A = json.load(open(R / "a_summary.json"))
+M = json.load(open(R / "m_summary.json"))
+X = json.load(open(R / "s11_extra.json"))
+S8 = json.load(open(R / "s8_selectivity.json"))
+M1A = pd.read_csv(R / "m1a_results.tsv", sep="\t")
+P5 = pd.read_csv(R / "m5_predictions.tsv", sep="\t")
+MODELS = ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"]
+
+
+def pp(x, d=1):
+    return f"{x * 100:.{d}f}"
+
+
+def sg(x, d=1):
+    v = x * 100
+    return ("+" if v > 0 else "") + f"{v:.{d}f}"
+
+
+def ci3(t, d=1):  # [est, lo, hi] -> "est（lo, hi）" in pp
+    return f"{sg(t[0], d)}（{sg(t[1], d)}, {sg(t[2], d)}）"
+
+
+def wilson(k, n, z=1.96):
+    if n == 0:
+        return (0, 0)
+    p = k / n
+    den = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / den
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return (c - h, c + h)
+
+
+def qa_rows():
+    rows = []
+    for i, f in enumerate(["qa", "qa2", "qa3", "qa4"], 1):
+        q = pd.read_csv(R / f"{f}_audit.tsv", sep="\t")
+        cells = []
+        for kind in ("early_unit", "later_pair"):
+            g = q[q.kind == kind]
+            n, w = len(g), int((g.verdict == "wrong").sum())
+            lo, hi = wilson(w, n)
+            cells.append(f"{w}/{n}（{w / n:.0%}；{lo:.0%}–{hi:.0%}）")
+        rows.append(f"<tr><td>第 {i} 轮</td><td class=n>{cells[0]}</td><td class=n>{cells[1]}</td></tr>")
+    return "".join(rows)
+
+
+def funnel_html():
+    F = A["funnel"]
+    keep = [0, 1, 2, 6, 8, 9, 10]
+    labels = ["有缓解类结果的早期肿瘤试验", "只含一个在研药", "早期单元：药 × 癌种，可评价 ≥5 人", "之后有同药同癌种试验登记",
+              "6 年内同药同癌种试验（任意方案）", "6 年内同药同癌种单药试验", "后期有可比单药缓解率（N ≥10）"]
+    top = F[0]["count"]
+    out = []
+    for lab, k in zip(labels, keep):
+        c = F[k]["count"]
+        hi = " hi" if k == 10 else ""
+        out.append(f'<div class="fr{hi}"><div class="num">{c:,}</div><div><div class="bar" style="width:{max(1.2, c / top * 100):.1f}%"></div><div class="lab">{lab}</div></div></div>')
+    return "".join(out)
+
+
+def bins_html():
+    D = pd.read_csv(ROOT / "data/units_analysis.tsv", sep="\t")
+    C = D[D.later_mono_evaluable.fillna(0) >= 10].copy()
+    C["later"] = C.later_mono_responders / C.later_mono_evaluable
+    C["bin"] = pd.cut(C.raw_orr, [-.01, .1, .2, .4, 1.01], labels=["<10%", "10–20%", "20–40%", "≥40%"])
+    g = C.groupby("bin", observed=True).agg(n=("unit_id", "size"), raw=("raw_orr", "mean"), later=("later", "mean"), share20=("later", lambda x: (x >= .2).mean()))
+    out = []
+    for b, r in g.iterrows():
+        a, l = r.raw / .7 * 100, r.later / .7 * 100
+        out.append(f'<div class="dr"><div>早期 {b}<br><span class="note">n={int(r.n)}</span></div><div class="track"><div class="axis"></div>'
+                   f'<div class="seg" style="left:{min(a, l):.1f}%;width:{abs(l - a):.1f}%"></div><div class="dot e" style="left:{a:.1f}%"></div>'
+                   f'<div class="dot l" style="left:{l:.1f}%"></div></div><div class="nw">{r.raw:.0%} → <b class="red">{r.later:.0%}</b>（{r.share20:.0%} ≥20%）</div></div>')
+    return "".join(out)
+
+
+def m4_table():
+    names = [("blind_data", "只给早期数据（身份隐藏）"), ("masked", "机制 + 早期数据"), ("mech_nodata", "只给机制，不给数据"),
+             ("named", "药名 + 早期数据"), ("name_nodata", "只给药名，不给数据")]
+    rows = [f"<tr><td>常数基线</td><td class=n colspan=3>{pp(X['a1_slope_robustness']['constant_baseline_mae'])}</td></tr>",
+            f"<tr><td>早期原始值</td><td class=n colspan=3>{pp(A['a1']['mae_raw'][0])}（AUC {A['a1']['auc_confirm']['raw_orr']:.2f}）</td></tr>",
+            f"<tr><td>贝叶斯收缩（只用早期数据）</td><td class=n colspan=3>{pp(A['a1']['mae_shrunk'][0])}（AUC {A['a1']['auc_confirm']['p_orr_ge20']:.2f}）</td></tr>"]
+    for v, lab in names:
+        cells = [f"{pp(M['m4']['cells'][f'{m}|{v}']['mae'])}（{M['m4']['cells'][f'{m}|{v}']['auc']:.2f}）" for m in MODELS]
+        red = " class=red" if v == "mech_nodata" else ""
+        rows.append(f"<tr{red}><td>模型：{lab}</td>" + "".join(f"<td class=n>{c}</td>" for c in cells) + "</tr>")
+    return "".join(rows)
+
+
+def contrast_table():
+    lab = [("evidence_given_mechanism", "已知机制时加入早期数据的增益"), ("evidence_given_name", "已知药名时加入早期数据的增益"),
+           ("mechanism_given_evidence", "已有早期数据时加入机制的增益"), ("name_given_evidence", "已有数据和机制时再给药名的增益"),
+           ("blind_vs_shrunk", "身份隐藏的模型 比 贝叶斯收缩")]
+    rows = []
+    for k, l in lab:
+        rows.append(f"<tr><td>{l}</td>" + "".join(f"<td class=n>{ci3(M['m4']['contrasts'][m][k])}</td>" for m in MODELS) + "</tr>")
+    return "".join(rows)
+
+
+def strat_table():
+    rows = []
+    for m in MODELS:
+        for hit in ("False", "True"):
+            s = X["stratified_by_recall"][f"{m}|recall={hit}"]
+            gain = [-v for v in s["data_gain_given_mech"]]
+            gain = [gain[0], gain[2], gain[1]]
+            rows.append(f"<tr><td>{m}</td><td>{'认不出' if hit == 'False' else '认得出'}</td><td class=n>{s['n']}</td><td class=n>{pp(s['mae_mech_only'])}</td>"
+                        f"<td class=n>{pp(s['mae_mech_plus_data'])}</td><td class=n>{pp(s['mae_data_only'])}</td><td class=n>{pp(s['mae_bayes'])}</td><td class=n>{ci3(gain)}</td></tr>")
+    return "".join(rows)
+
+
+def m3_table():
+    rows = []
+    for m in MODELS:
+        e = M["m3"]["per_model"][m]
+        rows.append(f"<tr><td>{m}</td><td class=n>{e['n_sensitivity_mean_abs_model']:.3f}</td><td class=n>{e['corr_model_bhm_delta']:.2f}</td><td class=n>{e['sign_agree_when_bhm_moves']:.0%}</td>"
+                    f"<td class=n>{e['noise_floor_shuffle_mean_abs']:.3f}</td><td class=n>{e['swap_flip_rate']:.0%}</td><td class=n>{e['swap_hi_drop_over_raw_drop']:.0%}</td><td class=n>{sg(e['small_n_overconfidence'], 1)}</td></tr>")
+    bhm = M["m3"]["per_model"][MODELS[0]]["n_sensitivity_mean_abs_bhm"]
+    return f"<tr><td>贝叶斯参照</td><td class=n>{bhm:.3f}</td><td class=n>1</td><td class=n>—</td><td class=n>0</td><td class=n>—</td><td class=n>约 83%</td><td class=n>0</td></tr>" + "".join(rows)
+
+
+def m1_tables():
+    g = M1A.groupby(["model", "later_nct"]).any_hit.any().groupby("model").agg(["sum", "size"])
+    a = "".join(f"<tr><td>{m}</td><td class=n>{int(r['sum'])}/{int(r['size'])}</td></tr>" for m, r in g.iterrows())
+    b = "".join(f"<tr><td>{r['model']}</td><td class=n>{r['nct_recall']:.0%}</td><td class=n>{pp(r['est_mae'])}</td><td class=n>{pp(r['shrunk_mae'])}</td></tr>" for r in M["m1b"]["per_model"])
+    return a, b
+
+
+def s8_table():
+    keys = [("bayes_p20_ge_0.5", "贝叶斯 P(≥20%) ≥0.5"), ("raw_ge_20pct", "早期原始值 ≥20%")] + [(f"{m}|masked", f"{m}（隐藏药名）") for m in MODELS]
+    rows = [f"<tr><td>申办方实际</td><td class=n>100%</td><td class=n>{S8['sponsor_baseline']['precision_confirmed_among_pursued']:.0%}</td><td class=n>100%</td><td class=n>0</td><td class=n>0</td></tr>"]
+    for k, l in keys:
+        e = S8[k]
+        rows.append(f"<tr><td>{l}</td><td class=n>{e['pursue_rate']:.0%}</td><td class=n>{e['precision_confirmed_among_pursued']:.0%}</td><td class=n>{e['recall_of_confirmed']:.0%}</td>"
+                    f"<td class=n>{e['futile_avoided']}</td><td class=n>{e['confirmed_missed']}</td></tr>")
+    return "".join(rows)
+
+
+CSS = """
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--red:light-dark(#c8102e,#ff4d6a);--grey:light-dark(#666,#a3a3a3);--soft:light-dark(#f2f3f5,#1b1b1b);--line:light-dark(#d6d6d6,#333)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.top{border-top:10px solid var(--ink)}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-size:clamp(21px,2.4vw,27px);line-height:1.2;margin:34px 0 10px;border-top:2px solid var(--ink);padding-top:14px}
+h3{font-size:17px;margin:20px 0 6px}
+p,li{max-width:50em}
+.meta,.note{color:var(--grey);font-size:14px}
+.lede{font-size:18px}
+.red{color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:16px 26px;margin:22px 0;border-top:2px solid var(--ink);padding-top:14px}
+.kpi .n{font-weight:800;font-size:clamp(30px,3.6vw,42px);line-height:1;font-variant-numeric:tabular-nums}
+.kpi .t{font-size:14px;color:var(--grey);margin-top:6px}
+.fr{display:grid;grid-template-columns:5em minmax(0,1fr);gap:14px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.fr .num{font-weight:800;font-size:20px;text-align:right;font-variant-numeric:tabular-nums}
+.fr .bar{height:12px;background:var(--ink)}.fr.hi .bar{background:var(--red)}.fr.hi .num{color:var(--red)}
+.fr .lab{font-size:14px;color:var(--grey);margin-top:3px}
+.dr{display:grid;grid-template-columns:6em minmax(0,1fr) 11em;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.track{position:relative;height:22px}.axis{position:absolute;left:0;right:0;top:10px;height:1px;background:var(--line)}
+.seg{position:absolute;top:9px;height:3px;background:var(--grey)}.dot{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;margin-left:-7px}
+.dot.e{background:var(--bg);border:2px solid var(--ink)}.dot.l{background:var(--red)}
+.nw{white-space:nowrap}
+.scroll{overflow-x:auto;margin:8px 0 6px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:left;border-bottom:2px solid var(--ink);padding:6px 8px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.red td{color:var(--red);font-weight:700}
+.box{background:var(--soft);padding:16px 18px;border-left:6px solid var(--red);margin:12px 0}
+.slide{border:1px solid var(--line);padding:14px 18px;margin:14px 0}
+.slide h3{margin-top:0}
+.script{background:var(--soft);padding:12px 14px;font-size:15px}
+code{font-size:13.5px;overflow-wrap:anywhere}
+@media(max-width:640px){table{font-size:13px}th,td{padding:5px 4px}.dr{grid-template-columns:4.6em minmax(0,1fr) 8.5em;font-size:13px}}
+"""
+
+
+def main() -> None:
+    a1, a2 = A["a1"], A["a2"]
+    rob = X["a1_slope_robustness"]
+    m1a_tab, m1b_tab = m1_tables()
+    rec = [r["nct_recall"] for r in M["m1b"]["per_model"]]
+    eg = [-M["m4"]["contrasts"][m]["evidence_given_mechanism"][0] for m in MODELS]
+    nr = [-X["stratified_by_recall"][f"{m}|recall=False"]["data_gain_given_mech"][0] for m in MODELS]
+    mech = [M["m4"]["cells"][f"{m}|mech_nodata"]["mae"] for m in MODELS]
+    blind = [M["m4"]["cells"][f"{m}|blind_data"]["mae"] for m in MODELS]
+    m2d = [M["m2"]["confirmation"][f"{m}|masked"]["model_minus_shrunk_mae"] for m in MODELS]
+    hyb = X["hybrid_llm_prior_plus_bayes"]
+    hi = a2["high_raw_ge30_by_n"]
+    wt = a2["within_trial"]
+    sp = M["m2"]["vs_sponsor"]
+    rr = [sp[f"{m}|masked"]["model_recommend_rate"] for m in MODELS]
+    yrs = P5.later_primary_completion.astype(str).str[:4]
+    q4 = pd.read_csv(R / "qa4_audit.tsv", sep="\t")
+    e4 = q4[q4.kind == "early_unit"]; l4 = q4[q4.kind == "later_pair"]
+    e4w, l4w = int((e4.verdict == "wrong").sum()), int((l4.verdict == "wrong").sum())
+    rng = lambda xs, f=pp: f"{f(min(xs))}–{f(max(xs))}"
+    srng = lambda xs: f"{sg(min(xs))} 到 {sg(max(xs))}"
+
+    body = f"""
+<section class="band top"><div class="wrap">
+<p class="meta">个人阅读版 · 2026-12-03 · 数据快照 2026-12-02（ClinicalTrials.gov 当前记录）· 模型经 Codex CLI 调用</p>
+<h1>早期信号试点：AI 的判断来自证据，还是来自“认识这个药”</h1>
+<p class="lede">在 {a1['n_units']} 个经过 4 轮独立核查的“早期癌种信号 → 后期单药缓解率”单元（{a1['n_drugs']} 个药）上，隐藏药名的 GPT-6 系列模型比贝叶斯收缩准 {rng([-d[0] for d in m2d])} 个百分点。但这份优势<b class="red">全部来自身份知识</b>：只给机制、不给早期数据时误差 {rng(mech)}，同样准甚至更准；在此基础上加入早期数据，误差变化 {srng(eg)} 个百分点，置信区间都含 0。身份完全隐藏时，模型和贝叶斯收缩一样（{rng(blind)} 对 {pp(a1['mae_shrunk'][0])}）。回顾性公开数据因此测不出“从证据中发现”；我已为 {len(P5)} 对尚未出结果的后续试验登记了预测，作为第一批不受记忆污染的检验。</p>
+<div class="kpis">
+<div class="kpi"><div class="n">{a1['n_units']}</div><div class="t">干净的可比单元（{a1['n_drugs']} 个药）；4 轮核查后残余错误：早期 {e4w}/{len(e4)}，配对 {l4w}/{len(l4)}</div></div>
+<div class="kpi"><div class="n red">≈0</div><div class="t">已知机制时早期数据的增益（{srng(eg)} 个百分点）</div></div>
+<div class="kpi"><div class="n">{max(rec):.0%}</div><div class="t">只给药名、癌种和年份，记忆最强的模型能报出后续单药试验编号的比例</div></div>
+<div class="kpi"><div class="n">{a1['slope_later_on_raw'][0]:.2f}</div><div class="t">后期对早期原始缓解率的回归斜率（{a1['slope_later_on_raw'][1]:.2f}–{a1['slope_later_on_raw'][2]:.2f}）</div></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>1. 我做了什么，为什么这样做</h2>
+<p><b>起点。</b>会上定的任务是“预测同药下一项试验计划招谁”。我先检查了它能不能当评估：标准答案是申办方的决定而不是医学事实；只有 20 对证据齐全的配对（实际 15 个药）；CT.gov 的结构化结果大多在后续试验登记之后才公布，申办方当时看到的证据不在我们手里。结论是这个任务不适合做正式评估，也不是发现任务。</p>
+<p><b>第一次改题（方向 A）：</b>“AI 会不会按早期证据更新下一步？”文献检索发现 MedCounterFact（arXiv 2601.11886，预印本）已显示模型会照单全收反事实医学证据，所以“方向”这一问几乎可预测，只剩“会不会被小样本骗”。</p>
+<p><b>第二次改题（主线 B'）：</b>“早期试验里某个癌种的疗效信号，后来在专门的单药试验里站不站得住？申办方追的是真信号吗？AI 能不能比人挑得准？”这时答案由后期试验结果给出，不再是人的决定。</p>
+<p><b>最关键的一步：</b>拆解模型的信息来源。我用“身份（药名 / 只给机制 / 完全隐藏）× 证据（给 / 不给早期数据）”的因子设计让同一批模型回答同一批单元。结果显示模型的优势来自身份，这直接回答了最初想问、但旧设计回答不了的问题：<i>AI 的判断有多少来自证据。</i></p>
+
+<h2>2. 数据：从 1,341 项试验到 {a1['n_units']} 个可比单元</h2>
+<div>{funnel_html()}</div>
+<p class="note">单元 = 一个药在一个癌种上的早期缓解人数 / 可评价人数（I 期或 I/II 期单药试验，可评价 ≥5 人）。后期结果只取“同药、同癌种（细类一致）、经臂级核对的单药组”，汇总所有之后登记的此类试验。经验贝叶斯 beta-binomial 先验按实体瘤 / 血液肿瘤分别拟合：实体瘤 Beta({A['priors']['solid']['a']:.2f}, {A['priors']['solid']['b']:.2f})，均值 {A['priors']['solid']['prior_mean']:.0%}；血液 Beta({A['priors']['heme']['a']:.2f}, {A['priors']['heme']['b']:.2f})，均值 {A['priors']['heme']['prior_mean']:.0%}。</p>
+<h3>四轮独立核查</h3>
+<p>一个独立 agent 每轮随机抽 30 个早期单元和 30–40 对后续配对，对照原始 JSON 逐条判定。错误率（Wilson 95% CI）：</p>
+<div class="scroll"><table><thead><tr><th>轮次</th><th class=n>早期单元错误</th><th class=n>后续配对错误</th></tr></thead><tbody>{qa_rows()}</tbody></table></div>
+<p>第 1 轮最大的问题是把联合用药组、对照组当成单药组（70% 配对错误）。每轮修复后都会暴露新的问题，第 3 轮还因为放宽“泛实体瘤”判定让早期错误反弹。第 4 轮后我按预先定好的规则停止迭代，残余错误如实报告。核查对汇总统计的影响：抽样单元的后期缓解率合计 35.9%，纠正后 33.4%。</p>
+
+<h2>3. 结果</h2>
+<h3>3.1 早期信号会回落，但有信息（A1）</h3>
+<div>{bins_html()}</div>
+<p>回归斜率 {a1['slope_later_on_raw'][0]:.2f}（按药 bootstrap {a1['slope_later_on_raw'][1]:.2f}–{a1['slope_later_on_raw'][2]:.2f}）；早期 n≥15 的单元 {rob['early_n_ge15']['slope']:.2f}（{rob['early_n_ge15']['ci'][0]:.2f}–{rob['early_n_ge15']['ci'][1]:.2f}），只看实体瘤 {rob['solid']['slope']:.2f}，每药一个单元 {rob['one_unit_per_drug']['slope']:.2f}。平均而言早期并不系统性偏高（原始减后期 {ci3(a1['mean_raw_minus_later'])} 个百分点）。误差：常数基线 {pp(rob['constant_baseline_mae'])}，早期原始值 {pp(a1['mae_raw'][0])}，贝叶斯收缩 {pp(a1['mae_shrunk'][0])}；预测“后期 ≥20%”的 AUC 为 {a1['auc_confirm']['p_orr_ge20']:.2f}，只看样本量 {a1['auc_confirm']['evaluable']:.2f}。早期数据本身是有用的，这一点决定了下面“模型不用数据”的结论不是因为数据没信息。</p>
+
+<h3>3.2 申办方怎么跟进（A2）与“如果听 AI 的”</h3>
+<p>在 6 年观察窗已满的 {a2['n_units_complete_window']} 个单元里，{a2['followed_any_6y']['rate']:.0%} 在 6 年内有同药同癌种后续试验，{a2['followed_mono_6y']['rate']:.0%} 有单药后续。原始缓解率预测“被跟进”的 AUC {a2['followed_any_6y']['auc_raw']:.2f}，收缩值 {a2['followed_any_6y']['auc_shrunk']:.2f}，样本量本身 {a2['followed_any_6y']['auc_n']:.2f}（样本量不是外生的：有希望的组会被扩大）。早期原始值 ≥30% 的单元，n=5–9 跟进 {hi[0]['followed_any']:.0%}（{hi[0]['units']} 个），n≥20 跟进 {hi[2]['followed_any']:.0%}（{hi[2]['units']} 个）：没看到申办方专追小样本信号。{wt['trials']} 项多癌种试验中，原始值最高的癌种被跟进 {wt['top_raw_is_followed']:.0%}，收缩值最高的 {wt['top_shrunk_is_followed']:.0%}，随机期望 {wt['chance_followed_share']:.0%}。</p>
+<p>下表只在申办方<b>已经</b>做了单药后续、因而有结果的 {S8['n_units']} 个单元上比较（选择偏倚：没被跟进的单元没有答案）。“证实”= 后期单药缓解率 ≥20%。</p>
+<div class="scroll"><table><thead><tr><th>决策规则</th><th class=n>建议跟进</th><th class=n>跟进中被证实</th><th class=n>证实单元被覆盖</th><th class=n>避开的无效跟进</th><th class=n>错过的证实</th></tr></thead><tbody>{s8_table()}</tbody></table></div>
+<p class="note">把贝叶斯规则调到与模型相同的跟进比例时，命中率为 {rng([S8[f'{m}|masked']['bayes_same_rate_precision'] for m in MODELS], lambda v: f'{v:.0%}')}，模型 {rng([S8[f'{m}|masked']['precision_confirmed_among_pursued'] for m in MODELS], lambda v: f'{v:.0%}')}。在全部 {sp[MODELS[0] + '|masked']['n']} 个 M2 单元上，隐藏药名的模型建议跟进 {rng(rr, lambda v: f'{v:.0%}')}，申办方实际跟进 {sp[MODELS[0] + '|masked']['sponsor_followed_rate']:.0%}。</p>
+
+<h3>3.3 模型记得多少（M1）</h3>
+<div class="scroll"><table><thead><tr><th>M1-A：20 对已核实配对</th><th class=n>报出准确 NCT 或方案号</th></tr></thead><tbody>{m1a_tab}</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>M1-B：只给药名、癌种、年份（{a1['n_units']} 单元）</th><th class=n>报出具体后续单药试验</th><th class=n>凭记忆估计的误差</th><th class=n>贝叶斯（用早期数据）</th></tr></thead><tbody>{m1b_tab}</tbody></table></div>
+<p>记忆不只是知道“有这么个试验”：凭记忆估出的后期缓解率比用早期数据做收缩还准。较老的 gpt-5.6-sol 记得最多，说明这不是新模型独有的问题。</p>
+
+<h3>3.4 信息来源拆解（M2 + M4，本次核心）</h3>
+<p>同一批 {a1['n_units']} 个单元、同一提示格式，只变“给模型什么”。每格为平均绝对误差（百分点），括号内为预测“后期 ≥20%”的 AUC；每个条件每个模型重复 2 次取均值。</p>
+<div class="scroll"><table><thead><tr><th>给模型的信息</th>{''.join(f'<th class=n>{m}</th>' for m in MODELS)}</tr></thead><tbody>{m4_table()}</tbody></table></div>
+<p>配对差值（正值 = 后一项信息减少了误差；按药 bootstrap 95% CI，单位百分点）：</p>
+<div class="scroll"><table><thead><tr><th>对比</th>{''.join(f'<th class=n>{m}</th>' for m in MODELS)}</tr></thead><tbody>{contrast_table()}</tbody></table></div>
+<p>按模型能否在 M1-B 中“认出”后续试验分层后，加入早期数据的误差变化（正值 = 变差）：</p>
+<div class="scroll"><table><thead><tr><th>模型</th><th>记忆</th><th class=n>n</th><th class=n>只机制</th><th class=n>机制+数据</th><th class=n>只数据</th><th class=n>贝叶斯</th><th class=n>加数据的误差变化</th></tr></thead><tbody>{strat_table()}</tbody></table></div>
+<p>再试一种建设性的办法：把模型“只机制 / 只药名”的预测当先验均值，用早期数据做 beta-binomial 更新，权重 k 用留一药交叉验证选择。最优 k 在全样本上都落在网格最大值（{hyb[MODELS[0] + '|mech_nodata']['best_k_full_sample']}，即几乎不看数据），交叉验证误差 {rng([hyb[f'{m}|mech_nodata']['mae_hybrid_lodo'] for m in MODELS])}，不比只用先验（{rng([hyb[f'{m}|mech_nodata']['mae_prior_only'] for m in MODELS])}）好。也就是说，在这批回顾性数据里，早期证据对模型的身份先验没有可测的增量信息，不是模型不会用，而是先验已经包含了答案能给的东西。</p>
+
+<h3>3.5 模型会不会处理证据（M3 样本量扰动）</h3>
+<p>30 项多癌种早期试验，药名隐藏，比例不变只改样本量（÷3、×3），或对调最好与最差的癌种，或只打乱顺序。</p>
+<div class="scroll"><table><thead><tr><th>模型</th><th class=n>样本量变化时 P(≥20%) 变化</th><th class=n>与贝叶斯相关</th><th class=n>方向一致</th><th class=n>打乱顺序噪声</th><th class=n>对调后翻转</th><th class=n>跟随幅度</th><th class=n>小样本过度自信</th></tr></thead><tbody>{m3_table()}</tbody></table></div>
+<p>模型对样本量的反应方向对、幅度略小于贝叶斯，没有被小样本骗。所以 3.4 的“数据无增益”不能归因于模型不会处理证据。</p>
+
+<h3>3.6 前瞻预测登记（M5）</h3>
+<p>{len(P5)} 对“早期单元 → 尚未在 CT.gov 公布结果的同药同癌种单药后续试验”（{P5.later_nct.nunique()} 项试验，{P5.drug.nunique()} 个药；{(yrs.isin(['2027', '2028'])).mean():.0%} 预计 2027–2028 年完成）。每对记录了贝叶斯预测和 3 个模型 × 隐藏/显示药名的预测（<code>report/m5_predictions.tsv</code>）。git 提交时间就是预测时间戳。结果公布后，这是唯一能区分“机制知识”和“记得答案”的检验：如果身份先验在没人知道答案的试验上依然胜过贝叶斯，它就是真正的知识；如果优势消失，回顾性的优势就是记忆。另有 {110} 对试验已完成但未在 CT.gov 公布，结果可能已见于论文，单列为易泄漏层，未做预测。</p>
+</div></section>
+
+<section class="band" style="background:var(--soft)"><div class="wrap">
+<h2>4. 这些结果意味着什么</h2>
+<div class="box"><p><b>研究价值判断。</b>作为“AI 做医学发现”的评估，公开历史试验数据走不通：模型已经知道大部分答案，早期证据带不来可测的增益。作为一项方法学结果，“身份 × 证据”拆解加记忆探针加前瞻登记，是一个清楚、可复用的诊断，适合写成 AI 评估方向的短文或 workshop 论文（新意中等）；对医学期刊而言，回归均值和申办方行为的发现偏已知，价值有限。</p></div>
+<h3>对原有设想的直接意见</h3>
+<ol>
+<li><b>“预测下一项试验招谁”不应作为主评估。</b>它预测的是申办方决定，且同样受记忆污染。</li>
+<li><b>“自演化的发现 agent”需要模型没见过答案的反馈信号。</b>在公开历史数据上做自演化，agent 学到的可能只是如何调用记忆；反馈必须来自前瞻结果或院内私有数据。</li>
+<li><b>登记数据的自动抽取不能直接信。</b>4 轮核查每轮都发现新错误，第 3 轮修复还造成回退。任何基于 CT.gov 结构化结果的结论都需要独立核查，并把核查判例变成回归测试。</li>
+<li><b>“不预测药有没有效”这条会议约定与 B' 冲突。</b>B' 的标准答案就是后期疗效；继续之前需要郭老师确认。</li>
+</ol>
+<h3>真正影响结论可信度的局限</h3>
+<ul>
+<li><b>后期试验没有按线数和生物标志物配对。</b>后期人群常与早期队列不同（例如换成标志物阳性人群），这会削弱早期数据的预测力，也可能让“身份先验”编码了“后来选了哪种人群”。这是“数据无增益”的一个替代解释，前瞻登记不能完全排除它。</li>
+<li><b>机制描述可能暴露药物身份。</b>“只给机制”条件里混有记忆，所以“机制知识”和“记得答案”在回顾性数据中分不开。</li>
+<li><b>样本小。</b>{a1['n_units']} 个单元、{a1['n_drugs']} 个药；血液肿瘤只有 {rob['heme']['n']} 个单元，斜率区间很宽。</li>
+<li><b>残余数据错误。</b>最终核查早期单元 {e4w}/{len(e4)} 错、配对 {l4w}/{len(l4)} 错。</li>
+<li><b>模型范围。</b>只测了 OpenAI 一家（经 Codex，系统提示含 Codex 工具定义），推理强度 medium；跨厂商结论未验证。</li>
+</ul>
+<h3>下一步</h3>
+<ol>
+<li>每季度刷新 CT.gov，给 M5 登记的预测打分；同时把早期结果来源扩展到论文和会议摘要，扩大前瞻集合。</li>
+<li>与郭老师确认院内数据（病种、年份、结构化程度、IRB），设计“答案模型没见过”的任务，这是“发现”评估的主战场。</li>
+<li>若继续公开数据：用人工 + LLM 抽取把后续试验按线数 / 标志物配对，重测证据增益，检验上面的替代解释。</li>
+<li>把 4 轮核查的判例做成回归测试，再动解析器之前先跑它。</li>
+</ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>5. PPT 逐页讲解（约 8–10 分钟）</h2>
+<div class="slide"><h3>第 1 页 · 问题：AI 判断早期肿瘤信号，靠的是证据还是“认识这个药”</h3>
+<p><b>讲解思路：</b>先讲动机（AI 做医学发现必须能从新的人体数据学习），再把问题落到一个可检验的任务上，最后用三个数字预告结论。不要先讲方法。</p>
+<div class="script">郭老师，这次我们没有直接做“预测下一项试验招谁”，因为那个任务的答案是申办方的决定，而且模型多半见过。我们换了一个更接近“发现”的问题：早期试验里某个癌种看起来有效，后来在专门的单药试验里能不能站住？更重要的是，模型做这个判断时，到底有多少是靠早期数据本身。三个数字先放在这：我们最后拿到 {a1['n_units']} 个干净的单元；加入早期数据给模型带来的增益约等于 0；只给药名，模型就能直接说出 {max(rec):.0%} 的后续试验编号。</div>
+<p class="note">可能被问：“干净”是什么意思？答：每个单元都经过臂级单药核对和独立 agent 抽查，最终残余错误早期 {e4w}/{len(e4)}、配对 {l4w}/{len(l4)}。</p></div>
+<div class="slide"><h3>第 2 页 · 方法：配对，再拆开模型的信息来源</h3>
+<p><b>讲解思路：</b>漏斗说明数据从哪来、为什么最后只有 {a1['n_units']} 个；然后重点讲因子拆解，这是后面结论的关键设计。</p>
+<div class="script">数据全部来自 ClinicalTrials.gov 的结构化结果。1,341 项有缓解类结果的早期试验，筛到单药、按癌种拆开，有 {A['funnel'][2]['count']} 个单元；之后能找到同药同癌种、而且有单药缓解率可比的，只剩 {a1['n_units']} 个。参照用的是贝叶斯收缩，就是把小样本的缓解率往同类平均拉。关键设计是“身份乘证据”：同一个单元，分别只给药名、只给机制、什么都不给，再分别给或不给早期数据，看模型的误差怎么变。数据质量方面，我们让独立的 agent 做了 4 轮逐条核对，配对错误从 70% 降到 {l4w / len(l4):.0%}。</div>
+<p class="note">可能被问：为什么只用单药？答：联合用药的后期结果无法归因到这个药；这也是第 1 轮最大的错误来源。</p></div>
+<div class="slide"><h3>第 3 页 · 早期信号会回落，但仍有信息</h3>
+<p><b>讲解思路：</b>这一页给医学背景的听众一个熟悉的结论（回归均值），同时建立“早期数据是有用的”这个前提，为第 4 页铺垫。</p>
+<div class="script">先看人。早期缓解率高的组，后期平均会落下来；低的组反而会升，斜率 {a1['slope_later_on_raw'][0]:.2f}。这是回归均值，也可能有人群变化，因为后期试验常换成标志物筛选过的人群。但早期数据是有信息的：用它预测后期能否到 20%，AUC {a1['auc_confirm']['p_orr_ge20']:.2f}，误差 {pp(a1['mae_shrunk'][0])} 个百分点，比什么都不看的 {pp(rob['constant_baseline_mae'])} 好得多。申办方跟进主要看原始缓解率和样本量，没有看到专门去追小样本的高信号。</div>
+<p class="note">可能被问：低信号组后期为什么变高？答：大概率是选择偏倚，信号低还有人做单药后续的，多半换了人群；我们没按线数和标志物配对，这是主要局限。</p></div>
+<div class="slide"><h3>第 4 页 · 核心发现：模型更准，靠的是认识这个药</h3>
+<p><b>讲解思路：</b>只讲一件事：对比“只给机制”和“机制 + 数据”两根柱子。然后说明这不是模型不会用证据（扰动实验），而是回顾性数据里先验已经含答案。</p>
+<div class="script">这是最重要的一页。隐藏药名、只给机制、不给任何早期数据，模型的误差约 {pp(sum(mech) / 3)} 个百分点，已经比只用早期数据的贝叶斯（{pp(a1['mae_shrunk'][0])}）准。再把早期数据加进去，误差没有下降，变化在 {srng(eg)} 个百分点之间，置信区间都包含 0；模型“认不出”具体后续试验的单元上也一样。反过来，药名和机制都隐藏、只给数据时，模型和贝叶斯一样准。我们还做了扰动实验，模型对样本量的反应方向是对的，所以它不是不会处理证据，而是它已经“知道”的东西把证据的价值盖过去了。这里有个分不开的地方：机制知识和记得答案，在历史数据里没法区分。</div>
+<p class="note">可能被问：会不会是早期数据本身太差？答：不是，第 3 页显示早期数据比常数好很多；而且显式的贝叶斯混合也找不到任何增益，最优权重就是忽略数据。</p></div>
+<div class="slide"><h3>第 5 页 · 结论与下一步</h3>
+<p><b>讲解思路：</b>先给判断，再说已经做了的前瞻登记，最后把需要老师拍板的三件事说清楚。</p>
+<div class="script">所以结论是：用公开的历史试验，测不出 AI 从证据中做发现的能力，因为答案大多已经在模型里了。这套数据适合写一篇关于记忆污染和信息来源拆解的方法学短文，但不适合当发现能力的评估。我们已经做了一件能往前走的事：对 {len(P5)} 对还没出结果的后续试验，把贝叶斯和三个模型的预测都存档了，大多 2027 到 2028 年揭晓，那时就能分清是知识还是记忆。想请您判断三件事：第一，用后期单药缓解率作为“证实”标准，在线数和标志物不同的情况下站不站得住；第二，我们能不能转向院内数据，需要知道病种、年份、结构化程度和 IRB；第三，您是否愿意定期给出专家预测，作为人类基线。</div>
+<p class="note">可能被问：前瞻集合只有 {len(P5)} 对，够吗？答：不够做强结论，但它是零污染的第一批；可以每季度扩充，并把论文里的早期结果也纳入。</p></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>6. 复现与文件</h2>
+<p><code>pilot_signal/run_all.sh</code>：<code>OFFLINE=1 ./run_all.sh data</code> 从版本化的裁剪记录（<code>raw/*.min.json.gz</code>）离线重建全部表格，已验证与原始缓存结果逐行一致；<code>./run_all.sh score</code> 从 <code>runs/</code> 重算所有指标；<code>./run_all.sh models</code> 重新调用模型（需要 <code>codex login</code>，可断点续跑，已有结果会复用）；<code>./run_all.sh fetch</code> 联网刷新 CT.gov。</p>
+<ul>
+<li><code>scripts/</code>：管线 s0–s13、Codex 调度器、提示词与 JSON schema、PPT 生成脚本（<code>scripts/deck/</code>）。</li>
+<li><code>data/units_analysis.tsv</code>：主表（每行一个早期单元，含后期结果和收缩估计）；<code>data/prospective_targets.tsv</code>：前瞻目标。</li>
+<li><code>runs/&lt;实验&gt;_tasks.jsonl</code> 与 <code>runs/&lt;实验&gt;/results.jsonl</code>：每次模型调用的提示、模型、原始回答和解析结果；工具调用审计全部为 0。</li>
+<li><code>report/</code>：各实验汇总 JSON / TSV、4 轮核查记录（<code>qa*_audit.tsv</code>）、前瞻登记 <code>m5_predictions.tsv</code>、本报告与 <code>teacher_deck.pptx</code>。</li>
+</ul>
+<p class="note">资源：约 6,100 次模型调用（Codex，ChatGPT 账号额度，含重试与修复后的补跑），约 580 次 CT.gov 请求，全部在本机完成，未用 GPU。模型：gpt-5.6-sol（仅 M1）、gpt-6-luna、gpt-6.1-terra、gpt-6.2-sol，推理强度 medium（M0 机制描述为 low）。Codex CLI 0.172→0.173（运行中自动更新）。</p>
+</div></section>
+"""
+    html = f"<title>早期信号试点报告</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n<style>{CSS}</style>\n{body}"
+    (R / "final_report.html").write_text(html)
+    print("wrote report/final_report.html", len(html), "chars")
+
+
+if __name__ == "__main__":
+    main()

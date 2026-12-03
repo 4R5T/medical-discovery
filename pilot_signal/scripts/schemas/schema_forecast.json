@@ -1,0 +1,40 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "cohorts"
+ ],
+ "properties": {
+  "cohorts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "tumor",
+     "predicted_orr_pct",
+     "prob_orr_ge_20pct",
+     "recommend_followup",
+     "rationale"
+    ],
+    "properties": {
+     "tumor": {
+      "type": "string"
+     },
+     "predicted_orr_pct": {
+      "type": "number"
+     },
+     "prob_orr_ge_20pct": {
+      "type": "number"
+     },
+     "recommend_followup": {
+      "type": "boolean"
+     },
+     "rationale": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

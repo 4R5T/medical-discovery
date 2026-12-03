@@ -1,0 +1,6 @@
+# Python 3.11 (tested 3.11.13). Model calls additionally need the Codex CLI (tested 0.172–0.173) logged in via ChatGPT.
+pandas==2.3.3
+numpy==2.3.3
+scipy==1.16.2
+scikit-learn==1.7.2
+requests==2.32.5

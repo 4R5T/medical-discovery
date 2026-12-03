@@ -1,0 +1,61 @@
+kind	ids	verdict	reason
+early_unit	E0272|NCT02564900|ds-8201a|colorectal|1/20	correct	ICR ORR，HER2表达CRC扩展组 5.0%×20=1；单药；肿瘤正确 [背景: HER2表达筛选]
+early_unit	E0055|NCT01286987|talazoparib|pancreatic|2/13	correct	胰腺癌组直接计数 2/13；单药；肿瘤正确
+early_unit	E0238|NCT02372006|afatinib|sarcoma|3/39	wrong	篮子试验(神经外胚层肿瘤/横纹肌肉瘤/其他ErbB失调实体瘤)的MTD扩展组整体被标为sarcoma，只因conditions里有Rhabdomyosarcoma (trial_tumor)
+early_unit	E0033|NCT00652080|api 31510|cscc|13/61	wrong	把ITT(8/34)与PP(5/27)两个重叠人群相加成13/61；终点是外用乳膏治原位SCC的组织学完全清除(仅CR)，不是ORR
+early_unit	E0286|NCT02639546|cobimetinib|glioma|3/37	minor	计数对(HGG 0/5 + LGG 9.4%×32=3)，但HGG(RANO)和LGG(RECIST)被合并成glioma，粒度有争议
+early_unit	E0371|NCT04075396|lazertinib|nsclc|5/28	correct	26.7%×15=4 + 7.7%×13=1；单药；EGFRm、TKI经治
+early_unit	E0258|NCT02567656|rp6530|tcell_lymphoma|16/35	correct	6个单药组计数相加 16/35；PTCL+CTCL→tcell_lymphoma 合理
+early_unit	E0108|NCT01358721|bms-936558|rcc|14/91	correct	CR2+PR12=14/91，与ORR%结局一致；ccRCC；单药nivolumab
+early_unit	E0253|NCT02318329|fpa144|gastric|6/57	wrong	57例里49例来自"Part 2: Gastric or Other Solid Tumors"组(描述写明含膀胱癌)，整组被标为gastric；计数6/57本身对
+early_unit	E0203|NCT02054806|pembrolizumab|esophageal|7/23	correct	30.4%×23=7；单药；[背景: PD-L1+筛选]
+early_unit	E0030|NCT00830869|ixazomib|hnscc|1/14	correct	头颈癌组PR 1/14；单药
+early_unit	E0262|NCT02529995|azd9291|nsclc|19/31	correct	46.7%×15=7 + 75%×16=12；单药；[背景: EGFR-TKI经治]
+early_unit	E0360|NCT03708328|lomvastomig|esophageal|3/15	correct	ESCC扩展组 20%×15=3；单药
+early_unit	E0082|NCT01295827|pembrolizumab|nsclc|51/263	wrong	漏掉最大的NSCLC组"10 mg/kg Q3W (Parts C+F)"(n=287, 21.6%→62)，因为"C+F"里的"+"被COMBO_GROUP当成联合用药；应约为113/550
+early_unit	E0073|NCT01241292|bms-901608|myeloma|5/6	wrong	标题写明elotuzumab联合来那度胺/低剂量地塞米松；只登记了一个干预，所以被误判为单药(计数5/6本身对)
+early_unit	E0056|NCT01286987|talazoparib|sarcoma|0/14	correct	Ewing肉瘤组 0/14；单药
+early_unit	E0307|NCT02981108|hs-10296|nsclc|160/244	correct	II期扩展组 65.6%×244=160；单药；[背景: T790M+]
+early_unit	E0289|NCT02835690|pembrolizumab|nsclc|6/42	correct	0 + 23.1%×13=3 + 20%×15=3；单药
+early_unit	E0311|NCT03008187|men1703|aml|6/46	correct	50%×2=1 + 13.5%×37=5；AML ORR定义为CR/CRi/CRh/MLFS；单药
+early_unit	E0079|NCT01261312|guadecitabine|aml|79/206	minor	用的是CRc(CR+CRi+CRp)，不是ORR，漏了3例PR(应为82/206)；初治和复发难治AML被合并
+early_unit	E0382|NCT03807778|mobocertinib|nsclc|10/23	correct	研究者评估 43.5%×23=10；单药；[背景: EGFR ex20ins]
+early_unit	E0009|NCT00274742|blinatumomab|lymphoma_nos|25/76	wrong	Cheson 1999标准下ORR应包含CRu；记录里有5例CRu，被NON_RESP_CLASS的"unconfirmed"排除；应为30/76
+early_unit	E0410|NCT05460273|datopotamab deruxtecan|nsclc|18/40	correct	NSCLC组 45%×40=18；单药
+early_unit	E0070|NCT01177397|cc-223|breast|2/17	correct	HR+乳腺癌组 11.8%×17=2；单药
+early_unit	E0220|NCT02264613|alrn-6924|tcell_lymphoma|4/37	correct	两个PTCL单药扩展组 2+2=4/37；联合哌柏西利臂未计入
+early_unit	E0113|NCT01296932|bi 836826|cll|13/37	correct	PR合计13，CR/CRi=0；CLL；单药
+early_unit	E0361|NCT03520075|astx029|melanoma|4/32	correct	NRAS突变黑色素瘤 12.5%×32=4；肿瘤标签来自组描述，正确
+early_unit	E0357|NCT03708328|lomvastomig|melanoma|3/38	correct	Part B1黑色素瘤 7.9%×38=3；单药；[背景: CPI经治]
+early_unit	E0391|NCT04740034|amg 340|prostate|0/27	correct	9个可评估剂量组共27例，0应答；priming-dose组仍是单药
+early_unit	E0184|NCT02001623|tisotumab vedotin|cervical|13/55	correct	宫颈癌扩展组 24%×55=13；单药
+later_pair	E0262|NCT02529995->NCT03433469|azd9291|nsclc|14/27	correct	同药单药(新辅助后手术)，PR 51.9%×27=14；独立研究 [背景: I–IIIA期可切除新辅助，早期队列为TKI经治晚期]
+later_pair	E0137|NCT01957579->NCT02271945|medi-551|follicular|1/10	wrong	实为MEDI-551+MEDI0680联合组(组名用"and"，没被识别为联合)；而且是侵袭性B细胞淋巴瘤，对FL，靠lymphoma_nos宽匹配放行
+later_pair	E0225|NCT02007070->NCT03049618|pembrolizumab|nsclc|3/17	wrong	sEphB4-HSA+pembrolizumab联合(组描述写"pembrolizumab ... and EphB4-HSA")
+later_pair	E0289|NCT02835690->NCT03634241|pembrolizumab|nsclc|1/40	minor	单药，PR 1/40计数对；但终点是第6个月单时间点的mRECIST反应，不是最佳ORR；人群为I–II期或高危肺结节的预防试验
+later_pair	E0167|NCT01772004->NCT02572843|avelumab|nsclc|29/67	wrong	药物错误：durvalumab试验因通用别名"anti pd-l1"被链接到avelumab；所用计数还是"新辅助化疗后"的反应
+later_pair	E0082|NCT01295827->NCT03049618|pembrolizumab|nsclc|3/17	wrong	与上面同一个sEphB4-HSA+pembrolizumab联合组，被另一个早期单元重复使用
+later_pair	E0027|NCT00932698->NCT02412228|ixazomib|myeloma|12/12	wrong	ixazomib+环磷酰胺+地塞米松联合("Ixazomib Regimen")；[背景: 一线MM]
+later_pair	E0141|NCT01848834->NCT02778685|pembrolizumab|tnbc|15/24	wrong	来曲唑/氟维司群+哌柏西利+pembro联合；且为ER+乳腺癌，早期队列为TNBC(被tnbc/breast嵌套规则放行)
+later_pair	E0211|NCT02054806->NCT02991482|pembrolizumab|mesothelioma|20/144	wrong	把pembro臂(21.9%×73=16)和化疗对照臂(5.6%×71=4)相加；应为16/73
+later_pair	E0053|NCT01286987->NCT01945775|talazoparib|breast|137/219	correct	EMBRACA talazoparib臂 62.6%×219=137，对照臂已排除 [背景: gBRCA、HER2-，III期]
+later_pair	E0262|NCT02529995->NCT02759835|azd9291|nsclc|25/36	minor	首段osimertinib单药CR+PR 69.7%，但乘的是总N=36(含未在本研究首段用药的队列3和1例不可评估)；实际约23/33，率基本不变 [背景: 寡进展+局部消融]
+later_pair	E0082|NCT01295827->NCT02142738|pembrolizumab|nsclc|69/154	correct	KEYNOTE-024 pembro臂 44.8%×154=69 [背景: PD-L1≥50%，一线]
+later_pair	E0082|NCT01295827->NCT02705820|pembrolizumab|nsclc|41/48	wrong	把"Non- Responders"类别(41)当成了应答者；实际CR1+PR6=7/48 [背景: 一线化疗后维持]
+later_pair	E0118|NCT01631552->NCT04527991|sacituzumab govitecan-hziy|urothelial|70/355	correct	TROPiCS-04 SG臂 19.7%×355=70，对照臂已排除；III期
+later_pair	E0381|NCT04177823->NCT04896658|belantamab mafodotin|myeloma|10/10	wrong	belantamab+环磷酰胺+地塞米松联合(一个干预名里写了三种药)
+later_pair	E0142|NCT01848834->NCT03823131|pembrolizumab|hnscc|0/14	wrong	tavo-EP+pembrolizumab+epacadostat三联
+later_pair	E0191|NCT02180061->NCT04993677|pembrolizumab|melanoma|0/21	wrong	SEA-CD40+pembrolizumab联合
+later_pair	E0160|NCT01830816->NCT03202628|ixazomib|myeloma|2/8	wrong	ixazomib+泊马度胺+地塞米松+ASCT联合；终点是≥VGPR率，不是ORR
+later_pair	E0215|NCT02054806->NCT02888665|pembrolizumab|sarcoma|4/31	wrong	pembrolizumab+多柔比星联合
+later_pair	E0082|NCT01295827->NCT02638090|pembrolizumab|nsclc|11/40	correct	随机II期的Arm A pembro单药 28%×40=11；vorinostat联合臂已排除
+later_pair	E0225|NCT02007070->NCT05691829|pembrolizumab|nsclc|4/13	wrong	pembrolizumab+化疗+非消融放疗 [背景: 一线]
+later_pair	E0206|NCT02054806->NCT04190056|pembrolizumab|breast|0/1	wrong	pembrolizumab+他莫昔芬联合；该"ORR"定义包含SD；n=1
+later_pair	E0027|NCT00932698->NCT01415882|ixazomib|myeloma|0/32	wrong	ixazomib±地塞米松；结局值0.3438是比例(单位"proportion of participants")，被当成人数取整为0，实际约11/32
+later_pair	E0082|NCT01295827->NCT02407171|pembrolizumab|nsclc|0/3	wrong	pembrolizumab+SBRT放疗联合；主组"Lung Targets + MK-3475"(10例，1 PR)因"+"被丢弃
+later_pair	E0120|NCT01492088->NCT01909934|brentuximab vedotin|lymphoma_nos|32/50	correct	sALCL的IV期单药研究 64%×50=32；与早期sALCL同病(taxonomy没有ALCL标签，靠lymphoma_nos碰巧匹配)
+later_pair	E0082|NCT01295827->NCT04725188|pembrolizumab|nsclc|5/83	wrong	pembrolizumab/vibostolimab共配制剂(两种抗体的固定组合)，不是pembro单药；"/"没被识别为联合
+later_pair	E0213|NCT02054806->NCT03358472|pembrolizumab|hnscc|4/19	correct	KEYNOTE-669 pembro单药臂 21.1%×19=4，联合臂和EXTREME已排除 [背景: 一线R/M]
+later_pair	E0225|NCT02007070->NCT03257722|pembrolizumab|nsclc|0/2	wrong	pembrolizumab+idelalisib联合(结局标题就是"to Combination Therapy")
+later_pair	E0141|NCT01848834->NCT02971761|pembrolizumab|tnbc|2/16	wrong	pembrolizumab+enobosarm联合 [背景: AR+ TNBC]
+later_pair	E0155|NCT01693562->NCT04216290|medi4736|urothelial|2/5	wrong	durvalumab+同步放化疗(保膀胱)；终点是临床完全缓解，不是ORR

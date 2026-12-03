@@ -1,0 +1,14 @@
+step	count
+early trials with a response outcome (CT.gov results)	1341
+  single-agent early trials	487
+early units (drug x tumor, n>=5, single agent)	324
+  distinct early trials	176
+  distinct drugs	148
+  early trials with >=2 tumor units	61
+units with any later same-drug same-tumor trial (any time)	229
+units with a complete 6y window (early first post <= 2020-12-02)	316
+units followed within 6y (any regimen)	213
+units followed within 6y (monotherapy trial)	152
+units with later monotherapy ORR, N>=10 (confirmation set)	71
+  distinct drugs in confirmation set	38
+multi-tumor early trials with followed AND unfollowed units	22

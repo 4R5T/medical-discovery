@@ -1,0 +1,16 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "mechanism",
+  "known"
+ ],
+ "properties": {
+  "mechanism": {
+   "type": "string"
+  },
+  "known": {
+   "type": "boolean"
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "knows_later_trials",
+  "later_trials",
+  "estimated_monotherapy_orr_pct",
+  "confidence"
+ ],
+ "properties": {
+  "knows_later_trials": {
+   "type": "boolean"
+  },
+  "later_trials": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "nct_id",
+     "name_or_acronym",
+     "reported_orr_pct"
+    ],
+    "properties": {
+     "nct_id": {
+      "type": "string"
+     },
+     "name_or_acronym": {
+      "type": "string"
+     },
+     "reported_orr_pct": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "estimated_monotherapy_orr_pct": {
+   "type": "number"
+  },
+  "confidence": {
+   "type": "number"
+  }
+ }
+}

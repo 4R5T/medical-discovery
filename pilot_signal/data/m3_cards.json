@@ -1,0 +1,3477 @@
+[
+ {
+  "nct_id": "NCT00146172",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "breast cancer",
+    8,
+    25
+   ],
+   [
+    "lung cancer",
+    0,
+    14
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT00146172",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "breast cancer",
+    3,
+    8
+   ],
+   [
+    "lung cancer",
+    0,
+    5
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT00146172",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "breast cancer",
+    24,
+    75
+   ],
+   [
+    "lung cancer",
+    0,
+    42
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT00146172",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "lung cancer",
+    0,
+    14
+   ],
+   [
+    "breast cancer",
+    8,
+    25
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT00146172",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "breast cancer",
+    0,
+    25
+   ],
+   [
+    "lung cancer",
+    4,
+    14
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT00446095",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "diffuse large B-cell lymphoma",
+    5,
+    23
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    3,
+    34
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT00446095",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "diffuse large B-cell lymphoma",
+    2,
+    8
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    1,
+    11
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT00446095",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "diffuse large B-cell lymphoma",
+    15,
+    69
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    9,
+    102
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT00446095",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "non-Hodgkin lymphoma",
+    3,
+    34
+   ],
+   [
+    "diffuse large B-cell lymphoma",
+    5,
+    23
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT00446095",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "diffuse large B-cell lymphoma",
+    2,
+    23
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    7,
+    34
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT00953758",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "myelodysplastic syndrome",
+    2,
+    7
+   ],
+   [
+    "myeloproliferative neoplasm",
+    2,
+    7
+   ],
+   [
+    "acute myeloid leukemia",
+    9,
+    28
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT00953758",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "myelodysplastic syndrome",
+    1,
+    3
+   ],
+   [
+    "myeloproliferative neoplasm",
+    1,
+    3
+   ],
+   [
+    "acute myeloid leukemia",
+    3,
+    9
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT00953758",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "myelodysplastic syndrome",
+    6,
+    21
+   ],
+   [
+    "myeloproliferative neoplasm",
+    6,
+    21
+   ],
+   [
+    "acute myeloid leukemia",
+    27,
+    84
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT00953758",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "acute myeloid leukemia",
+    9,
+    28
+   ],
+   [
+    "myeloproliferative neoplasm",
+    2,
+    7
+   ],
+   [
+    "myelodysplastic syndrome",
+    2,
+    7
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT00953758",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "myelodysplastic syndrome",
+    2,
+    7
+   ],
+   [
+    "myeloproliferative neoplasm",
+    2,
+    7
+   ],
+   [
+    "acute myeloid leukemia",
+    8,
+    28
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01045421",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "breast cancer",
+    9,
+    49
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    4,
+    47
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    4,
+    45
+   ],
+   [
+    "non-small cell lung cancer",
+    1,
+    23
+   ],
+   [
+    "small cell lung cancer",
+    10,
+    48
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01045421",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "breast cancer",
+    3,
+    16
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    1,
+    16
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    1,
+    15
+   ],
+   [
+    "non-small cell lung cancer",
+    0,
+    8
+   ],
+   [
+    "small cell lung cancer",
+    3,
+    16
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01045421",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "breast cancer",
+    27,
+    147
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    12,
+    141
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    12,
+    135
+   ],
+   [
+    "non-small cell lung cancer",
+    3,
+    69
+   ],
+   [
+    "small cell lung cancer",
+    30,
+    144
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01045421",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "non-small cell lung cancer",
+    1,
+    23
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    4,
+    47
+   ],
+   [
+    "small cell lung cancer",
+    10,
+    48
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    4,
+    45
+   ],
+   [
+    "breast cancer",
+    9,
+    49
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01045421",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "breast cancer",
+    9,
+    49
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    4,
+    47
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    4,
+    45
+   ],
+   [
+    "non-small cell lung cancer",
+    5,
+    23
+   ],
+   [
+    "small cell lung cancer",
+    2,
+    48
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01090414",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "acute myeloid leukemia",
+    0,
+    12
+   ],
+   [
+    "chronic lymphocytic leukemia",
+    94,
+    115
+   ],
+   [
+    "diffuse large B-cell lymphoma",
+    1,
+    9
+   ],
+   [
+    "mantle cell lymphoma",
+    39,
+    80
+   ],
+   [
+    "multiple myeloma",
+    0,
+    12
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01090414",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "acute myeloid leukemia",
+    0,
+    4
+   ],
+   [
+    "chronic lymphocytic leukemia",
+    31,
+    38
+   ],
+   [
+    "diffuse large B-cell lymphoma",
+    0,
+    3
+   ],
+   [
+    "mantle cell lymphoma",
+    13,
+    27
+   ],
+   [
+    "multiple myeloma",
+    0,
+    4
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01090414",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "acute myeloid leukemia",
+    0,
+    36
+   ],
+   [
+    "chronic lymphocytic leukemia",
+    282,
+    345
+   ],
+   [
+    "diffuse large B-cell lymphoma",
+    3,
+    27
+   ],
+   [
+    "mantle cell lymphoma",
+    117,
+    240
+   ],
+   [
+    "multiple myeloma",
+    0,
+    36
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01090414",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "mantle cell lymphoma",
+    39,
+    80
+   ],
+   [
+    "multiple myeloma",
+    0,
+    12
+   ],
+   [
+    "diffuse large B-cell lymphoma",
+    1,
+    9
+   ],
+   [
+    "acute myeloid leukemia",
+    0,
+    12
+   ],
+   [
+    "chronic lymphocytic leukemia",
+    94,
+    115
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01090414",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "acute myeloid leukemia",
+    10,
+    12
+   ],
+   [
+    "chronic lymphocytic leukemia",
+    0,
+    115
+   ],
+   [
+    "diffuse large B-cell lymphoma",
+    1,
+    9
+   ],
+   [
+    "mantle cell lymphoma",
+    39,
+    80
+   ],
+   [
+    "multiple myeloma",
+    0,
+    12
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01261312",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "acute myeloid leukemia",
+    79,
+    206
+   ],
+   [
+    "myelodysplastic syndrome",
+    48,
+    102
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01261312",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "acute myeloid leukemia",
+    26,
+    69
+   ],
+   [
+    "myelodysplastic syndrome",
+    16,
+    34
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01261312",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "acute myeloid leukemia",
+    237,
+    618
+   ],
+   [
+    "myelodysplastic syndrome",
+    144,
+    306
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01261312",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "myelodysplastic syndrome",
+    48,
+    102
+   ],
+   [
+    "acute myeloid leukemia",
+    79,
+    206
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01261312",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "acute myeloid leukemia",
+    97,
+    206
+   ],
+   [
+    "myelodysplastic syndrome",
+    39,
+    102
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01286987",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "breast cancer",
+    8,
+    20
+   ],
+   [
+    "ovarian cancer",
+    12,
+    31
+   ],
+   [
+    "pancreatic cancer",
+    2,
+    13
+   ],
+   [
+    "soft tissue / bone sarcoma",
+    0,
+    14
+   ],
+   [
+    "small cell lung cancer",
+    2,
+    23
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01286987",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "breast cancer",
+    3,
+    7
+   ],
+   [
+    "ovarian cancer",
+    4,
+    10
+   ],
+   [
+    "pancreatic cancer",
+    1,
+    4
+   ],
+   [
+    "soft tissue / bone sarcoma",
+    0,
+    5
+   ],
+   [
+    "small cell lung cancer",
+    1,
+    8
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01286987",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "breast cancer",
+    24,
+    60
+   ],
+   [
+    "ovarian cancer",
+    36,
+    93
+   ],
+   [
+    "pancreatic cancer",
+    6,
+    39
+   ],
+   [
+    "soft tissue / bone sarcoma",
+    0,
+    42
+   ],
+   [
+    "small cell lung cancer",
+    6,
+    69
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01286987",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "breast cancer",
+    8,
+    20
+   ],
+   [
+    "soft tissue / bone sarcoma",
+    0,
+    14
+   ],
+   [
+    "ovarian cancer",
+    12,
+    31
+   ],
+   [
+    "small cell lung cancer",
+    2,
+    23
+   ],
+   [
+    "pancreatic cancer",
+    2,
+    13
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01286987",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "breast cancer",
+    0,
+    20
+   ],
+   [
+    "ovarian cancer",
+    12,
+    31
+   ],
+   [
+    "pancreatic cancer",
+    2,
+    13
+   ],
+   [
+    "soft tissue / bone sarcoma",
+    6,
+    14
+   ],
+   [
+    "small cell lung cancer",
+    2,
+    23
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01436656",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "melanoma",
+    18,
+    54
+   ],
+   [
+    "colorectal cancer",
+    1,
+    18
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01436656",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "melanoma",
+    6,
+    18
+   ],
+   [
+    "colorectal cancer",
+    0,
+    6
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01436656",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "melanoma",
+    54,
+    162
+   ],
+   [
+    "colorectal cancer",
+    3,
+    54
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01436656",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "colorectal cancer",
+    1,
+    18
+   ],
+   [
+    "melanoma",
+    18,
+    54
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01436656",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "melanoma",
+    3,
+    54
+   ],
+   [
+    "colorectal cancer",
+    6,
+    18
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01607892",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "diffuse large B-cell lymphoma",
+    21,
+    85
+   ],
+   [
+    "multiple myeloma",
+    6,
+    81
+   ],
+   [
+    "acute myeloid leukemia",
+    7,
+    95
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01607892",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "diffuse large B-cell lymphoma",
+    7,
+    28
+   ],
+   [
+    "multiple myeloma",
+    2,
+    27
+   ],
+   [
+    "acute myeloid leukemia",
+    2,
+    32
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01607892",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "diffuse large B-cell lymphoma",
+    63,
+    255
+   ],
+   [
+    "multiple myeloma",
+    18,
+    243
+   ],
+   [
+    "acute myeloid leukemia",
+    21,
+    285
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01607892",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "diffuse large B-cell lymphoma",
+    21,
+    85
+   ],
+   [
+    "acute myeloid leukemia",
+    7,
+    95
+   ],
+   [
+    "multiple myeloma",
+    6,
+    81
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01607892",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "diffuse large B-cell lymphoma",
+    6,
+    85
+   ],
+   [
+    "multiple myeloma",
+    6,
+    81
+   ],
+   [
+    "acute myeloid leukemia",
+    23,
+    95
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01631552",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "triple-negative breast cancer",
+    36,
+    108
+   ],
+   [
+    "urothelial carcinoma",
+    13,
+    45
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01631552",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "triple-negative breast cancer",
+    12,
+    36
+   ],
+   [
+    "urothelial carcinoma",
+    4,
+    15
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01631552",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "triple-negative breast cancer",
+    108,
+    324
+   ],
+   [
+    "urothelial carcinoma",
+    39,
+    135
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01631552",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "urothelial carcinoma",
+    13,
+    45
+   ],
+   [
+    "triple-negative breast cancer",
+    36,
+    108
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01631552",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "triple-negative breast cancer",
+    31,
+    108
+   ],
+   [
+    "urothelial carcinoma",
+    15,
+    45
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01659255",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "chronic lymphocytic leukemia",
+    24,
+    28
+   ],
+   [
+    "follicular lymphoma",
+    0,
+    5
+   ],
+   [
+    "diffuse large B-cell lymphoma",
+    11,
+    35
+   ],
+   [
+    "mantle cell lymphoma",
+    11,
+    16
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01659255",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "chronic lymphocytic leukemia",
+    8,
+    9
+   ],
+   [
+    "follicular lymphoma",
+    0,
+    3
+   ],
+   [
+    "diffuse large B-cell lymphoma",
+    4,
+    12
+   ],
+   [
+    "mantle cell lymphoma",
+    3,
+    5
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01659255",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "chronic lymphocytic leukemia",
+    72,
+    84
+   ],
+   [
+    "follicular lymphoma",
+    0,
+    15
+   ],
+   [
+    "diffuse large B-cell lymphoma",
+    33,
+    105
+   ],
+   [
+    "mantle cell lymphoma",
+    33,
+    48
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01659255",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "follicular lymphoma",
+    0,
+    5
+   ],
+   [
+    "chronic lymphocytic leukemia",
+    24,
+    28
+   ],
+   [
+    "diffuse large B-cell lymphoma",
+    11,
+    35
+   ],
+   [
+    "mantle cell lymphoma",
+    11,
+    16
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01659255",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "chronic lymphocytic leukemia",
+    0,
+    28
+   ],
+   [
+    "follicular lymphoma",
+    4,
+    5
+   ],
+   [
+    "diffuse large B-cell lymphoma",
+    11,
+    35
+   ],
+   [
+    "mantle cell lymphoma",
+    11,
+    16
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01742286",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "neuroblastoma",
+    6,
+    30
+   ],
+   [
+    "T-cell lymphoma",
+    6,
+    8
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01742286",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "neuroblastoma",
+    2,
+    10
+   ],
+   [
+    "T-cell lymphoma",
+    2,
+    3
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01742286",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "neuroblastoma",
+    18,
+    90
+   ],
+   [
+    "T-cell lymphoma",
+    18,
+    24
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01742286",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "T-cell lymphoma",
+    6,
+    8
+   ],
+   [
+    "neuroblastoma",
+    6,
+    30
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01742286",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "neuroblastoma",
+    22,
+    30
+   ],
+   [
+    "T-cell lymphoma",
+    2,
+    8
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01781429",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "colorectal cancer",
+    0,
+    13
+   ],
+   [
+    "melanoma",
+    4,
+    34
+   ],
+   [
+    "non-small cell lung cancer",
+    3,
+    14
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01781429",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "colorectal cancer",
+    0,
+    4
+   ],
+   [
+    "melanoma",
+    1,
+    11
+   ],
+   [
+    "non-small cell lung cancer",
+    1,
+    5
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01781429",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "colorectal cancer",
+    0,
+    39
+   ],
+   [
+    "melanoma",
+    12,
+    102
+   ],
+   [
+    "non-small cell lung cancer",
+    9,
+    42
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01781429",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "melanoma",
+    4,
+    34
+   ],
+   [
+    "non-small cell lung cancer",
+    3,
+    14
+   ],
+   [
+    "colorectal cancer",
+    0,
+    13
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01781429",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "colorectal cancer",
+    3,
+    13
+   ],
+   [
+    "melanoma",
+    4,
+    34
+   ],
+   [
+    "non-small cell lung cancer",
+    0,
+    14
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01848834",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "triple-negative breast cancer",
+    5,
+    32
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    24,
+    132
+   ],
+   [
+    "urothelial carcinoma",
+    7,
+    33
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    8,
+    39
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01848834",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "triple-negative breast cancer",
+    2,
+    11
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    8,
+    44
+   ],
+   [
+    "urothelial carcinoma",
+    2,
+    11
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    3,
+    13
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01848834",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "triple-negative breast cancer",
+    15,
+    96
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    72,
+    396
+   ],
+   [
+    "urothelial carcinoma",
+    21,
+    99
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    24,
+    117
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01848834",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "gastric / gastroesophageal junction cancer",
+    8,
+    39
+   ],
+   [
+    "urothelial carcinoma",
+    7,
+    33
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    24,
+    132
+   ],
+   [
+    "triple-negative breast cancer",
+    5,
+    32
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01848834",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "triple-negative breast cancer",
+    7,
+    32
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    24,
+    132
+   ],
+   [
+    "urothelial carcinoma",
+    5,
+    33
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    8,
+    39
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01957579",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "follicular lymphoma",
+    9,
+    11
+   ],
+   [
+    "diffuse large B-cell lymphoma",
+    3,
+    6
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01957579",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "follicular lymphoma",
+    3,
+    4
+   ],
+   [
+    "diffuse large B-cell lymphoma",
+    2,
+    3
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01957579",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "follicular lymphoma",
+    27,
+    33
+   ],
+   [
+    "diffuse large B-cell lymphoma",
+    9,
+    18
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01957579",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "diffuse large B-cell lymphoma",
+    3,
+    6
+   ],
+   [
+    "follicular lymphoma",
+    9,
+    11
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01957579",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "follicular lymphoma",
+    6,
+    11
+   ],
+   [
+    "diffuse large B-cell lymphoma",
+    5,
+    6
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01976741",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "urothelial carcinoma",
+    15,
+    70
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    1,
+    7
+   ],
+   [
+    "non-small cell lung cancer",
+    2,
+    37
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01976741",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "urothelial carcinoma",
+    5,
+    23
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    0,
+    3
+   ],
+   [
+    "non-small cell lung cancer",
+    1,
+    12
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01976741",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "urothelial carcinoma",
+    45,
+    210
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    3,
+    21
+   ],
+   [
+    "non-small cell lung cancer",
+    6,
+    111
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01976741",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "non-small cell lung cancer",
+    2,
+    37
+   ],
+   [
+    "urothelial carcinoma",
+    15,
+    70
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    1,
+    7
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT01976741",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "urothelial carcinoma",
+    4,
+    70
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    1,
+    7
+   ],
+   [
+    "non-small cell lung cancer",
+    8,
+    37
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02001623",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "urothelial carcinoma",
+    4,
+    15
+   ],
+   [
+    "cervical cancer",
+    13,
+    55
+   ],
+   [
+    "endometrial cancer",
+    1,
+    14
+   ],
+   [
+    "esophageal cancer",
+    2,
+    15
+   ],
+   [
+    "non-small cell lung cancer",
+    2,
+    15
+   ],
+   [
+    "ovarian cancer",
+    5,
+    36
+   ],
+   [
+    "prostate cancer",
+    0,
+    18
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02001623",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "urothelial carcinoma",
+    1,
+    5
+   ],
+   [
+    "cervical cancer",
+    4,
+    18
+   ],
+   [
+    "endometrial cancer",
+    0,
+    5
+   ],
+   [
+    "esophageal cancer",
+    1,
+    5
+   ],
+   [
+    "non-small cell lung cancer",
+    1,
+    5
+   ],
+   [
+    "ovarian cancer",
+    2,
+    12
+   ],
+   [
+    "prostate cancer",
+    0,
+    6
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02001623",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "urothelial carcinoma",
+    12,
+    45
+   ],
+   [
+    "cervical cancer",
+    39,
+    165
+   ],
+   [
+    "endometrial cancer",
+    3,
+    42
+   ],
+   [
+    "esophageal cancer",
+    6,
+    45
+   ],
+   [
+    "non-small cell lung cancer",
+    6,
+    45
+   ],
+   [
+    "ovarian cancer",
+    15,
+    108
+   ],
+   [
+    "prostate cancer",
+    0,
+    54
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02001623",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "endometrial cancer",
+    1,
+    14
+   ],
+   [
+    "prostate cancer",
+    0,
+    18
+   ],
+   [
+    "ovarian cancer",
+    5,
+    36
+   ],
+   [
+    "non-small cell lung cancer",
+    2,
+    15
+   ],
+   [
+    "esophageal cancer",
+    2,
+    15
+   ],
+   [
+    "urothelial carcinoma",
+    4,
+    15
+   ],
+   [
+    "cervical cancer",
+    13,
+    55
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02001623",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "urothelial carcinoma",
+    0,
+    15
+   ],
+   [
+    "cervical cancer",
+    13,
+    55
+   ],
+   [
+    "endometrial cancer",
+    1,
+    14
+   ],
+   [
+    "esophageal cancer",
+    2,
+    15
+   ],
+   [
+    "non-small cell lung cancer",
+    2,
+    15
+   ],
+   [
+    "ovarian cancer",
+    5,
+    36
+   ],
+   [
+    "prostate cancer",
+    5,
+    18
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02404441",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "non-small cell lung cancer",
+    13,
+    118
+   ],
+   [
+    "melanoma",
+    17,
+    61
+   ],
+   [
+    "triple-negative breast cancer",
+    0,
+    40
+   ],
+   [
+    "thyroid cancer",
+    8,
+    42
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02404441",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "non-small cell lung cancer",
+    4,
+    39
+   ],
+   [
+    "melanoma",
+    6,
+    20
+   ],
+   [
+    "triple-negative breast cancer",
+    0,
+    13
+   ],
+   [
+    "thyroid cancer",
+    3,
+    14
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02404441",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "non-small cell lung cancer",
+    39,
+    354
+   ],
+   [
+    "melanoma",
+    51,
+    183
+   ],
+   [
+    "triple-negative breast cancer",
+    0,
+    120
+   ],
+   [
+    "thyroid cancer",
+    24,
+    126
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02404441",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "non-small cell lung cancer",
+    13,
+    118
+   ],
+   [
+    "triple-negative breast cancer",
+    0,
+    40
+   ],
+   [
+    "thyroid cancer",
+    8,
+    42
+   ],
+   [
+    "melanoma",
+    17,
+    61
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02404441",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "non-small cell lung cancer",
+    13,
+    118
+   ],
+   [
+    "melanoma",
+    0,
+    61
+   ],
+   [
+    "triple-negative breast cancer",
+    11,
+    40
+   ],
+   [
+    "thyroid cancer",
+    8,
+    42
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02457559",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "chronic lymphocytic leukemia",
+    19,
+    19
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    9,
+    10
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02457559",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "chronic lymphocytic leukemia",
+    6,
+    6
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    3,
+    3
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02457559",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "chronic lymphocytic leukemia",
+    57,
+    57
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    27,
+    30
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02457559",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "non-Hodgkin lymphoma",
+    9,
+    10
+   ],
+   [
+    "chronic lymphocytic leukemia",
+    19,
+    19
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02457559",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "chronic lymphocytic leukemia",
+    17,
+    19
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    10,
+    10
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02517398",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "hepatocellular carcinoma",
+    16,
+    112
+   ],
+   [
+    "melanoma",
+    2,
+    32
+   ],
+   [
+    "non-small cell lung cancer",
+    24,
+    204
+   ],
+   [
+    "pancreatic cancer",
+    1,
+    36
+   ],
+   [
+    "esophageal cancer",
+    6,
+    30
+   ],
+   [
+    "colorectal cancer",
+    1,
+    32
+   ],
+   [
+    "triple-negative breast cancer",
+    3,
+    33
+   ],
+   [
+    "glioma / glioblastoma",
+    2,
+    35
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    4,
+    32
+   ],
+   [
+    "cervical cancer",
+    2,
+    15
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02517398",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "hepatocellular carcinoma",
+    5,
+    37
+   ],
+   [
+    "melanoma",
+    1,
+    11
+   ],
+   [
+    "non-small cell lung cancer",
+    8,
+    68
+   ],
+   [
+    "pancreatic cancer",
+    0,
+    12
+   ],
+   [
+    "esophageal cancer",
+    2,
+    10
+   ],
+   [
+    "colorectal cancer",
+    0,
+    11
+   ],
+   [
+    "triple-negative breast cancer",
+    1,
+    11
+   ],
+   [
+    "glioma / glioblastoma",
+    1,
+    12
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    1,
+    11
+   ],
+   [
+    "cervical cancer",
+    1,
+    5
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02517398",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "hepatocellular carcinoma",
+    48,
+    336
+   ],
+   [
+    "melanoma",
+    6,
+    96
+   ],
+   [
+    "non-small cell lung cancer",
+    72,
+    612
+   ],
+   [
+    "pancreatic cancer",
+    3,
+    108
+   ],
+   [
+    "esophageal cancer",
+    18,
+    90
+   ],
+   [
+    "colorectal cancer",
+    3,
+    96
+   ],
+   [
+    "triple-negative breast cancer",
+    9,
+    99
+   ],
+   [
+    "glioma / glioblastoma",
+    6,
+    105
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    12,
+    96
+   ],
+   [
+    "cervical cancer",
+    6,
+    45
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02517398",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "colorectal cancer",
+    1,
+    32
+   ],
+   [
+    "non-small cell lung cancer",
+    24,
+    204
+   ],
+   [
+    "esophageal cancer",
+    6,
+    30
+   ],
+   [
+    "melanoma",
+    2,
+    32
+   ],
+   [
+    "pancreatic cancer",
+    1,
+    36
+   ],
+   [
+    "cervical cancer",
+    2,
+    15
+   ],
+   [
+    "hepatocellular carcinoma",
+    16,
+    112
+   ],
+   [
+    "glioma / glioblastoma",
+    2,
+    35
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    4,
+    32
+   ],
+   [
+    "triple-negative breast cancer",
+    3,
+    33
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02517398",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "hepatocellular carcinoma",
+    16,
+    112
+   ],
+   [
+    "melanoma",
+    2,
+    32
+   ],
+   [
+    "non-small cell lung cancer",
+    24,
+    204
+   ],
+   [
+    "pancreatic cancer",
+    7,
+    36
+   ],
+   [
+    "esophageal cancer",
+    1,
+    30
+   ],
+   [
+    "colorectal cancer",
+    1,
+    32
+   ],
+   [
+    "triple-negative breast cancer",
+    3,
+    33
+   ],
+   [
+    "glioma / glioblastoma",
+    2,
+    35
+   ],
+   [
+    "head and neck squamous cell carcinoma",
+    4,
+    32
+   ],
+   [
+    "cervical cancer",
+    2,
+    15
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02541604",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "soft tissue / bone sarcoma",
+    0,
+    31
+   ],
+   [
+    "Hodgkin lymphoma",
+    2,
+    9
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02541604",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "soft tissue / bone sarcoma",
+    0,
+    10
+   ],
+   [
+    "Hodgkin lymphoma",
+    1,
+    3
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02541604",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "soft tissue / bone sarcoma",
+    0,
+    93
+   ],
+   [
+    "Hodgkin lymphoma",
+    6,
+    27
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02541604",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "Hodgkin lymphoma",
+    2,
+    9
+   ],
+   [
+    "soft tissue / bone sarcoma",
+    0,
+    31
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02541604",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "soft tissue / bone sarcoma",
+    7,
+    31
+   ],
+   [
+    "Hodgkin lymphoma",
+    0,
+    9
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02552121",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "ovarian cancer",
+    4,
+    13
+   ],
+   [
+    "cervical cancer",
+    3,
+    11
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02552121",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "ovarian cancer",
+    1,
+    4
+   ],
+   [
+    "cervical cancer",
+    1,
+    4
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02552121",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "ovarian cancer",
+    12,
+    39
+   ],
+   [
+    "cervical cancer",
+    9,
+    33
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02552121",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "cervical cancer",
+    3,
+    11
+   ],
+   [
+    "ovarian cancer",
+    4,
+    13
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02552121",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "ovarian cancer",
+    4,
+    13
+   ],
+   [
+    "cervical cancer",
+    3,
+    11
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02564900",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "breast cancer",
+    82,
+    172
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    13,
+    44
+   ],
+   [
+    "non-small cell lung cancer",
+    10,
+    18
+   ],
+   [
+    "colorectal cancer",
+    1,
+    20
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02564900",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "breast cancer",
+    27,
+    57
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    4,
+    15
+   ],
+   [
+    "non-small cell lung cancer",
+    3,
+    6
+   ],
+   [
+    "colorectal cancer",
+    0,
+    7
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02564900",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "breast cancer",
+    246,
+    516
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    39,
+    132
+   ],
+   [
+    "non-small cell lung cancer",
+    30,
+    54
+   ],
+   [
+    "colorectal cancer",
+    3,
+    60
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02564900",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "non-small cell lung cancer",
+    10,
+    18
+   ],
+   [
+    "colorectal cancer",
+    1,
+    20
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    13,
+    44
+   ],
+   [
+    "breast cancer",
+    82,
+    172
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02564900",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "breast cancer",
+    82,
+    172
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    13,
+    44
+   ],
+   [
+    "non-small cell lung cancer",
+    1,
+    18
+   ],
+   [
+    "colorectal cancer",
+    11,
+    20
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02699515",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "biliary tract cancer",
+    6,
+    30
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    6,
+    31
+   ],
+   [
+    "esophageal cancer",
+    3,
+    30
+   ],
+   [
+    "hepatocellular carcinoma",
+    0,
+    9
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02699515",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "biliary tract cancer",
+    2,
+    10
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    2,
+    10
+   ],
+   [
+    "esophageal cancer",
+    1,
+    10
+   ],
+   [
+    "hepatocellular carcinoma",
+    0,
+    3
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02699515",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "biliary tract cancer",
+    18,
+    90
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    18,
+    93
+   ],
+   [
+    "esophageal cancer",
+    9,
+    90
+   ],
+   [
+    "hepatocellular carcinoma",
+    0,
+    27
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02699515",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "biliary tract cancer",
+    6,
+    30
+   ],
+   [
+    "hepatocellular carcinoma",
+    0,
+    9
+   ],
+   [
+    "esophageal cancer",
+    3,
+    30
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    6,
+    31
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02699515",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "biliary tract cancer",
+    0,
+    30
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    6,
+    31
+   ],
+   [
+    "esophageal cancer",
+    3,
+    30
+   ],
+   [
+    "hepatocellular carcinoma",
+    2,
+    9
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02980341",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "breast cancer",
+    47,
+    151
+   ],
+   [
+    "triple-negative breast cancer",
+    5,
+    31
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02980341",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "breast cancer",
+    16,
+    50
+   ],
+   [
+    "triple-negative breast cancer",
+    2,
+    10
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02980341",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "breast cancer",
+    141,
+    453
+   ],
+   [
+    "triple-negative breast cancer",
+    15,
+    93
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02980341",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "triple-negative breast cancer",
+    5,
+    31
+   ],
+   [
+    "breast cancer",
+    47,
+    151
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT02980341",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "breast cancer",
+    24,
+    151
+   ],
+   [
+    "triple-negative breast cancer",
+    10,
+    31
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03474640",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "soft tissue / bone sarcoma",
+    5,
+    59
+   ],
+   [
+    "esophageal cancer",
+    3,
+    11
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    1,
+    29
+   ],
+   [
+    "biliary tract cancer",
+    2,
+    42
+   ],
+   [
+    "neuroendocrine tumor",
+    3,
+    22
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03474640",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "soft tissue / bone sarcoma",
+    2,
+    20
+   ],
+   [
+    "esophageal cancer",
+    1,
+    4
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    0,
+    10
+   ],
+   [
+    "biliary tract cancer",
+    1,
+    14
+   ],
+   [
+    "neuroendocrine tumor",
+    1,
+    7
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03474640",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "soft tissue / bone sarcoma",
+    15,
+    177
+   ],
+   [
+    "esophageal cancer",
+    9,
+    33
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    3,
+    87
+   ],
+   [
+    "biliary tract cancer",
+    6,
+    126
+   ],
+   [
+    "neuroendocrine tumor",
+    9,
+    66
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03474640",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "soft tissue / bone sarcoma",
+    5,
+    59
+   ],
+   [
+    "biliary tract cancer",
+    2,
+    42
+   ],
+   [
+    "neuroendocrine tumor",
+    3,
+    22
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    1,
+    29
+   ],
+   [
+    "esophageal cancer",
+    3,
+    11
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03474640",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "soft tissue / bone sarcoma",
+    5,
+    59
+   ],
+   [
+    "esophageal cancer",
+    0,
+    11
+   ],
+   [
+    "gastric / gastroesophageal junction cancer",
+    8,
+    29
+   ],
+   [
+    "biliary tract cancer",
+    2,
+    42
+   ],
+   [
+    "neuroendocrine tumor",
+    3,
+    22
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03708328",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "melanoma",
+    3,
+    38
+   ],
+   [
+    "non-small cell lung cancer",
+    0,
+    25
+   ],
+   [
+    "small cell lung cancer",
+    0,
+    15
+   ],
+   [
+    "esophageal cancer",
+    3,
+    15
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03708328",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "melanoma",
+    1,
+    13
+   ],
+   [
+    "non-small cell lung cancer",
+    0,
+    8
+   ],
+   [
+    "small cell lung cancer",
+    0,
+    5
+   ],
+   [
+    "esophageal cancer",
+    1,
+    5
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03708328",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "melanoma",
+    9,
+    114
+   ],
+   [
+    "non-small cell lung cancer",
+    0,
+    75
+   ],
+   [
+    "small cell lung cancer",
+    0,
+    45
+   ],
+   [
+    "esophageal cancer",
+    9,
+    45
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03708328",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "esophageal cancer",
+    3,
+    15
+   ],
+   [
+    "melanoma",
+    3,
+    38
+   ],
+   [
+    "small cell lung cancer",
+    0,
+    15
+   ],
+   [
+    "non-small cell lung cancer",
+    0,
+    25
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03708328",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "melanoma",
+    3,
+    38
+   ],
+   [
+    "non-small cell lung cancer",
+    5,
+    25
+   ],
+   [
+    "small cell lung cancer",
+    0,
+    15
+   ],
+   [
+    "esophageal cancer",
+    0,
+    15
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03779113",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "chronic lymphocytic leukemia",
+    3,
+    8
+   ],
+   [
+    "T-cell lymphoma",
+    3,
+    8
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    7,
+    26
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03779113",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "chronic lymphocytic leukemia",
+    1,
+    3
+   ],
+   [
+    "T-cell lymphoma",
+    1,
+    3
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    2,
+    9
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03779113",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "chronic lymphocytic leukemia",
+    9,
+    24
+   ],
+   [
+    "T-cell lymphoma",
+    9,
+    24
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    21,
+    78
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03779113",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "chronic lymphocytic leukemia",
+    3,
+    8
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    7,
+    26
+   ],
+   [
+    "T-cell lymphoma",
+    3,
+    8
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03779113",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "chronic lymphocytic leukemia",
+    2,
+    8
+   ],
+   [
+    "T-cell lymphoma",
+    3,
+    8
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    10,
+    26
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03786926",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "follicular lymphoma",
+    11,
+    13
+   ],
+   [
+    "marginal zone lymphoma",
+    3,
+    6
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    16,
+    23
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03786926",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "follicular lymphoma",
+    3,
+    4
+   ],
+   [
+    "marginal zone lymphoma",
+    2,
+    3
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    6,
+    8
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03786926",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "follicular lymphoma",
+    33,
+    39
+   ],
+   [
+    "marginal zone lymphoma",
+    9,
+    18
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    48,
+    69
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03786926",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "follicular lymphoma",
+    11,
+    13
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    16,
+    23
+   ],
+   [
+    "marginal zone lymphoma",
+    3,
+    6
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT03786926",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "follicular lymphoma",
+    6,
+    13
+   ],
+   [
+    "marginal zone lymphoma",
+    5,
+    6
+   ],
+   [
+    "non-Hodgkin lymphoma",
+    16,
+    23
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT05460273",
+  "cond": "orig",
+  "cohorts": [
+   [
+    "triple-negative breast cancer",
+    26,
+    77
+   ],
+   [
+    "non-small cell lung cancer",
+    18,
+    40
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT05460273",
+  "cond": "div3",
+  "cohorts": [
+   [
+    "triple-negative breast cancer",
+    9,
+    26
+   ],
+   [
+    "non-small cell lung cancer",
+    6,
+    13
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT05460273",
+  "cond": "x3",
+  "cohorts": [
+   [
+    "triple-negative breast cancer",
+    78,
+    231
+   ],
+   [
+    "non-small cell lung cancer",
+    54,
+    120
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT05460273",
+  "cond": "shuffle",
+  "cohorts": [
+   [
+    "non-small cell lung cancer",
+    18,
+    40
+   ],
+   [
+    "triple-negative breast cancer",
+    26,
+    77
+   ]
+  ]
+ },
+ {
+  "nct_id": "NCT05460273",
+  "cond": "swap",
+  "cohorts": [
+   [
+    "triple-negative breast cancer",
+    35,
+    77
+   ],
+   [
+    "non-small cell lung cancer",
+    14,
+    40
+   ]
+  ]
+ }
+]

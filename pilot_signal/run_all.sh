@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Reproduce the early-signal pilot.
+#   OFFLINE=1 ./run_all.sh data   rebuild every table from the versioned raw/*.min.json.gz (no network)
+#   ./run_all.sh fetch            refresh raw CT.gov records (network; ~1 request/s)
+#   ./run_all.sh models           run all Codex model experiments (needs `codex login`; resumable, reuses runs/*/results.jsonl)
+#   ./run_all.sh score            recompute every metric from runs/ and data/
+#   ./run_all.sh all              data + score (no model calls)
+set -euo pipefail
+cd "$(dirname "$0")"
+PY=${PY:-python}
+stage=${1:-all}
+W=${WORKERS:-10}
+
+fetch() {
+  $PY scripts/s0_fetch_early.py
+  $PY scripts/s1_build_early.py
+  $PY scripts/s2_fetch_later.py
+  $PY scripts/s0_trim_records.py
+}
+data() {
+  $PY scripts/s1_build_early.py
+  OFFLINE=${OFFLINE:-1} $PY scripts/s2_fetch_later.py
+  $PY scripts/s3_link.py
+  $PY scripts/s4_analysis.py > /dev/null
+  $PY scripts/s7_cards.py > /dev/null
+  OFFLINE=${OFFLINE:-1} $PY scripts/s9_prospective.py
+  $PY scripts/s10_build_m5.py
+  $PY scripts/s5_build_tasks.py
+}
+models() {
+  $PY scripts/codex_runner.py --tasks runs/m0_tasks.jsonl --out runs/m0 --workers "$W"
+  $PY scripts/s5_build_tasks.py
+  $PY scripts/m1a_build_tasks.py
+  for m in m1a m1b m2 m3 m4 m5; do
+    $PY scripts/codex_runner.py --tasks runs/${m}_tasks.jsonl --out runs/$m --workers "$W"
+  done
+}
+score() {
+  $PY scripts/m1a_score.py
+  $PY scripts/s6_score.py > /dev/null
+  $PY scripts/s8_selectivity.py > /dev/null
+  $PY scripts/s11_extra.py > /dev/null
+  $PY scripts/s12_m5_table.py
+  $PY scripts/s13_report.py
+}
+case "$stage" in
+  fetch) fetch ;; data) data ;; models) models ;; score) score ;;
+  all) data; score ;;
+  *) echo "usage: $0 {fetch|data|models|score|all}"; exit 2 ;;
+esac

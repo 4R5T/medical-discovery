@@ -1,0 +1,177 @@
+{
+  "priors": {
+    "solid": {
+      "a": 0.868,
+      "b": 4.831,
+      "prior_mean": 0.152
+    },
+    "heme": {
+      "a": 0.728,
+      "b": 1.511,
+      "prior_mean": 0.325
+    }
+  },
+  "funnel": [
+    {
+      "step": "early trials with a response outcome (CT.gov results)",
+      "count": 1341
+    },
+    {
+      "step": "  single-agent early trials",
+      "count": 487
+    },
+    {
+      "step": "early units (drug x tumor, n>=5, single agent)",
+      "count": 324
+    },
+    {
+      "step": "  distinct early trials",
+      "count": 176
+    },
+    {
+      "step": "  distinct drugs",
+      "count": 148
+    },
+    {
+      "step": "  early trials with >=2 tumor units",
+      "count": 61
+    },
+    {
+      "step": "units with any later same-drug same-tumor trial (any time)",
+      "count": 229
+    },
+    {
+      "step": "units with a complete 6y window (early first post <= 2020-12-02)",
+      "count": 316
+    },
+    {
+      "step": "units followed within 6y (any regimen)",
+      "count": 213
+    },
+    {
+      "step": "units followed within 6y (monotherapy trial)",
+      "count": 152
+    },
+    {
+      "step": "units with later monotherapy ORR, N>=10 (confirmation set)",
+      "count": 71
+    },
+    {
+      "step": "  distinct drugs in confirmation set",
+      "count": 38
+    },
+    {
+      "step": "multi-tumor early trials with followed AND unfollowed units",
+      "count": 22
+    }
+  ],
+  "a1": {
+    "n_units": 71,
+    "n_drugs": 38,
+    "mae_raw": [
+      0.13046682034759147,
+      0.10100871630606519,
+      0.17787966564186494
+    ],
+    "mae_shrunk": [
+      0.12572976880934192,
+      0.10086233094616838,
+      0.16614025843318989
+    ],
+    "mean_raw_minus_later": [
+      -0.01341597291076498,
+      -0.06370011027679437,
+      0.03993543622564633
+    ],
+    "slope_later_on_raw": [
+      0.6046894174606076,
+      0.30035202670021227,
+      0.8312965041683871
+    ],
+    "share_shrunk_closer": 0.5492957746478874,
+    "small_n_lt15": {
+      "n": 7,
+      "mean_raw_minus_later": -0.053584065713131505,
+      "mae_raw": 0.29153934597038245,
+      "mae_shrunk": 0.2276330702117488
+    },
+    "n_ge15": {
+      "n": 64,
+      "mean_raw_minus_later": -0.00902258776050614,
+      "mae_raw": 0.11284951285759873,
+      "mae_shrunk": 0.11458409521845367
+    },
+    "auc_confirm": {
+      "raw_orr": 0.717304625199362,
+      "shrunk_orr": 0.7440191387559808,
+      "p_orr_ge20": 0.7511961722488039,
+      "evaluable": 0.5629984051036683
+    },
+    "confirm_rate": 0.5352112676056338
+  },
+  "a2": {
+    "n_units_complete_window": 316,
+    "window_cutoff": "2020-12-02",
+    "followed_any_6y": {
+      "rate": 0.6645569620253164,
+      "auc_raw": 0.7323674752920035,
+      "auc_shrunk": 0.7048068283917341,
+      "auc_p_ge20": 0.6703953279424978,
+      "auc_n": 0.7026954177897574
+    },
+    "followed_mono_6y": {
+      "rate": 0.47151898734177217,
+      "auc_raw": 0.6944500261222522,
+      "auc_shrunk": 0.6775107503114577,
+      "auc_p_ge20": 0.6530362094602741,
+      "auc_n": 0.6424265562834064
+    },
+    "followed_ph2plus_6y": {
+      "rate": 0.6107594936708861,
+      "auc_raw": 0.7133619781793673,
+      "auc_shrunk": 0.6842748220228316,
+      "auc_p_ge20": 0.6520072454610557,
+      "auc_n": 0.689119170984456
+    },
+    "high_raw_ge30_by_n": [
+      {
+        "n_bin": "5-9",
+        "units": 9,
+        "followed_any": 0.667,
+        "followed_mono": 0.667,
+        "mean_raw": 0.545,
+        "mean_shrunk": 0.454
+      },
+      {
+        "n_bin": "10-19",
+        "units": 17,
+        "followed_any": 0.706,
+        "followed_mono": 0.471,
+        "mean_raw": 0.604,
+        "mean_shrunk": 0.541
+      },
+      {
+        "n_bin": "20+",
+        "units": 45,
+        "followed_any": 0.978,
+        "followed_mono": 0.778,
+        "mean_raw": 0.499,
+        "mean_shrunk": 0.48
+      }
+    ],
+    "mirage_vs_robust_followup": {
+      "mirage_units": 0,
+      "mirage_followed_any": null,
+      "robust_units": 75,
+      "robust_followed_any": 0.8933333333333333,
+      "low_units": 180,
+      "low_followed_any": 0.5388888888888889
+    },
+    "within_trial": {
+      "trials": 22,
+      "top_raw_is_followed": 0.8636363636363636,
+      "top_shrunk_is_followed": 0.7727272727272727,
+      "chance_followed_share": 0.5616438356164384
+    }
+  }
+}

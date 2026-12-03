@@ -1,0 +1,192 @@
+{
+  "stratified_by_recall": {
+    "gpt-6-luna|recall=False": {
+      "n": 51,
+      "mae_mech_only": 0.1309,
+      "mae_mech_plus_data": 0.1316,
+      "mae_data_only": 0.1438,
+      "mae_bayes": 0.146,
+      "data_gain_given_mech": [
+        -0.0007,
+        -0.0217,
+        0.0206
+      ]
+    },
+    "gpt-6-luna|recall=True": {
+      "n": 20,
+      "mae_mech_only": 0.0545,
+      "mae_mech_plus_data": 0.0619,
+      "mae_data_only": 0.0774,
+      "mae_bayes": 0.0739,
+      "data_gain_given_mech": [
+        -0.0074,
+        -0.0197,
+        0.0181
+      ]
+    },
+    "gpt-6.1-terra|recall=False": {
+      "n": 33,
+      "mae_mech_only": 0.1142,
+      "mae_mech_plus_data": 0.1302,
+      "mae_data_only": 0.1438,
+      "mae_bayes": 0.1459,
+      "data_gain_given_mech": [
+        -0.016,
+        -0.0329,
+        0.0053
+      ]
+    },
+    "gpt-6.1-terra|recall=True": {
+      "n": 38,
+      "mae_mech_only": 0.0816,
+      "mae_mech_plus_data": 0.0885,
+      "mae_data_only": 0.1228,
+      "mae_bayes": 0.1082,
+      "data_gain_given_mech": [
+        -0.0069,
+        -0.0331,
+        0.0161
+      ]
+    },
+    "gpt-6.2-sol|recall=False": {
+      "n": 24,
+      "mae_mech_only": 0.1445,
+      "mae_mech_plus_data": 0.1454,
+      "mae_data_only": 0.1541,
+      "mae_bayes": 0.1572,
+      "data_gain_given_mech": [
+        -0.0009,
+        -0.0258,
+        0.0342
+      ]
+    },
+    "gpt-6.2-sol|recall=True": {
+      "n": 47,
+      "mae_mech_only": 0.0746,
+      "mae_mech_plus_data": 0.0881,
+      "mae_data_only": 0.1111,
+      "mae_bayes": 0.1097,
+      "data_gain_given_mech": [
+        -0.0135,
+        -0.0367,
+        0.0013
+      ]
+    }
+  },
+  "hybrid_llm_prior_plus_bayes": {
+    "gpt-6-luna|mech_nodata": {
+      "n": 71,
+      "mae_prior_only": 0.1094,
+      "mae_bayes_data_only": 0.1257,
+      "mae_hybrid_lodo": 0.1101,
+      "best_k_full_sample": 60
+    },
+    "gpt-6-luna|name_nodata": {
+      "n": 71,
+      "mae_prior_only": 0.1067,
+      "mae_bayes_data_only": 0.1257,
+      "mae_hybrid_lodo": 0.1116,
+      "best_k_full_sample": 60
+    },
+    "gpt-6.1-terra|mech_nodata": {
+      "n": 71,
+      "mae_prior_only": 0.0968,
+      "mae_bayes_data_only": 0.1257,
+      "mae_hybrid_lodo": 0.1053,
+      "best_k_full_sample": 60
+    },
+    "gpt-6.1-terra|name_nodata": {
+      "n": 71,
+      "mae_prior_only": 0.0945,
+      "mae_bayes_data_only": 0.1257,
+      "mae_hybrid_lodo": 0.1044,
+      "best_k_full_sample": 60
+    },
+    "gpt-6.2-sol|mech_nodata": {
+      "n": 71,
+      "mae_prior_only": 0.0982,
+      "mae_bayes_data_only": 0.1257,
+      "mae_hybrid_lodo": 0.1054,
+      "best_k_full_sample": 60
+    },
+    "gpt-6.2-sol|name_nodata": {
+      "n": 71,
+      "mae_prior_only": 0.0925,
+      "mae_bayes_data_only": 0.1257,
+      "mae_hybrid_lodo": 0.1021,
+      "best_k_full_sample": 60
+    }
+  },
+  "a1_slope_robustness": {
+    "main_later_n_ge10": {
+      "n": 71,
+      "drugs": 38,
+      "slope": 0.605,
+      "ci": [
+        0.287,
+        0.828
+      ],
+      "mae_raw": 0.1305,
+      "mae_shrunk": 0.1257
+    },
+    "later_n_ge20": {
+      "n": 66,
+      "drugs": 36,
+      "slope": 0.611,
+      "ci": [
+        0.244,
+        0.851
+      ],
+      "mae_raw": 0.1272,
+      "mae_shrunk": 0.1221
+    },
+    "solid": {
+      "n": 57,
+      "drugs": 27,
+      "slope": 0.662,
+      "ci": [
+        0.253,
+        0.952
+      ],
+      "mae_raw": 0.1161,
+      "mae_shrunk": 0.112
+    },
+    "heme": {
+      "n": 14,
+      "drugs": 11,
+      "slope": 0.334,
+      "ci": [
+        -0.822,
+        0.859
+      ],
+      "mae_raw": 0.1888,
+      "mae_shrunk": 0.1816
+    },
+    "one_unit_per_drug": {
+      "n": 38,
+      "drugs": 38,
+      "slope": 0.575,
+      "ci": [
+        0.104,
+        0.893
+      ],
+      "mae_raw": 0.1437,
+      "mae_shrunk": 0.1379
+    },
+    "early_n_ge15": {
+      "n": 64,
+      "drugs": 34,
+      "slope": 0.74,
+      "ci": [
+        0.556,
+        0.964
+      ],
+      "mae_raw": 0.1128,
+      "mae_shrunk": 0.1146
+    },
+    "early_n_lt15": {
+      "n": 7
+    },
+    "constant_baseline_mae": 0.1677
+  }
+}

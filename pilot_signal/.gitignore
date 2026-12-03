@@ -1,0 +1,12 @@
+__pycache__/
+raw/cache_*/
+raw/*_records.json.gz
+runs/_empty/
+runs/*/*.txt
+runs/*/*.events.jsonl
+runs/*/results.v*.jsonl
+runs/*_tasks.v*.jsonl
+scripts/deck/node_modules/
+scripts/deck/*.pptx
+scripts/deck/*.pdf
+scripts/deck/*.png

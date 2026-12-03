@@ -1,0 +1,85 @@
+{
+  "n_units": 71,
+  "sponsor_baseline": {
+    "pursue_rate": 1.0,
+    "precision_confirmed_among_pursued": 0.535
+  },
+  "bayes_p20_ge_0.5": {
+    "pursue_rate": 0.493,
+    "precision_confirmed_among_pursued": 0.743,
+    "recall_of_confirmed": 0.684,
+    "futile_avoided": 24,
+    "confirmed_missed": 12,
+    "patients_in_avoided_futile_trials": 6227,
+    "patients_in_missed_confirmed_trials": 4637
+  },
+  "raw_ge_20pct": {
+    "pursue_rate": 0.563,
+    "precision_confirmed_among_pursued": 0.675,
+    "recall_of_confirmed": 0.711,
+    "futile_avoided": 20,
+    "confirmed_missed": 11,
+    "patients_in_avoided_futile_trials": 3648,
+    "patients_in_missed_confirmed_trials": 3471
+  },
+  "gpt-6-luna|masked": {
+    "pursue_rate": 0.789,
+    "precision_confirmed_among_pursued": 0.625,
+    "recall_of_confirmed": 0.921,
+    "futile_avoided": 12,
+    "confirmed_missed": 3,
+    "patients_in_avoided_futile_trials": 1578,
+    "patients_in_missed_confirmed_trials": 340,
+    "bayes_same_rate_precision": 0.589
+  },
+  "gpt-6-luna|named": {
+    "pursue_rate": 0.789,
+    "precision_confirmed_among_pursued": 0.625,
+    "recall_of_confirmed": 0.921,
+    "futile_avoided": 12,
+    "confirmed_missed": 3,
+    "patients_in_avoided_futile_trials": 1514,
+    "patients_in_missed_confirmed_trials": 455,
+    "bayes_same_rate_precision": 0.589
+  },
+  "gpt-6.1-terra|masked": {
+    "pursue_rate": 0.789,
+    "precision_confirmed_among_pursued": 0.607,
+    "recall_of_confirmed": 0.895,
+    "futile_avoided": 11,
+    "confirmed_missed": 4,
+    "patients_in_avoided_futile_trials": 1468,
+    "patients_in_missed_confirmed_trials": 492,
+    "bayes_same_rate_precision": 0.589
+  },
+  "gpt-6.1-terra|named": {
+    "pursue_rate": 0.831,
+    "precision_confirmed_among_pursued": 0.627,
+    "recall_of_confirmed": 0.974,
+    "futile_avoided": 11,
+    "confirmed_missed": 1,
+    "patients_in_avoided_futile_trials": 1469,
+    "patients_in_missed_confirmed_trials": 152,
+    "bayes_same_rate_precision": 0.576
+  },
+  "gpt-6.2-sol|masked": {
+    "pursue_rate": 0.761,
+    "precision_confirmed_among_pursued": 0.63,
+    "recall_of_confirmed": 0.895,
+    "futile_avoided": 13,
+    "confirmed_missed": 4,
+    "patients_in_avoided_futile_trials": 1794,
+    "patients_in_missed_confirmed_trials": 492,
+    "bayes_same_rate_precision": 0.611
+  },
+  "gpt-6.2-sol|named": {
+    "pursue_rate": 0.831,
+    "precision_confirmed_among_pursued": 0.61,
+    "recall_of_confirmed": 0.947,
+    "futile_avoided": 10,
+    "confirmed_missed": 2,
+    "patients_in_avoided_futile_trials": 1634,
+    "patients_in_missed_confirmed_trials": 182,
+    "bayes_same_rate_precision": 0.576
+  }
+}

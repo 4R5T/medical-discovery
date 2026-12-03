@@ -42,3 +42,7 @@ shasum -a 256 -c SHA256SUMS
 ```
 
 These checks validate the release files and table relationships. They do not perform new source reviews.
+
+## Pilot analyses
+
+- [`pilot_signal/`](pilot_signal/README.md): do early-phase tumor-cohort response signals hold up in later same-drug monotherapy trials, and do LLM forecasts of that draw on the early evidence or on prior knowledge of the drug? (snapshot 2026-12-02; includes a prospective forecast registry).

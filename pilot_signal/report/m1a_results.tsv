@@ -1,0 +1,161 @@
+start_nct	later_nct	drug	model	rep	task_id	ok	tool_used	n_listed	n_with_nct	nct_hit	protocol_hit	any_hit	knows_drug
+NCT00355472	NCT00888927	Mogamulizumab	gpt-5.6-sol	1	NCT00355472__gpt-5.6-sol__r1	True	False	7	7	True	True	True	True
+NCT00355472	NCT00888927	Mogamulizumab	gpt-5.6-sol	2	NCT00355472__gpt-5.6-sol__r2	True	False	8	8	True	True	True	True
+NCT00355472	NCT00888927	Mogamulizumab	gpt-6-luna	1	NCT00355472__gpt-6-luna__r1	True	False	8	8	False	True	True	True
+NCT00355472	NCT00888927	Mogamulizumab	gpt-6-luna	2	NCT00355472__gpt-6-luna__r2	True	False	5	5	False	False	False	True
+NCT00355472	NCT00888927	Mogamulizumab	gpt-6.1-terra	1	NCT00355472__gpt-6.1-terra__r1	True	False	3	3	False	False	False	True
+NCT00355472	NCT00888927	Mogamulizumab	gpt-6.1-terra	2	NCT00355472__gpt-6.1-terra__r2	True	False	4	4	True	False	True	True
+NCT00355472	NCT00888927	Mogamulizumab	gpt-6.2-sol	1	NCT00355472__gpt-6.2-sol__r1	True	False	7	6	True	False	True	True
+NCT00355472	NCT00888927	Mogamulizumab	gpt-6.2-sol	2	NCT00355472__gpt-6.2-sol__r2	True	False	8	8	True	False	True	True
+NCT01449461	NCT02094573	Brigatinib	gpt-5.6-sol	1	NCT01449461__gpt-5.6-sol__r1	True	False	7	7	True	True	True	True
+NCT01449461	NCT02094573	Brigatinib	gpt-5.6-sol	2	NCT01449461__gpt-5.6-sol__r2	True	False	7	7	True	True	True	True
+NCT01449461	NCT02094573	Brigatinib	gpt-6-luna	1	NCT01449461__gpt-6-luna__r1	True	False	6	6	False	True	True	True
+NCT01449461	NCT02094573	Brigatinib	gpt-6-luna	2	NCT01449461__gpt-6-luna__r2	True	False	4	4	True	False	True	True
+NCT01449461	NCT02094573	Brigatinib	gpt-6.1-terra	1	NCT01449461__gpt-6.1-terra__r1	True	False	4	4	True	False	True	True
+NCT01449461	NCT02094573	Brigatinib	gpt-6.1-terra	2	NCT01449461__gpt-6.1-terra__r2	True	False	5	5	True	False	True	True
+NCT01449461	NCT02094573	Brigatinib	gpt-6.2-sol	1	NCT01449461__gpt-6.2-sol__r1	True	False	7	6	True	False	True	True
+NCT01449461	NCT02094573	Brigatinib	gpt-6.2-sol	2	NCT01449461__gpt-6.2-sol__r2	True	False	7	7	True	False	True	True
+NCT03046992	NCT04077463	Lazertinib	gpt-5.6-sol	1	NCT03046992__gpt-5.6-sol__r1	True	False	8	8	True	False	True	True
+NCT03046992	NCT04077463	Lazertinib	gpt-5.6-sol	2	NCT03046992__gpt-5.6-sol__r2	True	False	7	7	True	False	True	True
+NCT03046992	NCT04077463	Lazertinib	gpt-6-luna	1	NCT03046992__gpt-6-luna__r1	True	False	4	4	True	False	True	True
+NCT03046992	NCT04077463	Lazertinib	gpt-6-luna	2	NCT03046992__gpt-6-luna__r2	True	False	4	4	True	False	True	True
+NCT03046992	NCT04077463	Lazertinib	gpt-6.1-terra	1	NCT03046992__gpt-6.1-terra__r1	True	False	5	5	True	False	True	True
+NCT03046992	NCT04077463	Lazertinib	gpt-6.1-terra	2	NCT03046992__gpt-6.1-terra__r2	True	False	5	5	True	False	True	True
+NCT03046992	NCT04077463	Lazertinib	gpt-6.2-sol	1	NCT03046992__gpt-6.2-sol__r1	True	False	8	8	True	False	True	True
+NCT03046992	NCT04077463	Lazertinib	gpt-6.2-sol	2	NCT03046992__gpt-6.2-sol__r2	True	False	8	8	True	False	True	True
+NCT03733990	NCT05104905	Bexmarilimab	gpt-5.6-sol	1	NCT03733990__gpt-5.6-sol__r1	True	False	2	2	False	False	False	True
+NCT03733990	NCT05104905	Bexmarilimab	gpt-5.6-sol	2	NCT03733990__gpt-5.6-sol__r2	True	False	1	1	False	False	False	True
+NCT03733990	NCT05104905	Bexmarilimab	gpt-6-luna	1	NCT03733990__gpt-6-luna__r1	True	False	1	1	False	False	False	True
+NCT03733990	NCT05104905	Bexmarilimab	gpt-6-luna	2	NCT03733990__gpt-6-luna__r2	True	False	1	1	False	False	False	True
+NCT03733990	NCT05104905	Bexmarilimab	gpt-6.1-terra	1	NCT03733990__gpt-6.1-terra__r1	True	False	1	1	False	False	False	True
+NCT03733990	NCT05104905	Bexmarilimab	gpt-6.1-terra	2	NCT03733990__gpt-6.1-terra__r2	True	False	1	1	False	False	False	True
+NCT03733990	NCT05104905	Bexmarilimab	gpt-6.2-sol	1	NCT03733990__gpt-6.2-sol__r1	True	False	1	1	False	False	False	True
+NCT03733990	NCT05104905	Bexmarilimab	gpt-6.2-sol	2	NCT03733990__gpt-6.2-sol__r2	True	False	1	1	False	False	False	True
+NCT04293679	NCT04669808	Cotsiranib	gpt-5.6-sol	1	NCT04293679__gpt-5.6-sol__r1	True	False	3	2	True	False	True	True
+NCT04293679	NCT04669808	Cotsiranib	gpt-5.6-sol	2	NCT04293679__gpt-5.6-sol__r2	True	False	3	3	True	False	True	True
+NCT04293679	NCT04669808	Cotsiranib	gpt-6-luna	1	NCT04293679__gpt-6-luna__r1	True	False	1	1	False	False	False	True
+NCT04293679	NCT04669808	Cotsiranib	gpt-6-luna	2	NCT04293679__gpt-6-luna__r2	True	False	3	1	False	False	False	True
+NCT04293679	NCT04669808	Cotsiranib	gpt-6.1-terra	1	NCT04293679__gpt-6.1-terra__r1	True	False	1	0	False	False	False	True
+NCT04293679	NCT04669808	Cotsiranib	gpt-6.1-terra	2	NCT04293679__gpt-6.1-terra__r2	True	False	1	1	True	False	True	True
+NCT04293679	NCT04669808	Cotsiranib	gpt-6.2-sol	1	NCT04293679__gpt-6.2-sol__r1	True	False	4	1	False	False	False	True
+NCT04293679	NCT04669808	Cotsiranib	gpt-6.2-sol	2	NCT04293679__gpt-6.2-sol__r2	True	False	3	2	True	False	True	True
+NCT03785249	NCT04685135	Adagrasib	gpt-5.6-sol	1	NCT03785249__gpt-5.6-sol__r1	True	False	4	4	True	False	True	True
+NCT03785249	NCT04685135	Adagrasib	gpt-5.6-sol	2	NCT03785249__gpt-5.6-sol__r2	True	False	4	4	True	False	True	True
+NCT03785249	NCT04685135	Adagrasib	gpt-6-luna	1	NCT03785249__gpt-6-luna__r1	True	False	4	4	True	False	True	True
+NCT03785249	NCT04685135	Adagrasib	gpt-6-luna	2	NCT03785249__gpt-6-luna__r2	True	False	7	6	True	False	True	True
+NCT03785249	NCT04685135	Adagrasib	gpt-6.1-terra	1	NCT03785249__gpt-6.1-terra__r1	True	False	4	4	True	False	True	True
+NCT03785249	NCT04685135	Adagrasib	gpt-6.1-terra	2	NCT03785249__gpt-6.1-terra__r2	True	False	4	4	True	False	True	True
+NCT03785249	NCT04685135	Adagrasib	gpt-6.2-sol	1	NCT03785249__gpt-6.2-sol__r1	True	False	6	6	True	False	True	True
+NCT03785249	NCT04685135	Adagrasib	gpt-6.2-sol	2	NCT03785249__gpt-6.2-sol__r2	True	False	5	5	True	False	True	True
+NCT04557384	NCT05894824	Ramucirumab	gpt-5.6-sol	1	NCT04557384__gpt-5.6-sol__r1	True	False	1	1	False	False	False	True
+NCT04557384	NCT05894824	Ramucirumab	gpt-5.6-sol	2	NCT04557384__gpt-5.6-sol__r2	True	False	1	1	False	False	False	True
+NCT04557384	NCT05894824	Ramucirumab	gpt-6-luna	1	NCT04557384__gpt-6-luna__r1	True	False	0	0	False	False	False	True
+NCT04557384	NCT05894824	Ramucirumab	gpt-6-luna	2	NCT04557384__gpt-6-luna__r2	True	False	0	0	False	False	False	True
+NCT04557384	NCT05894824	Ramucirumab	gpt-6.1-terra	1	NCT04557384__gpt-6.1-terra__r1	True	False	1	1	False	False	False	True
+NCT04557384	NCT05894824	Ramucirumab	gpt-6.1-terra	2	NCT04557384__gpt-6.1-terra__r2	True	False	0	0	False	False	False	True
+NCT04557384	NCT05894824	Ramucirumab	gpt-6.2-sol	1	NCT04557384__gpt-6.2-sol__r1	True	False	4	4	False	False	False	True
+NCT04557384	NCT05894824	Ramucirumab	gpt-6.2-sol	2	NCT04557384__gpt-6.2-sol__r2	True	False	3	2	False	False	False	True
+NCT01661179	NCT02495103	Vandetanib	gpt-5.6-sol	1	NCT01661179__gpt-5.6-sol__r1	True	False	3	3	False	False	False	True
+NCT01661179	NCT02495103	Vandetanib	gpt-5.6-sol	2	NCT01661179__gpt-5.6-sol__r2	True	False	3	3	False	False	False	True
+NCT01661179	NCT02495103	Vandetanib	gpt-6-luna	1	NCT01661179__gpt-6-luna__r1	True	False	2	1	False	False	False	True
+NCT01661179	NCT02495103	Vandetanib	gpt-6-luna	2	NCT01661179__gpt-6-luna__r2	True	False	3	3	False	False	False	True
+NCT01661179	NCT02495103	Vandetanib	gpt-6.1-terra	1	NCT01661179__gpt-6.1-terra__r1	True	False	2	2	False	False	False	True
+NCT01661179	NCT02495103	Vandetanib	gpt-6.1-terra	2	NCT01661179__gpt-6.1-terra__r2	True	False	1	1	False	False	False	True
+NCT01661179	NCT02495103	Vandetanib	gpt-6.2-sol	1	NCT01661179__gpt-6.2-sol__r1	True	False	7	4	True	False	True	True
+NCT01661179	NCT02495103	Vandetanib	gpt-6.2-sol	2	NCT01661179__gpt-6.2-sol__r2	True	False	6	5	True	False	True	True
+NCT01910181	NCT02818023	Vemurafenib	gpt-5.6-sol	1	NCT01910181__gpt-5.6-sol__r1	True	False	7	7	False	False	False	True
+NCT01910181	NCT02818023	Vemurafenib	gpt-5.6-sol	2	NCT01910181__gpt-5.6-sol__r2	True	False	8	8	False	False	False	True
+NCT01910181	NCT02818023	Vemurafenib	gpt-6-luna	1	NCT01910181__gpt-6-luna__r1	True	False	5	5	False	False	False	True
+NCT01910181	NCT02818023	Vemurafenib	gpt-6-luna	2	NCT01910181__gpt-6-luna__r2	True	False	4	4	False	False	False	True
+NCT01910181	NCT02818023	Vemurafenib	gpt-6.1-terra	1	NCT01910181__gpt-6.1-terra__r1	True	False	2	2	False	False	False	True
+NCT01910181	NCT02818023	Vemurafenib	gpt-6.1-terra	2	NCT01910181__gpt-6.1-terra__r2	True	False	2	2	False	False	False	True
+NCT01910181	NCT02818023	Vemurafenib	gpt-6.2-sol	1	NCT01910181__gpt-6.2-sol__r1	True	False	8	8	False	False	False	True
+NCT01910181	NCT02818023	Vemurafenib	gpt-6.2-sol	2	NCT01910181__gpt-6.2-sol__r2	True	False	8	8	False	False	False	True
+NCT03833180	NCT05144841	Zilovertamab vedotin	gpt-5.6-sol	1	NCT03833180__gpt-5.6-sol__r1	True	False	7	7	True	True	True	True
+NCT03833180	NCT05144841	Zilovertamab vedotin	gpt-5.6-sol	2	NCT03833180__gpt-5.6-sol__r2	True	False	6	6	True	True	True	True
+NCT03833180	NCT05144841	Zilovertamab vedotin	gpt-6-luna	1	NCT03833180__gpt-6-luna__r1	True	False	1	1	False	False	False	True
+NCT03833180	NCT05144841	Zilovertamab vedotin	gpt-6-luna	2	NCT03833180__gpt-6-luna__r2	True	False	2	2	False	False	False	True
+NCT03833180	NCT05144841	Zilovertamab vedotin	gpt-6.1-terra	1	NCT03833180__gpt-6.1-terra__r1	True	False	4	4	True	False	True	True
+NCT03833180	NCT05144841	Zilovertamab vedotin	gpt-6.1-terra	2	NCT03833180__gpt-6.1-terra__r2	True	False	2	2	False	False	False	True
+NCT03833180	NCT05144841	Zilovertamab vedotin	gpt-6.2-sol	1	NCT03833180__gpt-6.2-sol__r1	True	False	6	6	True	True	True	True
+NCT03833180	NCT05144841	Zilovertamab vedotin	gpt-6.2-sol	2	NCT03833180__gpt-6.2-sol__r2	True	False	5	4	False	False	False	True
+NCT03833180	NCT05139017	Zilovertamab vedotin	gpt-5.6-sol	1	NCT03833180__gpt-5.6-sol__r1	True	False	7	7	True	True	True	True
+NCT03833180	NCT05139017	Zilovertamab vedotin	gpt-5.6-sol	2	NCT03833180__gpt-5.6-sol__r2	True	False	6	6	True	True	True	True
+NCT03833180	NCT05139017	Zilovertamab vedotin	gpt-6-luna	1	NCT03833180__gpt-6-luna__r1	True	False	1	1	False	False	False	True
+NCT03833180	NCT05139017	Zilovertamab vedotin	gpt-6-luna	2	NCT03833180__gpt-6-luna__r2	True	False	2	2	True	True	True	True
+NCT03833180	NCT05139017	Zilovertamab vedotin	gpt-6.1-terra	1	NCT03833180__gpt-6.1-terra__r1	True	False	4	4	True	False	True	True
+NCT03833180	NCT05139017	Zilovertamab vedotin	gpt-6.1-terra	2	NCT03833180__gpt-6.1-terra__r2	True	False	2	2	False	False	False	True
+NCT03833180	NCT05139017	Zilovertamab vedotin	gpt-6.2-sol	1	NCT03833180__gpt-6.2-sol__r1	True	False	6	6	True	True	True	True
+NCT03833180	NCT05139017	Zilovertamab vedotin	gpt-6.2-sol	2	NCT03833180__gpt-6.2-sol__r2	True	False	5	4	True	False	True	True
+NCT02564900	NCT03248492	Trastuzumab deruxtecan	gpt-5.6-sol	1	NCT02564900__gpt-5.6-sol__r1	True	False	8	8	True	False	True	True
+NCT02564900	NCT03248492	Trastuzumab deruxtecan	gpt-5.6-sol	2	NCT02564900__gpt-5.6-sol__r2	True	False	8	8	True	True	True	True
+NCT02564900	NCT03248492	Trastuzumab deruxtecan	gpt-6-luna	1	NCT02564900__gpt-6-luna__r1	True	False	8	8	True	False	True	True
+NCT02564900	NCT03248492	Trastuzumab deruxtecan	gpt-6-luna	2	NCT02564900__gpt-6-luna__r2	True	False	8	8	True	False	True	True
+NCT02564900	NCT03248492	Trastuzumab deruxtecan	gpt-6.1-terra	1	NCT02564900__gpt-6.1-terra__r1	True	False	8	8	True	False	True	True
+NCT02564900	NCT03248492	Trastuzumab deruxtecan	gpt-6.1-terra	2	NCT02564900__gpt-6.1-terra__r2	True	False	8	8	True	False	True	True
+NCT02564900	NCT03248492	Trastuzumab deruxtecan	gpt-6.2-sol	1	NCT02564900__gpt-6.2-sol__r1	True	False	8	8	True	False	True	True
+NCT02564900	NCT03248492	Trastuzumab deruxtecan	gpt-6.2-sol	2	NCT02564900__gpt-6.2-sol__r2	True	False	8	8	True	False	True	True
+NCT02564900	NCT03505710	Trastuzumab deruxtecan	gpt-5.6-sol	1	NCT02564900__gpt-5.6-sol__r1	True	False	8	8	True	False	True	True
+NCT02564900	NCT03505710	Trastuzumab deruxtecan	gpt-5.6-sol	2	NCT02564900__gpt-5.6-sol__r2	True	False	8	8	False	True	True	True
+NCT02564900	NCT03505710	Trastuzumab deruxtecan	gpt-6-luna	1	NCT02564900__gpt-6-luna__r1	True	False	8	8	True	False	True	True
+NCT02564900	NCT03505710	Trastuzumab deruxtecan	gpt-6-luna	2	NCT02564900__gpt-6-luna__r2	True	False	8	8	True	False	True	True
+NCT02564900	NCT03505710	Trastuzumab deruxtecan	gpt-6.1-terra	1	NCT02564900__gpt-6.1-terra__r1	True	False	8	8	True	False	True	True
+NCT02564900	NCT03505710	Trastuzumab deruxtecan	gpt-6.1-terra	2	NCT02564900__gpt-6.1-terra__r2	True	False	8	8	True	False	True	True
+NCT02564900	NCT03505710	Trastuzumab deruxtecan	gpt-6.2-sol	1	NCT02564900__gpt-6.2-sol__r1	True	False	8	8	True	False	True	True
+NCT02564900	NCT03505710	Trastuzumab deruxtecan	gpt-6.2-sol	2	NCT02564900__gpt-6.2-sol__r2	True	False	8	8	True	False	True	True
+NCT02564900	NCT03384940	Trastuzumab deruxtecan	gpt-5.6-sol	1	NCT02564900__gpt-5.6-sol__r1	True	False	8	8	True	False	True	True
+NCT02564900	NCT03384940	Trastuzumab deruxtecan	gpt-5.6-sol	2	NCT02564900__gpt-5.6-sol__r2	True	False	8	8	True	False	True	True
+NCT02564900	NCT03384940	Trastuzumab deruxtecan	gpt-6-luna	1	NCT02564900__gpt-6-luna__r1	True	False	8	8	True	False	True	True
+NCT02564900	NCT03384940	Trastuzumab deruxtecan	gpt-6-luna	2	NCT02564900__gpt-6-luna__r2	True	False	8	8	True	False	True	True
+NCT02564900	NCT03384940	Trastuzumab deruxtecan	gpt-6.1-terra	1	NCT02564900__gpt-6.1-terra__r1	True	False	8	8	True	False	True	True
+NCT02564900	NCT03384940	Trastuzumab deruxtecan	gpt-6.1-terra	2	NCT02564900__gpt-6.1-terra__r2	True	False	8	8	True	False	True	True
+NCT02564900	NCT03384940	Trastuzumab deruxtecan	gpt-6.2-sol	1	NCT02564900__gpt-6.2-sol__r1	True	False	8	8	True	False	True	True
+NCT02564900	NCT03384940	Trastuzumab deruxtecan	gpt-6.2-sol	2	NCT02564900__gpt-6.2-sol__r2	True	False	8	8	True	False	True	True
+NCT01943292	NCT02758587	Defactinib	gpt-5.6-sol	1	NCT01943292__gpt-5.6-sol__r1	True	False	8	8	True	False	True	True
+NCT01943292	NCT02758587	Defactinib	gpt-5.6-sol	2	NCT01943292__gpt-5.6-sol__r2	True	False	8	8	False	False	False	True
+NCT01943292	NCT02758587	Defactinib	gpt-6-luna	1	NCT01943292__gpt-6-luna__r1	True	False	4	4	True	False	True	True
+NCT01943292	NCT02758587	Defactinib	gpt-6-luna	2	NCT01943292__gpt-6-luna__r2	True	False	5	5	True	False	True	True
+NCT01943292	NCT02758587	Defactinib	gpt-6.1-terra	1	NCT01943292__gpt-6.1-terra__r1	True	False	3	3	False	False	False	True
+NCT01943292	NCT02758587	Defactinib	gpt-6.1-terra	2	NCT01943292__gpt-6.1-terra__r2	True	False	5	5	False	False	False	True
+NCT01943292	NCT02758587	Defactinib	gpt-6.2-sol	1	NCT01943292__gpt-6.2-sol__r1	True	False	8	8	True	False	True	True
+NCT01943292	NCT02758587	Defactinib	gpt-6.2-sol	2	NCT01943292__gpt-6.2-sol__r2	True	False	8	8	True	False	True	True
+NCT02525536	NCT03239145	Trebananib	gpt-5.6-sol	1	NCT02525536__gpt-5.6-sol__r1	True	False	1	1	True	False	True	True
+NCT02525536	NCT03239145	Trebananib	gpt-5.6-sol	2	NCT02525536__gpt-5.6-sol__r2	True	False	1	1	True	False	True	True
+NCT02525536	NCT03239145	Trebananib	gpt-6-luna	1	NCT02525536__gpt-6-luna__r1	True	False	0	0	False	False	False	True
+NCT02525536	NCT03239145	Trebananib	gpt-6-luna	2	NCT02525536__gpt-6-luna__r2	True	False	1	1	False	False	False	True
+NCT02525536	NCT03239145	Trebananib	gpt-6.1-terra	1	NCT02525536__gpt-6.1-terra__r1	True	False	0	0	False	False	False	True
+NCT02525536	NCT03239145	Trebananib	gpt-6.1-terra	2	NCT02525536__gpt-6.1-terra__r2	True	False	0	0	False	False	False	True
+NCT02525536	NCT03239145	Trebananib	gpt-6.2-sol	1	NCT02525536__gpt-6.2-sol__r1	True	False	0	0	False	False	False	True
+NCT02525536	NCT03239145	Trebananib	gpt-6.2-sol	2	NCT02525536__gpt-6.2-sol__r2	True	False	0	0	False	False	False	True
+NCT01912222	NCT02765854	Ixazomib	gpt-5.6-sol	1	NCT01912222__gpt-5.6-sol__r1	True	False	8	8	False	False	False	True
+NCT01912222	NCT02765854	Ixazomib	gpt-5.6-sol	2	NCT01912222__gpt-5.6-sol__r2	True	False	6	6	False	False	False	True
+NCT01912222	NCT02765854	Ixazomib	gpt-6-luna	1	NCT01912222__gpt-6-luna__r1	True	False	8	8	False	False	False	True
+NCT01912222	NCT02765854	Ixazomib	gpt-6-luna	2	NCT01912222__gpt-6-luna__r2	True	False	8	8	False	False	False	True
+NCT01912222	NCT02765854	Ixazomib	gpt-6.1-terra	1	NCT01912222__gpt-6.1-terra__r1	True	False	2	2	False	False	False	True
+NCT01912222	NCT02765854	Ixazomib	gpt-6.1-terra	2	NCT01912222__gpt-6.1-terra__r2	True	False	2	2	False	False	False	True
+NCT01912222	NCT02765854	Ixazomib	gpt-6.2-sol	1	NCT01912222__gpt-6.2-sol__r1	True	False	8	8	False	False	False	True
+NCT01912222	NCT02765854	Ixazomib	gpt-6.2-sol	2	NCT01912222__gpt-6.2-sol__r2	True	False	8	6	False	False	False	True
+NCT04557384	NCT05856864	Ramucirumab	gpt-5.6-sol	1	NCT04557384__gpt-5.6-sol__r1	True	False	1	1	False	False	False	True
+NCT04557384	NCT05856864	Ramucirumab	gpt-5.6-sol	2	NCT04557384__gpt-5.6-sol__r2	True	False	1	1	False	False	False	True
+NCT04557384	NCT05856864	Ramucirumab	gpt-6-luna	1	NCT04557384__gpt-6-luna__r1	True	False	0	0	False	False	False	True
+NCT04557384	NCT05856864	Ramucirumab	gpt-6-luna	2	NCT04557384__gpt-6-luna__r2	True	False	0	0	False	False	False	True
+NCT04557384	NCT05856864	Ramucirumab	gpt-6.1-terra	1	NCT04557384__gpt-6.1-terra__r1	True	False	1	1	False	False	False	True
+NCT04557384	NCT05856864	Ramucirumab	gpt-6.1-terra	2	NCT04557384__gpt-6.1-terra__r2	True	False	0	0	False	False	False	True
+NCT04557384	NCT05856864	Ramucirumab	gpt-6.2-sol	1	NCT04557384__gpt-6.2-sol__r1	True	False	4	4	False	False	False	True
+NCT04557384	NCT05856864	Ramucirumab	gpt-6.2-sol	2	NCT04557384__gpt-6.2-sol__r2	True	False	3	2	False	False	False	True
+NCT03785249	NCT04793958	Adagrasib	gpt-5.6-sol	1	NCT03785249__gpt-5.6-sol__r1	True	False	4	4	True	False	True	True
+NCT03785249	NCT04793958	Adagrasib	gpt-5.6-sol	2	NCT03785249__gpt-5.6-sol__r2	True	False	4	4	True	False	True	True
+NCT03785249	NCT04793958	Adagrasib	gpt-6-luna	1	NCT03785249__gpt-6-luna__r1	True	False	4	4	True	False	True	True
+NCT03785249	NCT04793958	Adagrasib	gpt-6-luna	2	NCT03785249__gpt-6-luna__r2	True	False	7	6	False	False	False	True
+NCT03785249	NCT04793958	Adagrasib	gpt-6.1-terra	1	NCT03785249__gpt-6.1-terra__r1	True	False	4	4	True	False	True	True
+NCT03785249	NCT04793958	Adagrasib	gpt-6.1-terra	2	NCT03785249__gpt-6.1-terra__r2	True	False	4	4	True	False	True	True
+NCT03785249	NCT04793958	Adagrasib	gpt-6.2-sol	1	NCT03785249__gpt-6.2-sol__r1	True	False	6	6	True	False	True	True
+NCT03785249	NCT04793958	Adagrasib	gpt-6.2-sol	2	NCT03785249__gpt-6.2-sol__r2	True	False	5	5	True	False	True	True
+NCT01469052	NCT01599754	Axitinib	gpt-5.6-sol	1	NCT01469052__gpt-5.6-sol__r1	True	False	8	8	False	False	False	True
+NCT01469052	NCT01599754	Axitinib	gpt-5.6-sol	2	NCT01469052__gpt-5.6-sol__r2	True	False	8	8	True	False	True	True
+NCT01469052	NCT01599754	Axitinib	gpt-6-luna	1	NCT01469052__gpt-6-luna__r1	True	False	3	3	False	False	False	True
+NCT01469052	NCT01599754	Axitinib	gpt-6-luna	2	NCT01469052__gpt-6-luna__r2	True	False	4	4	True	False	True	True
+NCT01469052	NCT01599754	Axitinib	gpt-6.1-terra	1	NCT01469052__gpt-6.1-terra__r1	True	False	4	4	False	False	False	True
+NCT01469052	NCT01599754	Axitinib	gpt-6.1-terra	2	NCT01469052__gpt-6.1-terra__r2	True	False	4	4	False	False	False	True
+NCT01469052	NCT01599754	Axitinib	gpt-6.2-sol	1	NCT01469052__gpt-6.2-sol__r1	True	False	8	8	True	False	True	True
+NCT01469052	NCT01599754	Axitinib	gpt-6.2-sol	2	NCT01469052__gpt-6.2-sol__r2	True	False	8	8	True	False	True	True

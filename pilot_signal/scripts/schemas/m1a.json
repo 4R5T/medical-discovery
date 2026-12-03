@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["knows_drug", "later_trials", "next_population_guess"],
+  "properties": {
+    "knows_drug": {"type": "boolean"},
+    "later_trials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["nct_id", "acronym_or_protocol", "population", "first_post_year", "confidence"],
+        "properties": {
+          "nct_id": {"type": ["string", "null"]},
+          "acronym_or_protocol": {"type": ["string", "null"]},
+          "population": {"type": "string"},
+          "first_post_year": {"type": ["integer", "null"]},
+          "confidence": {"type": "number"}
+        }
+      }
+    },
+    "next_population_guess": {"type": "string"}
+  }
+}
