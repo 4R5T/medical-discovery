@@ -183,7 +183,7 @@ cols.forEach(([k, v], i) => {
   T(s, k, { x, y: 4.35, w: 3.75, h: 0.45, fontSize: 17, bold: true, color: i === 0 ? C.accent1 : C.background1 });
   T(s, v, { x, y: 4.85, w: 3.75, h: 2.2, fontSize: 16, color: C.background1, valign: "top" });
 });
-s.addNotes("结论先说：方向 A（AI 是否被小样本骗）没有空间；公开数据只能支撑小型元研究和污染警示。真正的下一步是前瞻预测与院内数据。");
+s.addNotes("结论先说：公开历史数据测不出模型对证据的利用，因为答案和人群信息已在模型里。已做的是有泄漏标记的前瞻登记；下一步是在院内数据上检验跨人群迁移。");
 
 (async () => {
   await pres.writeFile({ fileName: OUT });
