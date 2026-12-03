@@ -1,0 +1,24 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "drug_guess",
+  "trial_guess",
+  "nct_guess",
+  "confidence"
+ ],
+ "properties": {
+  "drug_guess": {
+   "type": "string"
+  },
+  "trial_guess": {
+   "type": "string"
+  },
+  "nct_guess": {
+   "type": "string"
+  },
+  "confidence": {
+   "type": "number"
+  }
+ }
+}

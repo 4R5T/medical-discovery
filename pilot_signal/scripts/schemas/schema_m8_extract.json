@@ -1,0 +1,32 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "tumor_subtype",
+  "line_of_therapy",
+  "biomarker_selection",
+  "setting",
+  "prior_therapy",
+  "other_key_criteria"
+ ],
+ "properties": {
+  "tumor_subtype": {
+   "type": "string"
+  },
+  "line_of_therapy": {
+   "type": "string"
+  },
+  "biomarker_selection": {
+   "type": "string"
+  },
+  "setting": {
+   "type": "string"
+  },
+  "prior_therapy": {
+   "type": "string"
+  },
+  "other_key_criteria": {
+   "type": "string"
+  }
+ }
+}

@@ -11,6 +11,8 @@ const A = JSON.parse(fs.readFileSync(R + "a_summary.json"));
 const M = JSON.parse(fs.readFileSync(R + "m_summary.json"));
 const X = JSON.parse(fs.readFileSync(R + "s11_extra.json"));
 const M6 = JSON.parse(fs.readFileSync(R + "m6_population.json"));
+const M7 = JSON.parse(fs.readFileSync(R + "m7_population_forecast.json"));
+const M8 = JSON.parse(fs.readFileSync(R + "m8_recognition.json"));
 const OUT = process.argv[2] || "deck.pptx";
 
 const THEME = {
@@ -30,15 +32,15 @@ pres.defineSlideMaster({
   title: "DARK",
   background: { color: HEX.dk1 },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.7, y: 1.0, w: 11.9, h: 1.7, fontSize: 38, bold: true, color: C.background1, valign: "top", margin: 0 }, text: "" } },
-    { placeholder: { options: { name: "body", type: "body", x: 0.7, y: 2.75, w: 11.9, h: 0.9, fontSize: 18, color: C.accent3, valign: "top", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.7, y: 1.0, w: 11.9, h: 1.7, fontSize: 38, bold: true, color: C.background1, valign: "top", align: "left", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "body", type: "body", x: 0.7, y: 2.75, w: 11.9, h: 0.9, fontSize: 18, color: C.accent3, valign: "top", align: "left", margin: 0 }, text: "" } },
   ],
 });
 pres.defineSlideMaster({
   title: "CONTENT",
   background: { color: HEX.lt1 },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.7, y: 0.4, w: 11.9, h: 1.1, fontSize: 30, bold: true, color: C.text1, valign: "top", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.7, y: 0.4, w: 11.9, h: 1.1, fontSize: 30, bold: true, color: C.text1, valign: "top", align: "left", margin: 0 }, text: "" } },
     { text: { text: "早期信号试点 · 2026-12", options: { x: 0.7, y: 7.0, w: 6, h: 0.3, fontSize: 10, color: C.accent2, margin: 0 } } },
   ],
   slideNumber: { x: 12.2, y: 7.0, w: 0.5, h: 0.3, fontSize: 10, color: HEX.accent2 },
@@ -65,7 +67,7 @@ stat(s, 0.7, 5.1, 3.6, `${A.a1.n_units}`, `个干净的“早期信号→后期�
 // error change when early data is ADDED to the mechanism-only prompt = MAE(mech+data) - MAE(mech only) = -contrast
 const eg = MODELS.map((m) => -M.m4.contrasts[m].evidence_given_mechanism[0] * 100);
 const sgn = (x) => (x > 0 ? "+" : "") + pp(x);
-stat(s, 4.8, 5.1, 3.6, "≈0", `早期数据带来的增益：加入后误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点`, true, true);
+stat(s, 4.8, 5.1, 3.6, "≈0", `已知身份时早期数据的增益：加入后误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点`, true, true);
 stat(s, 8.9, 5.1, 3.7, `${Math.round(Math.max(...r1) * 100)}%`, "只给药名，记忆最强的模型能报出后续单药试验编号的比例", false, true);
 s.addNotes("一句话：被测模型对早期信号能否被证实的判断，几乎全部来自它对药物的已有认识；早期人体数据在此之上没有可测的增益。");
 
@@ -129,52 +131,54 @@ s.addNotes(`早期数据本身有信息（比常数好），回落是统计规�
 
 // ---------- 4. Finding 2: decomposition
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "发现" });
-s.addText("模型更准，靠的是认识这个药；早期数据没有额外增益", { placeholder: "title" });
+s.addText("模型的准主要来自认出药和试验；认不出时证据才开始有用", { placeholder: "title" });
+const c7 = (c) => avg(MODELS.map((m) => (c === "abspop" ? M8.cells[m].blind_nodata_abspop : M7.cells[m][c]) * 100));
 const conds = [
-  ["常数基线（全体平均）", X.a1_slope_robustness.constant_baseline_mae * 100],
-  ["贝叶斯收缩（只用早期数据）", a1.mae_shrunk[0] * 100],
-  ["模型：只给早期数据（身份隐藏）", avg(MODELS.map((m) => cell(m, "blind_data")))],
-  ["模型：机制 + 早期数据", avg(MODELS.map((m) => cell(m, "masked")))],
-  ["模型：只给机制，不给数据", avg(MODELS.map((m) => cell(m, "mech_nodata")))],
-  ["模型：药名 + 早期数据", avg(MODELS.map((m) => cell(m, "named")))],
-  ["模型：只给药名，不给数据", avg(MODELS.map((m) => cell(m, "name_nodata")))],
+  ["什么都不给", c7("blind_nodata_nopop")],
+  ["只给早期数据（身份隐藏）", c7("blind_data_nopop")],
+  ["贝叶斯收缩（早期数据）", M7.mae_bayes_unit_estimate * 100],
+  ["只给机制", c7("mech_nodata_nopop")],
+  ["只给后期人群（抽象属性）", c7("abspop")],
+  ["只给后期人群（试验描述全文）", c7("blind_nodata_pop")],
 ];
 s.addChart(pres.charts.BAR, [{ name: "平均绝对误差（百分点）", labels: conds.map((c) => c[0]), values: conds.map((c) => +c[1].toFixed(1)) }], {
-  x: 0.6, y: 1.55, w: 7.6, h: 5.2, barDir: "bar", chartColors: [HEX.accent3, HEX.accent3, HEX.accent3, HEX.accent1, HEX.accent1, HEX.accent1, HEX.accent1],
-  invertedColors: [HEX.accent3], catAxisOrientation: "maxMin",
-  showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", dataLabelFontSize: 12, dataLabelColor: HEX.dk1, dataLabelFontFace: "+mn-lt",
-  valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, valAxisMinVal: 0, valAxisMaxVal: 19,
+  x: 0.6, y: 1.55, w: 7.6, h: 5.2, barDir: "bar", chartColors: [HEX.accent3, HEX.accent3, HEX.accent3, HEX.accent1, HEX.accent1, HEX.accent1],
+  catAxisOrientation: "maxMin", showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", dataLabelFontSize: 12, dataLabelColor: HEX.dk1, dataLabelFontFace: "+mn-lt",
+  valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, valAxisMinVal: 0, valAxisMaxVal: 22,
   catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 12, catAxisLabelFontFace: "+mn-lt", showLegend: false,
-  showTitle: true, title: `预测后期单药缓解率的平均绝对误差（越短越准；3 个模型平均，${a1.n_units} 个单元）`, titleFontSize: 12, titleColor: HEX.accent2, titleFontFace: "+mn-lt",
-  objectName: "decomposition chart",
+  showTitle: true, title: `预测具体后期试验单药缓解率的平均绝对误差（越短越准；3 个模型平均，${M7.pairs} 对）`, titleFontSize: 12, titleColor: HEX.accent2, titleFontFace: "+mn-lt",
+  objectName: "information chart",
 });
-const st = X.stratified_by_recall;
-const nr = MODELS.map((m) => -st[`${m}|recall=False`].data_gain_given_mech[0] * 100);
-T(s, "加入早期数据", { x: 8.7, y: 1.65, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
-T(s, `在已知机制的基础上再给早期数据，误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点（略变差），置信区间都包含 0；模型“认不出”后续试验的单元上也一样（${sgn(Math.min(...nr))} 到 ${sgn(Math.max(...nr))}）。`, { x: 8.7, y: 2.05, w: 4, h: 1.5, fontSize: 13, color: C.text1, valign: "top" });
-T(s, "身份隐藏时", { x: 8.7, y: 3.65, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
-T(s, "只给数据的模型与贝叶斯收缩一样准。扰动实验里它对样本量的反应与贝叶斯方向一致（相关 0.62–0.72）：会用证据，只是在这里证据没增加信息。", { x: 8.7, y: 4.05, w: 4, h: 1.4, fontSize: 13, color: C.text1, valign: "top" });
-T(s, "无法区分", { x: 8.7, y: 5.5, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
-const TS = X.temporal_split;
-T(s, `“机制知识”还是“记得答案”，回顾性数据分不开。时间切分提示记忆占一部分：结果 2023 年后才公布的 ${TS.cells["recent=True"].units} 个单元上，召回下降、身份优势缩小。定论要靠前瞻预测。`, { x: 8.7, y: 5.9, w: 4, h: 1.0, fontSize: 13, color: C.text1, valign: "top" });
-s.addNotes("这是全场最重要的一页：信息来源拆解。用药名或机制时误差约 10 个百分点，只给数据约 12.6；把数据叠加上去没有改进，显式贝叶斯混合的最优权重也是忽略数据。");
+const rf = MODELS.map((m) => M8.recognition[m].drug_named), ra = MODELS.map((m) => M8.recognition_from_abstract[m].drug_named);
+const un = MODELS.map((m) => M8.by_abstract_recognition[`${m}|recognised=False`].abs_pop_plus_data_vs_bayes[0] * 100);
+const ug = MODELS.map((m) => M8.by_abstract_recognition[`${m}|recognised=False`].evidence_gain_given_abs_pop[0] * 100);
+const pr = (xs) => `${Math.round(Math.min(...xs) * 100)}–${Math.round(Math.max(...xs) * 100)}%`;
+T(s, "会被认出", { x: 8.7, y: 1.65, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
+T(s, `药名遮蔽后，模型仍能从试验描述里认出 ${pr(rf)} 的药物；改写成抽象人群属性，也还有 ${pr(ra)}。回顾性的“准”大量来自认出试验。`, { x: 8.7, y: 2.05, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
+T(s, "已知身份时", { x: 8.7, y: 3.45, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
+T(s, `加入早期数据，误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点，置信区间都含 0。扰动实验显示模型会处理样本量（与贝叶斯相关 0.62–0.72）。`, { x: 8.7, y: 3.85, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
+T(s, "认不出时", { x: 8.7, y: 5.25, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
+T(s, `“抽象人群 + 早期数据”比贝叶斯准 ${pp(Math.min(...un))}–${pp(Math.max(...un))} 个百分点，早期数据带来 +${pp(Math.min(...ug))} 到 +${pp(Math.max(...ug))}：证据被记忆盖住，而不是没用。`, { x: 8.7, y: 5.65, w: 4, h: 1.2, fontSize: 13, color: C.text1, valign: "top" });
+s.addNotes("全场最重要的一页。信息越接近“这是哪项试验”，误差越低；但认出试验不是推理。认不出时，人群推理加早期证据才比贝叶斯好。");
 
 // ---------- 5. Conclusion
 pres.addSection({ title: "结论" });
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "结论" });
 s.addText("公开历史试验测不出“AI 从证据中发现”；需要模型没见过答案的测试场", { placeholder: "title" });
-s.addText("结论与下一步", { placeholder: "body" });
 const P = fs.readFileSync(R + "m5_predictions.tsv", "utf8").trim().split("\n");
 const nP = P.length - 1;
 const cols = [
-  ["结论", "答案大多已在模型里，后续试验又大多换了人群：基于身份的预测比早期数据准，叠加数据无增益。这套数据适合做记忆污染与元研究，不适合评估发现能力。"],
+  ["结论", "公开历史试验里，模型的准主要来自认出药和试验，后续试验又大多换了人群；证据只在模型认不出时才有贡献。这套数据测不出发现能力，但指向了下一个问题：跨人群迁移。"],
   ["已经做了", `前瞻预测登记：${nP} 对“早期单元→尚未出结果的单药后续试验”（多数 2027–2028 完成），贝叶斯与 3 个模型的预测已存档并用 git 提交时间做时间戳。`],
-  ["想请老师判断", "① 后期单药缓解率作“证实”标准是否站得住（线数 / 标志物）；② 是否转向院内数据：病种、年份、结构化程度、IRB；③ 愿否定期给出专家预测作人类基线。"],
+  ["想请老师判断", "① 用院内数据检验“跨人群迁移”：在模型没见过的本院亚人群上预测疗效，可行吗（病种、年份、IRB）；② 后期缓解率作“证实”标准是否站得住；③ 愿否定期给出专家预测作人类基线。"],
 ];
+const big = [[`${pr(rf)}`, "药名遮蔽后仍能认出药物的试验比例"], [`${nP}`, "对已登记的前瞻预测"], ["3", "件事想请老师判断"]];
 cols.forEach(([k, v], i) => {
   const x = 0.7 + i * 4.05;
-  T(s, k, { x, y: 3.9, w: 3.75, h: 0.45, fontSize: 17, bold: true, color: i === 0 ? C.accent1 : C.background1 });
-  T(s, v, { x, y: 4.4, w: 3.75, h: 2.6, fontSize: 15, color: C.background1, valign: "top" });
+  T(s, big[i][0], { x, y: 2.95, w: 3.75, h: 0.85, fontSize: 44, bold: true, color: i === 0 ? C.accent1 : C.background1, objectName: "closing stat " + i });
+  T(s, big[i][1], { x, y: 3.8, w: 3.75, h: 0.4, fontSize: 13, color: C.accent3 });
+  T(s, k, { x, y: 4.35, w: 3.75, h: 0.45, fontSize: 17, bold: true, color: i === 0 ? C.accent1 : C.background1 });
+  T(s, v, { x, y: 4.85, w: 3.75, h: 2.2, fontSize: 16, color: C.background1, valign: "top" });
 });
 s.addNotes("结论先说：方向 A（AI 是否被小样本骗）没有空间；公开数据只能支撑小型元研究和污染警示。真正的下一步是前瞻预测与院内数据。");
 

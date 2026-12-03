@@ -1,0 +1,181 @@
+{
+  "pairs": 199,
+  "units": 71,
+  "drugs": 38,
+  "mae_bayes_unit_estimate": 0.1312,
+  "cells": {
+    "gpt-6-luna": {
+      "blind_data_nopop": 0.1398,
+      "blind_data_pop": 0.1081,
+      "blind_nodata_nopop": 0.203,
+      "blind_nodata_pop": 0.125,
+      "mech_data_nopop": 0.1339,
+      "mech_data_pop": 0.096,
+      "mech_nodata_nopop": 0.1339,
+      "mech_nodata_pop": 0.0883
+    },
+    "gpt-6.1-terra": {
+      "blind_data_nopop": 0.136,
+      "blind_data_pop": 0.0704,
+      "blind_nodata_nopop": 0.1904,
+      "blind_nodata_pop": 0.071,
+      "mech_data_nopop": 0.1202,
+      "mech_data_pop": 0.0662,
+      "mech_nodata_nopop": 0.1168,
+      "mech_nodata_pop": 0.0607
+    },
+    "gpt-6.2-sol": {
+      "blind_data_nopop": 0.1322,
+      "blind_data_pop": 0.0576,
+      "blind_nodata_nopop": 0.1692,
+      "blind_nodata_pop": 0.057,
+      "mech_data_nopop": 0.1159,
+      "mech_data_pop": 0.0542,
+      "mech_nodata_nopop": 0.1111,
+      "mech_nodata_pop": 0.0546
+    }
+  },
+  "contrasts": {
+    "gpt-6-luna": {
+      "population_effect_blind_with_data": [
+        0.0317,
+        0.0082,
+        0.0756
+      ],
+      "population_effect_mech_no_data": [
+        0.0456,
+        0.0267,
+        0.0806
+      ],
+      "identity_effect_with_pop_no_data": [
+        0.0367,
+        0.0132,
+        0.046
+      ],
+      "identity_effect_with_pop_and_data": [
+        0.0121,
+        -0.0036,
+        0.0191
+      ],
+      "identity_effect_no_pop_no_data": [
+        0.0691,
+        0.025,
+        0.1418
+      ],
+      "evidence_effect_mech_pop": [
+        -0.0077,
+        -0.0204,
+        0.0049
+      ],
+      "evidence_effect_blind_pop": [
+        0.0169,
+        0.002,
+        0.03
+      ],
+      "evidence_effect_mech_nopop": [
+        0.0001,
+        -0.0147,
+        0.0295
+      ],
+      "blind_pop_data_vs_mech_nopop_nodata": [
+        0.0258,
+        0.008,
+        0.0684
+      ]
+    },
+    "gpt-6.1-terra": {
+      "population_effect_blind_with_data": [
+        0.0656,
+        0.0428,
+        0.1116
+      ],
+      "population_effect_mech_no_data": [
+        0.0561,
+        0.0375,
+        0.0929
+      ],
+      "identity_effect_with_pop_no_data": [
+        0.0103,
+        0.0008,
+        0.0168
+      ],
+      "identity_effect_with_pop_and_data": [
+        0.0042,
+        -0.006,
+        0.0083
+      ],
+      "identity_effect_no_pop_no_data": [
+        0.0735,
+        0.035,
+        0.157
+      ],
+      "evidence_effect_mech_pop": [
+        -0.0055,
+        -0.0196,
+        -0.0008
+      ],
+      "evidence_effect_blind_pop": [
+        0.0006,
+        -0.0109,
+        0.0086
+      ],
+      "evidence_effect_mech_nopop": [
+        -0.0034,
+        -0.0185,
+        0.0055
+      ],
+      "blind_pop_data_vs_mech_nopop_nodata": [
+        0.0464,
+        0.0272,
+        0.0822
+      ]
+    },
+    "gpt-6.2-sol": {
+      "population_effect_blind_with_data": [
+        0.0746,
+        0.0491,
+        0.109
+      ],
+      "population_effect_mech_no_data": [
+        0.0565,
+        0.0295,
+        0.0894
+      ],
+      "identity_effect_with_pop_no_data": [
+        0.0024,
+        -0.0042,
+        0.0067
+      ],
+      "identity_effect_with_pop_and_data": [
+        0.0034,
+        -0.0039,
+        0.0066
+      ],
+      "identity_effect_no_pop_no_data": [
+        0.0581,
+        0.0218,
+        0.1401
+      ],
+      "evidence_effect_mech_pop": [
+        0.0004,
+        -0.0035,
+        0.007
+      ],
+      "evidence_effect_blind_pop": [
+        -0.0006,
+        -0.0053,
+        0.008
+      ],
+      "evidence_effect_mech_nopop": [
+        -0.0048,
+        -0.0105,
+        0.004
+      ],
+      "blind_pop_data_vs_mech_nopop_nodata": [
+        0.0535,
+        0.0296,
+        0.0888
+      ]
+    }
+  }
+}

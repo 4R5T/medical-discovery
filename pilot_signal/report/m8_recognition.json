@@ -1,0 +1,350 @@
+{
+  "recognition": {
+    "gpt-6-luna": {
+      "drug_named": 0.493,
+      "nct_named": 0.3,
+      "n_trials": 150
+    },
+    "gpt-6.1-terra": {
+      "drug_named": 0.733,
+      "nct_named": 0.627,
+      "n_trials": 150
+    },
+    "gpt-6.2-sol": {
+      "drug_named": 0.813,
+      "nct_named": 0.8,
+      "n_trials": 150
+    }
+  },
+  "recognition_from_abstract": {
+    "gpt-6-luna": {
+      "drug_named": 0.14,
+      "nct_named": 0.08
+    },
+    "gpt-6.1-terra": {
+      "drug_named": 0.333,
+      "nct_named": 0.347
+    },
+    "gpt-6.2-sol": {
+      "drug_named": 0.507,
+      "nct_named": 0.547
+    }
+  },
+  "cells": {
+    "gpt-6-luna": {
+      "blind_nodata_nopop": 0.203,
+      "blind_data_nopop": 0.1398,
+      "blind_nodata_pop": 0.125,
+      "blind_data_pop": 0.1081,
+      "blind_nodata_abspop": 0.1431,
+      "blind_data_abspop": 0.1087,
+      "mech_nodata_nopop": 0.1339
+    },
+    "gpt-6.1-terra": {
+      "blind_nodata_nopop": 0.1904,
+      "blind_data_nopop": 0.136,
+      "blind_nodata_pop": 0.071,
+      "blind_data_pop": 0.0704,
+      "blind_nodata_abspop": 0.1084,
+      "blind_data_abspop": 0.094,
+      "mech_nodata_nopop": 0.1168
+    },
+    "gpt-6.2-sol": {
+      "blind_nodata_nopop": 0.1692,
+      "blind_data_nopop": 0.1322,
+      "blind_nodata_pop": 0.057,
+      "blind_data_pop": 0.0576,
+      "blind_nodata_abspop": 0.086,
+      "blind_data_abspop": 0.081,
+      "mech_nodata_nopop": 0.1111
+    }
+  },
+  "contrasts": {
+    "gpt-6-luna": {
+      "abstract_pop_gain_vs_none": [
+        0.06,
+        0.0147,
+        0.1449
+      ],
+      "full_text_gain_over_abstract": [
+        0.0181,
+        0.0031,
+        0.0511
+      ],
+      "evidence_gain_given_abstract_pop": [
+        0.0344,
+        0.0189,
+        0.071
+      ],
+      "abstract_pop_vs_mechanism": [
+        -0.0091,
+        -0.0251,
+        0.0161
+      ]
+    },
+    "gpt-6.1-terra": {
+      "abstract_pop_gain_vs_none": [
+        0.0819,
+        0.0424,
+        0.1722
+      ],
+      "full_text_gain_over_abstract": [
+        0.0374,
+        0.0228,
+        0.0691
+      ],
+      "evidence_gain_given_abstract_pop": [
+        0.0144,
+        -0.004,
+        0.034
+      ],
+      "abstract_pop_vs_mechanism": [
+        0.0084,
+        -0.0044,
+        0.0224
+      ]
+    },
+    "gpt-6.2-sol": {
+      "abstract_pop_gain_vs_none": [
+        0.0833,
+        0.0387,
+        0.193
+      ],
+      "full_text_gain_over_abstract": [
+        0.029,
+        0.0084,
+        0.0364
+      ],
+      "evidence_gain_given_abstract_pop": [
+        0.005,
+        -0.0097,
+        0.0102
+      ],
+      "abstract_pop_vs_mechanism": [
+        0.0252,
+        0.0078,
+        0.0582
+      ]
+    }
+  },
+  "by_recognition": {
+    "gpt-6-luna|recognised=False": {
+      "n": 87,
+      "blind_nodata_pop": 0.1512,
+      "blind_nodata_abspop": 0.1589,
+      "blind_data_abspop": 0.1309,
+      "blind_nodata_nopop": 0.2095,
+      "blind_data_nopop": 0.1531,
+      "mech_nodata_nopop": 0.1534,
+      "bayes": 0.14
+    },
+    "gpt-6-luna|recognised=True": {
+      "n": 112,
+      "blind_nodata_pop": 0.1046,
+      "blind_nodata_abspop": 0.1308,
+      "blind_data_abspop": 0.0914,
+      "blind_nodata_nopop": 0.198,
+      "blind_data_nopop": 0.1295,
+      "mech_nodata_nopop": 0.1188,
+      "bayes": 0.1244
+    },
+    "gpt-6.1-terra|recognised=False": {
+      "n": 30,
+      "blind_nodata_pop": 0.1244,
+      "blind_nodata_abspop": 0.1753,
+      "blind_data_abspop": 0.1325,
+      "blind_nodata_nopop": 0.2218,
+      "blind_data_nopop": 0.149,
+      "mech_nodata_nopop": 0.1456,
+      "bayes": 0.1512
+    },
+    "gpt-6.1-terra|recognised=True": {
+      "n": 169,
+      "blind_nodata_pop": 0.0616,
+      "blind_nodata_abspop": 0.0965,
+      "blind_data_abspop": 0.0872,
+      "blind_nodata_nopop": 0.1848,
+      "blind_data_nopop": 0.1337,
+      "mech_nodata_nopop": 0.1117,
+      "bayes": 0.1277
+    },
+    "gpt-6.2-sol|recognised=False": {
+      "n": 16,
+      "blind_nodata_pop": 0.123,
+      "blind_nodata_abspop": 0.1416,
+      "blind_data_abspop": 0.1071,
+      "blind_nodata_nopop": 0.2577,
+      "blind_data_nopop": 0.1558,
+      "mech_nodata_nopop": 0.1499,
+      "bayes": 0.1477
+    },
+    "gpt-6.2-sol|recognised=True": {
+      "n": 183,
+      "blind_nodata_pop": 0.0512,
+      "blind_nodata_abspop": 0.0811,
+      "blind_data_abspop": 0.0787,
+      "blind_nodata_nopop": 0.1615,
+      "blind_data_nopop": 0.1301,
+      "mech_nodata_nopop": 0.1077,
+      "bayes": 0.1298
+    }
+  },
+  "by_abstract_recognition": {
+    "gpt-6-luna|recognised=False": {
+      "n": 165,
+      "drugs": 36,
+      "blind_nodata_pop": 0.129,
+      "blind_nodata_abspop": 0.1458,
+      "blind_data_abspop": 0.1127,
+      "blind_nodata_nopop": 0.184,
+      "blind_data_nopop": 0.1353,
+      "mech_nodata_nopop": 0.1269,
+      "bayes": 0.1289,
+      "abs_pop_vs_bayes": [
+        -0.0169,
+        -0.0337,
+        0.0038
+      ],
+      "evidence_gain_given_abs_pop": [
+        0.0331,
+        0.0152,
+        0.0585
+      ],
+      "abs_pop_plus_data_vs_bayes": [
+        0.0162,
+        -0.0013,
+        0.0506
+      ]
+    },
+    "gpt-6-luna|recognised=True": {
+      "n": 34,
+      "drugs": 10,
+      "blind_nodata_pop": 0.1054,
+      "blind_nodata_abspop": 0.1298,
+      "blind_data_abspop": 0.0891,
+      "blind_nodata_nopop": 0.2953,
+      "blind_data_nopop": 0.1617,
+      "mech_nodata_nopop": 0.1681,
+      "bayes": 0.1427,
+      "abs_pop_vs_bayes": [
+        0.0129,
+        -0.1106,
+        0.071
+      ],
+      "evidence_gain_given_abs_pop": [
+        0.0407,
+        -0.0069,
+        0.1397
+      ],
+      "abs_pop_plus_data_vs_bayes": [
+        0.0536,
+        -0.005,
+        0.071
+      ]
+    },
+    "gpt-6.1-terra|recognised=False": {
+      "n": 117,
+      "drugs": 29,
+      "blind_nodata_pop": 0.0906,
+      "blind_nodata_abspop": 0.1287,
+      "blind_data_abspop": 0.1161,
+      "blind_nodata_nopop": 0.1763,
+      "blind_data_nopop": 0.1468,
+      "mech_nodata_nopop": 0.1345,
+      "bayes": 0.1525,
+      "abs_pop_vs_bayes": [
+        0.0238,
+        0.0032,
+        0.0407
+      ],
+      "evidence_gain_given_abs_pop": [
+        0.0127,
+        -0.0049,
+        0.0305
+      ],
+      "abs_pop_plus_data_vs_bayes": [
+        0.0365,
+        0.0099,
+        0.0546
+      ]
+    },
+    "gpt-6.1-terra|recognised=True": {
+      "n": 82,
+      "drugs": 21,
+      "blind_nodata_pop": 0.0431,
+      "blind_nodata_abspop": 0.0794,
+      "blind_data_abspop": 0.0626,
+      "blind_nodata_nopop": 0.2104,
+      "blind_data_nopop": 0.1205,
+      "mech_nodata_nopop": 0.0916,
+      "bayes": 0.1008,
+      "abs_pop_vs_bayes": [
+        0.0214,
+        0.0003,
+        0.046
+      ],
+      "evidence_gain_given_abs_pop": [
+        0.0168,
+        -0.0046,
+        0.0475
+      ],
+      "abs_pop_plus_data_vs_bayes": [
+        0.0382,
+        0.0188,
+        0.0652
+      ]
+    },
+    "gpt-6.2-sol|recognised=False": {
+      "n": 67,
+      "drugs": 24,
+      "blind_nodata_pop": 0.0808,
+      "blind_nodata_abspop": 0.1232,
+      "blind_data_abspop": 0.1126,
+      "blind_nodata_nopop": 0.1618,
+      "blind_data_nopop": 0.1547,
+      "mech_nodata_nopop": 0.142,
+      "bayes": 0.1595,
+      "abs_pop_vs_bayes": [
+        0.0362,
+        0.019,
+        0.0825
+      ],
+      "evidence_gain_given_abs_pop": [
+        0.0106,
+        -0.0258,
+        0.0261
+      ],
+      "abs_pop_plus_data_vs_bayes": [
+        0.0469,
+        0.0226,
+        0.0663
+      ]
+    },
+    "gpt-6.2-sol|recognised=True": {
+      "n": 132,
+      "drugs": 26,
+      "blind_nodata_pop": 0.0449,
+      "blind_nodata_abspop": 0.067,
+      "blind_data_abspop": 0.0649,
+      "blind_nodata_nopop": 0.173,
+      "blind_data_nopop": 0.1208,
+      "mech_nodata_nopop": 0.0954,
+      "bayes": 0.1169,
+      "abs_pop_vs_bayes": [
+        0.0499,
+        0.0243,
+        0.0767
+      ],
+      "evidence_gain_given_abs_pop": [
+        0.0021,
+        -0.0057,
+        0.0121
+      ],
+      "abs_pop_plus_data_vs_bayes": [
+        0.052,
+        0.0259,
+        0.0854
+      ]
+    }
+  }
+}
