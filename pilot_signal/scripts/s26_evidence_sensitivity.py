@@ -54,7 +54,20 @@ def build() -> None:
                         rows.append({"id": f"m12_{u.unit_id}_{ident}_n{n}_{lv}_{m}", "model": m, "effort": "medium", "prompt": pr,
                                      "schema": "scripts/schemas/schema_m5.json", "unit_id": u.unit_id, "ident": ident, "n": n, "level": lv})
     (ROOT / "runs/m12_tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-    print("M12 tasks", len(rows))
+    # follow-up (added after the first M12 result): identity given by drug name, so it matches the M1B familiarity probe
+    rows_n = []
+    for u in units().itertuples():
+        tum = TUMOR_NAME.get(u.tumor_fine, u.tumor_fine)
+        als = [a for a in str(u.aliases).split("|") if a != u.drug][:8]
+        line = f"{u.drug} (other names: {', '.join(als)})"
+        for n in NS:
+            for lv, orr in LEVELS.items():
+                pr = prompt(line, True, None, tum, int(round(orr * n)), n, str(u.phases), str(u.first_post)[:4])
+                for m in MODELS:
+                    rows_n.append({"id": f"m12n_{u.unit_id}_name_n{n}_{lv}_{m}", "model": m, "effort": "medium", "prompt": pr,
+                                   "schema": "scripts/schemas/schema_m5.json", "unit_id": u.unit_id, "ident": "name", "n": n, "level": lv})
+    (ROOT / "runs/m12n_tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows_n))
+    print("M12 tasks", len(rows), "| M12n (name) tasks", len(rows_n))
 
 
 def boot(df: pd.DataFrame, stat) -> list:
@@ -116,9 +129,43 @@ def score() -> None:
         out["by_familiarity_m1b"][m] = {"n_familiar": int(w.nct_hit.sum()), "n_unfamiliar": int((~w.nct_hit).sum()),
                                         "drop_n10_familiar": round(float(w[w.nct_hit]["drop"].mean()), 4), "drop_n10_unfamiliar": round(float(w[~w.nct_hit]["drop"].mean()), 4),
                                         "familiar_minus_unfamiliar": boot(w, lambda d: float(d[d.nct_hit]["drop"].mean() - d[~d.nct_hit]["drop"].mean()))}
+    if (ROOT / "runs/m12n/results.jsonl").exists():
+        out["name_identity"] = name_identity(S, M1, pri, D)
     (ROOT / "report/m12_evidence_sensitivity.json").write_text(json.dumps(out, indent=2))
     S.to_csv(ROOT / "report/m12_sensitivity_by_unit.tsv", sep="\t", index=False)
     print(json.dumps(out, indent=1))
+
+
+def name_identity(S: pd.DataFrame, M1: pd.DataFrame, pri: dict, D: pd.DataFrame) -> dict:
+    """Follow-up: identity given by drug name (matches the M1B familiarity probe). Separate RNG so earlier numbers are unchanged."""
+    global RNG
+    main_rng, RNG = RNG, np.random.default_rng(261)
+    tasks = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / "runs/m12n_tasks.jsonl")}
+    rows = []
+    for l in open(ROOT / "runs/m12n/results.jsonl"):
+        r = json.loads(l)
+        t = tasks.get(r["id"])
+        if t and r.get("ok") and not r.get("tool_used"):
+            rows.append({k: t[k] for k in ("unit_id", "model", "ident", "n", "level")} | {"pred": float((r.get("parsed") or {}).get("predicted_orr_pct", np.nan)) / 100})
+    N = pd.DataFrame(rows).pivot_table(index=["unit_id", "model", "ident", "n"], columns="level", values="pred").reset_index()
+    N["sens"] = (N.hi - N.lo) / (LEVELS["hi"] - LEVELS["lo"])
+    N["drug"] = N.unit_id.map(D.drug)
+    A = pd.concat([S[["unit_id", "model", "ident", "n", "sens", "drug", "lo", "hi"]], N[["unit_id", "model", "ident", "n", "sens", "drug", "lo", "hi"]]])
+    out = {"n_calls_ok": int(len(rows)), "cells": {}, "contrasts": {}, "by_familiarity_m1b": {}}
+    for m in MODELS:
+        g = N[N.model == m]
+        out["cells"][m] = {f"name_n{n}": {"sensitivity": boot(x, lambda d: float(d.sens.mean())), "pred_lo": round(float(x.lo.mean()), 4), "pred_hi": round(float(x.hi.mean()), 4)}
+                           for n, x in g.groupby("n")}
+        w = A[A.model == m].pivot_table(index=["unit_id", "drug"], columns=["ident", "n"], values="sens")
+        w.columns = [f"{i}_n{n}" for i, n in w.columns]
+        w = w.reset_index().merge(M1[M1.model == m], on="unit_id")
+        out["contrasts"][m] = {f"blind_minus_name_n{n}": boot(w, lambda d, n=n: float((d[f"blind_n{n}"] - d[f"name_n{n}"]).mean())) for n in NS} | {
+            f"mech_minus_name_n{n}": boot(w, lambda d, n=n: float((d[f"mech_n{n}"] - d[f"name_n{n}"]).mean())) for n in NS}
+        w["drop"] = w.blind_n10 - w.name_n10
+        out["by_familiarity_m1b"][m] = {"drop_n10_familiar": round(float(w[w.nct_hit]["drop"].mean()), 4), "drop_n10_unfamiliar": round(float(w[~w.nct_hit]["drop"].mean()), 4),
+                                        "familiar_minus_unfamiliar": boot(w, lambda d: float(d[d.nct_hit]["drop"].mean() - d[~d.nct_hit]["drop"].mean()))}
+    RNG = main_rng
+    return out
 
 
 if __name__ == "__main__":

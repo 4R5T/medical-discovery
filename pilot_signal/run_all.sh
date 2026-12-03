@@ -60,6 +60,7 @@ models() {
   $PY scripts/codex_runner.py --tasks runs/m7r2b_tasks.jsonl --out runs/m7r2b --workers "$W"
   $PY scripts/s26_evidence_sensitivity.py build
   $PY scripts/codex_runner.py --tasks runs/m12_tasks.jsonl --out runs/m12 --workers "$W"
+  $PY scripts/codex_runner.py --tasks runs/m12n_tasks.jsonl --out runs/m12n --workers "$W"
 }
 score() {
   $PY scripts/m1a_score.py

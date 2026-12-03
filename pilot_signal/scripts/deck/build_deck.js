@@ -162,8 +162,9 @@ T(s, `药名遮蔽后仍能认出 ${pr(rf)} 的药物。同一配对上，记得
 T(s, "已知身份时", { x: 8.7, y: 3.45, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
 const M12 = JSON.parse(fs.readFileSync(R + "m12_evidence_sensitivity.json"));
 const sb10 = ["gpt-6.1-terra", "gpt-6.2-sol"].map((m) => M12.cells[m].blind_n10.sensitivity[0]), sm10 = ["gpt-6.1-terra", "gpt-6.2-sol"].map((m) => M12.cells[m].mech_n10.sensitivity[0]);
+const sn10 = ["gpt-6.1-terra", "gpt-6.2-sol"].map((m) => M12.name_identity.cells[m].name_n10.sensitivity[0]);
 const f2 = (x) => x.toFixed(2);
-T(s, `加入早期数据，误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点，区间都含 0。反事实实验：只改早期数据时，给出机制后 Terra、Sol 对数据的反应从 ${f2(Math.min(...sb10))}–${f2(Math.max(...sb10))} 降到 ${f2(Math.min(...sm10))}–${f2(Math.max(...sm10))}（n=10）。`, { x: 8.7, y: 3.85, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
+T(s, `加入早期数据，误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点，区间都含 0。反事实实验只改早期数据：Terra、Sol 对数据的反应在隐藏身份时为 ${f2(Math.min(...sb10))}–${f2(Math.max(...sb10))}，给机制 ${f2(Math.min(...sm10))}–${f2(Math.max(...sm10))}，给药名 ${f2(Math.min(...sn10))}–${f2(Math.max(...sn10))}。`, { x: 8.7, y: 3.85, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
 const S23 = JSON.parse(fs.readFileSync(R + "s23_strong_baseline.json"));
 const dc = MODELS.map((m) => S23.llm_vs_feature[m].doubly_clean);
 const lb = dc.map((d) => d.llm_better_than_bayes[0] * 100);
@@ -181,7 +182,7 @@ s.addText("公开历史试验测不出“AI 从证据中发现”；需要模型
 const P = fs.readFileSync(R + "m5_predictions.tsv", "utf8").trim().split("\n");
 const nP = P.length - 1;
 const cols = [
-  ["结论", "公开历史试验里，模型的准主要来自认出药和试验，后续试验又大多换了人群；已知身份时早期证据测不出增益。这套数据测不出发现能力，但指向了下一个问题：跨人群迁移。"],
+  ["结论", "公开历史试验里，模型的准主要来自认出药和试验，后续试验又大多换了人群；已知身份时早期证据测不出增益，反事实实验显示知道药名后模型几乎不随新证据更新。这套数据测不出发现能力，但指向了下一个问题：跨人群迁移。"],
   ["已经做了", `前瞻预测登记：${nP} 对“早期单元→尚未出结果的单药后续试验”（多数 2027–2028 完成），其中 ${M10.clean_pairs} 对经探针未见已发表结果；贝叶斯、透明统计基线与 3 个模型的预测（含因子条件）已存档，分析规则已预注册。`],
   ["想请老师判断", "① 用院内数据检验“跨人群迁移”：在模型没见过的本院亚人群上预测疗效，可行吗（病种、年份、IRB）；② 后期缓解率作“证实”标准是否站得住；③ 愿否定期给出专家预测作人类基线。"],
 ];
