@@ -1,0 +1,29 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "relation",
+  "comparable_for_orr",
+  "reason"
+ ],
+ "properties": {
+  "relation": {
+   "type": "string",
+   "enum": [
+    "same",
+    "biomarker_enriched",
+    "biomarker_broader",
+    "earlier_line",
+    "later_line",
+    "different_setting",
+    "other"
+   ]
+  },
+  "comparable_for_orr": {
+   "type": "boolean"
+  },
+  "reason": {
+   "type": "string"
+  }
+ }
+}

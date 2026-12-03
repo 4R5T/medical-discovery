@@ -31,7 +31,8 @@ models() {
   $PY scripts/codex_runner.py --tasks runs/m0_tasks.jsonl --out runs/m0 --workers "$W"
   $PY scripts/s5_build_tasks.py
   $PY scripts/m1a_build_tasks.py
-  for m in m1a m1b m2 m3 m4 m5; do
+  [ -f raw/later_records.json.gz ] && $PY scripts/s14_population.py build   # needs full records (eligibility text): run `fetch` first
+  for m in m1a m1b m2 m3 m4 m5 m6; do
     $PY scripts/codex_runner.py --tasks runs/${m}_tasks.jsonl --out runs/$m --workers "$W"
   done
 }
@@ -41,6 +42,7 @@ score() {
   $PY scripts/s8_selectivity.py > /dev/null
   $PY scripts/s11_extra.py > /dev/null
   $PY scripts/s12_m5_table.py
+  $PY scripts/s14_population.py score > /dev/null
   $PY scripts/s13_report.py
 }
 case "$stage" in

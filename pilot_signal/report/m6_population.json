@@ -1,0 +1,83 @@
+{
+  "pairs": 215,
+  "pairs_comparable_both": 3,
+  "classifier_agreement": 0.972,
+  "relations": {
+    "gpt-6.1-terra": {
+      "biomarker_broader": 28,
+      "biomarker_enriched": 42,
+      "different_setting": 25,
+      "earlier_line": 42,
+      "later_line": 20,
+      "other": 52,
+      "same": 6
+    },
+    "gpt-6.2-sol": {
+      "biomarker_broader": 18,
+      "biomarker_enriched": 44,
+      "different_setting": 25,
+      "earlier_line": 39,
+      "later_line": 22,
+      "other": 59,
+      "same": 8
+    }
+  },
+  "matched_units": 3,
+  "matched_drugs": 3,
+  "mae_bayes": 0.1506,
+  "mae_raw": 0.1626,
+  "slope_later_on_raw": -0.173,
+  "models": {
+    "gpt-6-luna": {
+      "mech_nodata": 0.1657,
+      "masked": 0.1641,
+      "blind_data": 0.1024,
+      "name_nodata": 0.1258,
+      "named": 0.1424,
+      "add_data_change_given_mech": [
+        -0.0016,
+        -0.0797,
+        0.085
+      ],
+      "blind_minus_bayes": [
+        -0.0481,
+        -0.1546,
+        0.0319
+      ]
+    },
+    "gpt-6.1-terra": {
+      "mech_nodata": 0.1608,
+      "masked": 0.1524,
+      "blind_data": 0.1408,
+      "name_nodata": 0.1558,
+      "named": 0.1541,
+      "add_data_change_given_mech": [
+        -0.0083,
+        -0.025,
+        0.0
+      ],
+      "blind_minus_bayes": [
+        -0.0098,
+        -0.0796,
+        0.0419
+      ]
+    },
+    "gpt-6.2-sol": {
+      "mech_nodata": 0.1474,
+      "masked": 0.1591,
+      "blind_data": 0.1399,
+      "name_nodata": 0.1474,
+      "named": 0.1508,
+      "add_data_change_given_mech": [
+        0.0117,
+        0.0,
+        0.03
+      ],
+      "blind_minus_bayes": [
+        -0.0106,
+        -0.0546,
+        0.0269
+      ]
+    }
+  }
+}
