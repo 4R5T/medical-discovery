@@ -2,7 +2,8 @@
 
 1. Feature baseline: a transparent statistical model given the SAME information as the blind_data_abspop prompt.
    Features are fixed a priori from the abstract population fields (regex, no outcome-driven tuning) plus early
-   Bayes ORR, solid/heme, later phase, log later n and the M6 population-relation label. Ridge regression with
+   Bayes ORR, solid/heme, later phase, log early n and the M6 population-relation label (all known at registration;
+   the EB prior uses early data only; M6 read registry text, not results). Ridge regression with
    leave-one-drug-out (LODO) prediction and inner-LODO choice of the penalty; two variants (all features penalised;
    Bayes estimate as an unpenalised offset, features model the residual; all features plus coarse tumour dummies); the
    headline uses the variant with the lowest overall LODO MAE and all variants are reported. The LLM is compared with it on all
@@ -61,9 +62,9 @@ def design(P: pd.DataFrame) -> pd.DataFrame:
     D = pd.read_csv(ROOT / "data/units_analysis.tsv", sep="\t").set_index("unit_id")
     T = pd.DataFrame([text_features(abstract.get(n, "")) for n in P.later_nct], index=P.index)
     ph = [" ".join((recs[n]["protocolSection"].get("designModule") or {}).get("phases", []) or []) for n in P.later_nct]
+    # only inputs known when the later trial is registered: the later evaluable n (outcome denominator) is NOT used
     X = T.assign(shr=P.shr.values, heme=(P.unit_id.map(D.domain) == "heme").astype(float).values,
-                 later_phase3=[float("PHASE3" in p) for p in ph], log_later_n=np.log(P.ln.values),
-                 log_early_n=np.log(P.unit_id.map(D.evaluable).values.astype(float)))
+                 later_phase3=[float("PHASE3" in p) for p in ph], log_early_n=np.log(P.unit_id.map(D.evaluable).values.astype(float)))
     rel = pd.get_dummies(P.relation, prefix="rel").astype(float).drop(columns=["rel_same"], errors="ignore")
     return pd.concat([X, rel], axis=1)
 
@@ -97,9 +98,10 @@ def lodo_predict(X: np.ndarray, y: np.ndarray, drug: np.ndarray, offset: np.ndar
 
 
 def boot_drug(df: pd.DataFrame, stat) -> list:
+    """Drug-cluster bootstrap. Each draw relabels repeated drugs (drug#i) so drug-weighted statistics keep the sampling weights."""
     drugs = df.drug.unique()
     g = {d: df[df.drug == d] for d in drugs}
-    vals = [stat(pd.concat([g[d] for d in RNG.choice(drugs, len(drugs))])) for _ in range(NB)]
+    vals = [stat(pd.concat([g[d].assign(drug=f"{d}#{i}") for i, d in enumerate(RNG.choice(drugs, len(drugs)))])) for _ in range(NB)]
     return [round(float(stat(df)), 4), round(float(np.percentile(vals, 2.5)), 4), round(float(np.percentile(vals, 97.5)), 4)]
 
 
@@ -115,16 +117,40 @@ def compare(g: pd.DataFrame) -> dict:
             "early_data_gain_given_abstract_pop": boot_drug(g, lambda d: float(((d.blind_nodata_abspop - d.later).abs() - d.e_llm).mean()))}
 
 
+def _gamma(s: pd.DataFrame) -> float:
+    s = s.assign(yy=s.y - s.groupby("pair").y.transform("mean") - s.groupby("model").y.transform("mean") + s.y.mean(),
+                 kk=s.k - s.groupby("pair").k.transform("mean") - s.groupby("model").k.transform("mean") + s.k.mean())
+    return float((s.yy * s.kk).sum() / (s.kk ** 2).sum())
+
+
+def fe_checks(W: pd.DataFrame) -> dict:
+    """Balanced-panel assumption, explicit dummy regression, informative pairs, and a direct test of the abstract-pop
+    coefficient with vs without early data (paired drug bootstrap)."""
+    assert W.groupby(["unit_id", "later_nct"]).model.nunique().eq(len(MODELS)).all() and not W[list(CONDS) + ["correct"]].isna().any().any()
+    d = W.assign(pair=W.unit_id + "|" + W.later_nct, k=W.correct.astype(float))
+    y = (d.e_bayes - (d.blind_data_abspop - d.later).abs()).values
+    Xd = np.column_stack([d.k.values, pd.get_dummies(d.pair).values.astype(float), pd.get_dummies(d.model, drop_first=True).values.astype(float)])
+    explicit = float(np.linalg.lstsq(Xd, y, rcond=None)[0][0])
+    inf = d.groupby("pair").k.nunique() > 1
+    def diff(s):
+        a = _gamma(s.assign(y=s.e_bayes - (s.blind_data_abspop - s.later).abs()))
+        b = _gamma(s.assign(y=s.e_bayes - (s.blind_nodata_abspop - s.later).abs()))
+        return a - b
+    drugs = d.drug.unique()
+    grp = {x: d[d.drug == x] for x in drugs}
+    vals = [diff(pd.concat([grp[x].assign(pair=grp[x].pair + f"#{i}", drug=f"{x}#{i}") for i, x in enumerate(RNG.choice(drugs, len(drugs)))])) for _ in range(NB)]
+    return {"balanced_complete": True, "gamma_blind_data_abspop_explicit_dummy_ols": round(explicit, 4),
+            "informative_pairs": int(inf.sum()), "informative_drugs": int(d[d.pair.isin(inf[inf].index)].drug.nunique()),
+            "abspop_gamma_with_minus_without_data": [round(diff(d), 4), round(float(np.percentile(vals, 2.5)), 4), round(float(np.percentile(vals, 97.5)), 4)]}
+
+
 def knowledge_fe(W: pd.DataFrame) -> dict:
-    """adv_{p,m} = a_p + b_m + gamma * correct_{p,m}; two-way demeaning (balanced: every pair has all models)."""
+    """adv_{p,m} = a_p + b_m + gamma * correct_{p,m}; two-way demeaning (balanced: every pair has all models, checked in fe_checks)."""
     out = {}
     for c in CONDS:
         d = W.assign(y=W.e_bayes - (W[c] - W.later).abs(), k=W.correct.astype(float), pair=W.unit_id + "|" + W.later_nct)
 
-        def gamma(s):
-            s = s.assign(yy=s.y - s.groupby("pair").y.transform("mean") - s.groupby("model").y.transform("mean") + s.y.mean(),
-                         kk=s.k - s.groupby("pair").k.transform("mean") - s.groupby("model").k.transform("mean") + s.k.mean())
-            return float((s.yy * s.kk).sum() / (s.kk ** 2).sum())
+        gamma = _gamma
         # bootstrap resamples drugs; pair ids stay unique within a draw by suffixing the draw index
         drugs = d.drug.unique()
         grp = {x: d[d.drug == x] for x in drugs}
@@ -161,7 +187,12 @@ def main() -> None:
                                                               lambda d: float((d.e_bayes - d.e_feat).mean()))},
            "llm_vs_feature": {}, "knowledge_within_pair_fe": knowledge_fe(W),
            "knowledge_rates": {m: {"correct": round(float(g.correct.mean()), 3), "doubly_clean_pairs": int((g.probe_neg & ~g.claim).sum())} for m, g in W.groupby("model")}}
-    subsets = lambda g: [("all", g), ("probe_negative", g[g.probe_neg]), ("doubly_clean", g[g.probe_neg & ~g.claim]), ("post_cutoff", g[g.post])]
+    W["dneg"] = W.probe_neg & ~W.claim
+    common = W.groupby(["unit_id", "later_nct"]).dneg.transform("all")
+    W["common_dneg"] = common
+    subsets = lambda g: [("all", g), ("probe_negative", g[g.probe_neg]), ("doubly_clean", g[g.dneg]), ("common_double_negative", g[g.common_dneg]),
+                         ("post_cutoff", g[g.post])]
+    out["fe_checks"] = fe_checks(W)
     out["llm_minus_each_variant"] = {}
     for m in MODELS:
         g = W[W.model == m]
@@ -170,6 +201,7 @@ def main() -> None:
                                             for name, sub in subsets(g)}
     (ROOT / "report/s23_strong_baseline.json").write_text(json.dumps(out, indent=2))
     print(json.dumps({k: out[k] for k in ("baseline_mae_lodo", "baseline_used", "overall", "alpha_chosen_counts", "feature_prevalence", "knowledge_rates")}, indent=1))
+    print(json.dumps(out["fe_checks"]))
     for m, r in out["llm_vs_feature"].items():
         for s, v in r.items():
             print(m, s, v["n_pairs"], v["n_drugs"], v["mae"], "L-F", v["llm_better_than_feature"], "dw", v["llm_better_than_feature_drug_weighted"],

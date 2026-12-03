@@ -57,7 +57,7 @@ def boot(d, stat, n=1000):
     drugs = d.drug.unique()
     g = {x: d[d.drug == x] for x in drugs}
     vals = [stat(pd.concat([g[x] for x in RNG.choice(drugs, len(drugs))])) for _ in range(n)]
-    return [round(float(stat(d)), 4), round(float(np.percentile(vals, 2.5)), 4), round(float(np.percentile(vals, 97.5)), 4)]
+    return [round(float(stat(d)), 4), round(float(np.nanpercentile(vals, 2.5)), 4), round(float(np.nanpercentile(vals, 97.5)), 4)]
 
 
 def score():
@@ -76,7 +76,8 @@ def score():
         val = float(mm.group(0)) / 100 if claim else np.nan
         K.append({"later_nct": t["later_nct"], "model": t["model"], "claim": claim, "correct": claim and abs(val - truth[t["later_nct"]]) <= 0.05, "res_post": rp[t["later_nct"]]})
     K = pd.DataFrame(K)
-    K["period"] = pd.cut(K.res_post, PERIODS, labels=PLABELS)
+    assert K.res_post.notna().all() and P.res_post.notna().all(), "missing results-posting dates must be handled explicitly"
+    K["period"] = pd.cut(K.res_post, PERIODS, labels=PLABELS, right=False)  # [a, b): same boundary rule as `post`
     K.to_csv(ROOT / "report/m11_outcome_knowledge.tsv", sep="\t", index=False)
     knowledge = {m: {str(per): {"n": int(len(g)), "claims": round(float(g.claim.mean()), 3), "correct_within_5pp": round(float(g.correct.mean()), 3)}
                      for per, g in K[K.model == m].groupby("period", observed=True)} for m in MODELS}
@@ -104,8 +105,61 @@ def score():
             vals = [within(pd.concat([ws[ws.drug == x].assign(drug=f"{x}_{i}") for i, x in enumerate(RNG.choice(drugs, len(drugs)))]), col) for _ in range(1000)]
             res[col]["within_drug_post_minus_pre"] = [round(within(ws, col), 4), round(float(np.percentile(vals, 2.5)), 4), round(float(np.percentile(vals, 97.5)), 4)]
         out["models"][m] = res
+    out["cut_sensitivity"] = cut_sensitivity(F, P, shared)
     (ROOT / "report/s22_temporal.json").write_text(json.dumps(out, indent=2))
     print(json.dumps({m: {k: v["post_minus_pre"] for k, v in r.items()} for m, r in out["models"].items()}, indent=1))
+
+
+CUTS = {"2024-01-01": {m: "2024-01-01" for m in MODELS}, "2024-07-01": {m: "2024-07-01" for m in MODELS}, "2025-01-01": {m: "2025-01-01" for m in MODELS},
+        "model_specific": {"gpt-6-luna": "2024-07-01", "gpt-6.1-terra": "2024-09-01", "gpt-6.2-sol": "2026-01-01"}}
+
+
+def cut_sensitivity(F, P, shared):
+    """Identity advantage (mechanism-only vs Bayes) before/after alternative cut dates; separate RNG so main results are unchanged."""
+    global RNG
+    main_rng, RNG = RNG, np.random.default_rng(221)
+    res = {}
+    for name, cuts in CUTS.items():
+        res[name] = {}
+        for m in MODELS:
+            w = F[F.model == m].pivot_table(index=["unit_id", "later_nct"], columns="cond", values="pred").reset_index().merge(P, on=["unit_id", "later_nct"])
+            w = w.assign(ia=(w.shr - w.later).abs() - (w.mech_nodata_nopop - w.later).abs(), post=w.res_post >= pd.Timestamp(cuts[m]))
+            res[name][m] = {"cut": cuts[m], "n_post": int(w.post.sum()), "drugs_post": int(w[w.post].drug.nunique()),
+                            "pre": boot(w[~w.post], lambda d: d.ia.mean()), "post": boot(w[w.post], lambda d: d.ia.mean()),
+                            "post_minus_pre": boot(w, lambda d: d[d.post].ia.mean() - d[~d.post].ia.mean())}
+    # cross-model contrast inside the window where only Sol still knows results (M11): results posted 2024-07 .. 2025-12
+    w = F[F.cond == "mech_nodata_nopop"].merge(P, on=["unit_id", "later_nct"])
+    w = w.assign(ia=(w.shr - w.later).abs() - (w.pred - w.later).abs(),
+                 per=np.select([w.res_post < pd.Timestamp("2024-07-01"), w.res_post < pd.Timestamp("2026-01-01")], ["pre", "window"], "late"))
+    t = w.pivot_table(index=["unit_id", "later_nct", "drug", "per"], columns="model", values="ia").reset_index()
+    t["sol_minus_others"] = t["gpt-6.2-sol"] - (t["gpt-6-luna"] + t["gpt-6.1-terra"]) / 2
+    res["sol_only_window"] = {"n_window": int((t.per == "window").sum()), "sol_minus_others_pre": round(float(t[t.per == "pre"].sol_minus_others.mean()), 4),
+                              "sol_minus_others_window": round(float(t[t.per == "window"].sol_minus_others.mean()), 4),
+                              "window_minus_pre": boot(t, lambda d: d[d.per == "window"].sol_minus_others.mean() - d[d.per == "pre"].sol_minus_others.mean())}
+    # matched identity contrast (same model, pair, no data, no population; only the mechanism cue changes)
+    res["matched_identity_blind_minus_mech"] = {}
+    res["composition"] = {}
+    for m in MODELS:
+        w = F[F.model == m].pivot_table(index=["unit_id", "later_nct"], columns="cond", values="pred").reset_index().merge(P, on=["unit_id", "later_nct"])
+        w = w.assign(idm=(w.blind_nodata_nopop - w.later).abs() - (w.mech_nodata_nopop - w.later).abs(), post=w.res_post >= CUT)
+        ws = w[w.drug.isin(shared)]
+
+        def within(d):
+            g = d.groupby(["drug", "post"]).idm.mean().unstack()
+            return float((g[True] - g[False]).mean())
+        drugs = ws.drug.unique()
+        vals = [within(pd.concat([ws[ws.drug == x].assign(drug=f"{x}_{i}") for i, x in enumerate(RNG.choice(drugs, len(drugs)))])) for _ in range(1000)]
+        res["matched_identity_blind_minus_mech"][m] = {"pre": boot(w[~w.post], lambda d: d.idm.mean()), "post": boot(w[w.post], lambda d: d.idm.mean()),
+                                                       "post_minus_pre": boot(w, lambda d: d[d.post].idm.mean() - d[~d.post].idm.mean()),
+                                                       "within_drug_post_minus_pre": [round(within(ws), 4), round(float(np.nanpercentile(vals, 2.5)), 4), round(float(np.nanpercentile(vals, 97.5)), 4)]}
+    D = pd.read_csv(ROOT / "data/units_analysis.tsv", sep="\t").set_index("unit_id")
+    Q = P.assign(post=P.res_post >= CUT, heme=P.unit_id.map(D.domain) == "heme", e_bayes=(P.shr - P.later).abs())
+    for k, g in Q.groupby("post"):
+        res["composition"]["post" if k else "pre"] = {"pairs": int(len(g)), "drugs": int(g.drug.nunique()), "mean_later_orr": round(float(g.later.mean()), 4),
+                                                      "mean_bayes_pred": round(float(g.shr.mean()), 4), "bayes_mae": round(float(g.e_bayes.mean()), 4),
+                                                      "heme_share": round(float(g.heme.mean()), 3), "pembrolizumab_share": round(float((g.drug == "pembrolizumab").mean()), 3)}
+    RNG = main_rng
+    return res
 
 
 if __name__ == "__main__":

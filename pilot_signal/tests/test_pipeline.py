@@ -137,6 +137,21 @@ def test_abstract_population_features(txt, expect):
     assert {k: f[k] for k in expect} == expect
 
 
+def test_drug_bootstrap_keeps_repeated_drug_weight(monkeypatch):
+    """Review fix: a drug drawn twice must count twice in drug-weighted statistics."""
+    import numpy as np
+    import s23_strong_baseline as S
+
+    class Fixed:
+        def choice(self, a, n):
+            return np.array(["A", "A"])
+    monkeypatch.setattr(S, "RNG", Fixed())
+    monkeypatch.setattr(S, "NB", 3)
+    df = pd.DataFrame({"drug": ["A", "B"], "x": [1.0, 0.0]})
+    est, lo, hi = S.boot_drug(df, lambda d: float(d.groupby("drug").x.mean().mean()))
+    assert est == 0.5 and lo == hi == 1.0
+
+
 def test_offline_rebuild_matches_committed(tmp_path):
     work = tmp_path / "pilot"
     shutil.copytree(ROOT / "scripts", work / "scripts")

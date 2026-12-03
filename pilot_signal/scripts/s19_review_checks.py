@@ -39,7 +39,8 @@ def ci(vals, est):
 def boot_drug(df, stat):
     drugs = df.drug.unique()
     groups = {d: df[df.drug == d] for d in drugs}
-    return ci([stat(pd.concat([groups[d] for d in RNG.choice(drugs, len(drugs))])) for _ in range(NB)], stat(df))
+    # relabel repeated drugs within a draw so drug-weighted statistics keep the sampling weights
+    return ci([stat(pd.concat([groups[d].assign(drug=f"{d}#{i}") for i, d in enumerate(RNG.choice(drugs, len(drugs)))])) for _ in range(NB)], stat(df))
 
 
 def load_pairs():

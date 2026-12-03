@@ -25,6 +25,8 @@ S23 = json.load(open(R / "s23_strong_baseline.json"))
 _DC = [S23["llm_vs_feature"][m]["doubly_clean"] for m in ("gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol")]
 DC_LF = f'{min(d["llm_better_than_feature"][0] for d in _DC) * 100:.1f}–{max(d["llm_better_than_feature"][0] for d in _DC) * 100:.1f}'
 DC_LB_SIG = sum(d["llm_better_than_bayes"][1] > 0 for d in _DC)
+_DV = [v[0] for m in S23["llm_minus_each_variant"].values() for v in m["doubly_clean"].values()]
+DC_VAR = f"{min(_DV) * 100:.0f}–{max(_DV) * 100:.0f}"
 MODELS = ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"]
 
 
@@ -254,51 +256,86 @@ def review_section() -> str:
 """
 
 
+def matched_table() -> str:
+    C = S22["cut_sensitivity"]
+    M = C["matched_identity_blind_minus_mech"]
+    comp = C["composition"]
+    rows = "".join(f"<tr><td>{m}</td><td class=n>{ci3(M[m]['pre'])}</td><td class=n>{ci3(M[m]['post'])}</td><td class=n>{ci3(M[m]['post_minus_pre'])}</td><td class=n>{ci3(M[m]['within_drug_post_minus_pre'])}</td></tr>" for m in MODELS)
+    cp = lambda k: f"{comp[k]['pairs']} 对、{comp[k]['drugs']} 个药，后期缓解率均值 {comp[k]['mean_later_orr']:.0%}，血液肿瘤占 {comp[k]['heme_share']:.0%}，贝叶斯误差 {pp(comp[k]['bayes_mae'])}"
+    return f"""<p><b>匹配对比与构成差异（审阅后补充）。</b>上面的“只给机制 比 贝叶斯”不是只改身份线索的对比：贝叶斯用了早期数据，机制条件没有。同一模型、同一配对、都不给数据和人群，只改“是否给机制描述”，误差下降为：</p>
+<div class="scroll"><table><thead><tr><th>模型</th><th class=n>截止前</th><th class=n>截止后</th><th class=n>后−前</th><th class=n>药内后−前（{len(S22['shared_drugs'])} 个药）</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p>在全部配对上，机制线索在截止后的作用不降反升（区间含 0）。原因之一是两期配对构成不同：截止前 {cp('pre')}；截止后 {cp('post')}。截止后的药整体更活跃，不给任何线索时误差更大，机制线索的作用也就更大。只看两期都有的药，匹配对比在截止后变小（Luna 区间排除 0），与“机制对贝叶斯”的药内结果方向一致。</p>"""
+
+
+def cut_table() -> str:
+    C = S22["cut_sensitivity"]
+    lab = {"2024-01-01": "2024-01-01", "2024-07-01": "2024-07-01（主分析）", "2025-01-01": "2025-01-01", "model_specific": "各模型自报截止"}
+    rows = "".join(f"<tr><td>{lab[k]}</td>" + "".join(f"<td class=n>{C[k][m]['n_post']}</td><td class=n>{ci3(C[k][m]['post_minus_pre'])}</td>" for m in MODELS) + "</tr>" for k in lab)
+    hdr = "".join(f"<th class=n>{m}：截止后对数</th><th class=n>后−前</th>" for m in MODELS)
+    neg = sum(C[k][m]["post_minus_pre"][0] < 0 for k in lab for m in MODELS)
+    sig = sum(C[k][m]["post_minus_pre"][2] < 0 for k in lab for m in MODELS)
+    W = C["sol_only_window"]
+    return f"""<p><b>切点敏感性。</b>2024-07-01 是按 Luna 的自报截止事先定的，但只有一个切点不够。下表换切点重算身份优势的“后−前”（另用一个随机种子做 bootstrap，所以主切点的区间与上表略有出入）：</p>
+<div class="scroll"><table><thead><tr><th>切点</th>{hdr}</tr></thead><tbody>{rows}</tbody></table></div>
+<p>{len(lab) * len(MODELS)} 个点估计中 {neg} 个为负，方向一致；区间排除 0 的只有 {sig} 个，且上界都贴近 0。Sol 用自己的截止（2026-01）时截止后只剩 {C['model_specific']['gpt-6.2-sol']['n_post']} 对，无法判断。还有一个跨模型对比：在 2024-07 到 2025-12 之间公布的 {W['n_window']} 对上，M11 显示只有 Sol 还记得一部分结果，记忆假说预测 Sol 相对另两个模型的身份优势会比截止前更大。实际为 {ci3(W['window_minus_pre'])}，方向符合，但区间含 0。</p>"""
+
+
 def temporal_section() -> str:
     T = S22
     per = list(next(iter(T["outcome_knowledge"].values())).keys())
-    krows = "".join(f"<tr><td>{p_}</td>" + "".join(f"<td class=n>{T['outcome_knowledge'][m][p_]['correct_within_5pp']:.0%}（{T['outcome_knowledge'][m][p_]['claims']:.0%}）</td>" for m in MODELS) + f"<td class=n>{T['outcome_knowledge'][MODELS[0]][p_]['n']}</td></tr>" for p_ in per)
-    lab = [("ia", "只给机制 比 贝叶斯（身份优势）"), ("g_mech", "已知机制时加早期数据"), ("g_abs", "隐藏身份 + 抽象人群时加早期数据"), ("blinddata_vs_bayes", "隐藏身份只给数据 比 贝叶斯")]
+    krows = "".join(f"<tr><td>{p_.replace('<', '&lt;')}</td>" + "".join(f"<td class=n>{T['outcome_knowledge'][m][p_]['correct_within_5pp']:.0%}（{T['outcome_knowledge'][m][p_]['claims']:.0%}）</td>" for m in MODELS) + f"<td class=n>{T['outcome_knowledge'][MODELS[0]][p_]['n']}</td></tr>" for p_ in per)
+    lab = [("ia", "只给机制 比 贝叶斯"), ("g_mech", "已知机制时加早期数据"), ("g_abs", "隐藏身份 + 抽象人群时加早期数据"), ("blinddata_vs_bayes", "隐藏身份只给数据 比 贝叶斯")]
     rows = ""
     for k, l in lab:
         rows += f"<tr><td>{l}</td>" + "".join(f"<td class=n>{ci3(T['models'][m][k]['pre'])}</td><td class=n>{ci3(T['models'][m][k]['post'])}</td><td class=n>{ci3(T['models'][m][k]['post_minus_pre'])}</td>" for m in MODELS) + "</tr>"
     wrows = "".join(f"<tr><td>{m}</td><td class=n>{ci3(T['models'][m]['ia']['within_drug_post_minus_pre'])}</td><td class=n>{ci3(T['models'][m]['g_abs']['within_drug_post_minus_pre'])}</td></tr>" for m in MODELS)
     hdr = "".join(f"<th class=n>{m}：前</th><th class=n>后</th><th class=n>后−前</th>" for m in MODELS)
     return f"""<h3>3.13 时间留出：结果在模型截止之后才出现的试验</h3>
-<p>这是对“身份优势来自记忆”最直接的检验，不依赖模型自报是否认识。模型自报的知识截止：Luna 2024-06，Terra 2024-08，Sol 约 2025-12（gpt-5.6 系列 2024-06）。我用 M11 验证：对每项后期试验，问模型是否知道它报告的单药缓解率，报出的数值与真值相差 ≤5 个百分点才算“真知道”。下表为真知道的比例（括号内为自称知道的比例），按 CT.gov 结果首次公布时间分组：</p>
+<p>这是检验“身份优势来自记忆”的一条途径，不依赖模型自报是否认识（审阅后补充了匹配对比，结论随之收窄，见本节末）。模型自报的知识截止：Luna 2024-06，Terra 2024-08，Sol 约 2025-12（gpt-5.6 系列 2024-06）。我用 M11 验证：对每项后期试验，问模型是否知道它报告的单药缓解率，报出的数值与真值相差 ≤5 个百分点才算“真知道”。下表为真知道的比例（括号内为自称知道的比例），按 CT.gov 结果首次公布时间分组：</p>
 <div class="scroll"><table><thead><tr><th>结果公布</th>{''.join(f'<th class=n>{m}</th>' for m in MODELS)}<th class=n>试验数</th></tr></thead><tbody>{krows}</tbody></table></div>
 <p>结果知识随公布时间下降，Luna 和 Terra 在 2024 年下半年以后几乎为 0，Sol 晚一年左右，与自报截止一致（Luna 常自称知道却报错数）。据此以 2024-07-01 为界，把 {T['pairs_pre']} 对分为截止前、{T['pairs_post']} 对（{T['drugs_post']} 个药）为截止后，比较误差下降（正值 = 后者更准；按药 bootstrap）：</p>
 <div class="scroll"><table><thead><tr><th>对比</th>{hdr}</tr></thead><tbody>{rows}</tbody></table></div>
 <p>只用两个时期都出现的 {len(T['shared_drugs'])} 个药，在药内比较截止后减截止前：</p>
 <div class="scroll"><table><thead><tr><th>模型</th><th class=n>身份优势的变化</th><th class=n>“抽象人群上加数据”增益的变化</th></tr></thead><tbody>{wrows}</tbody></table></div>
-<p><b>解读。</b>身份优势在截止前显著（Terra、Sol），截止后消失，三个模型“后−前”的区间都排除 0；只看同时出现在两期的药，方向一致但只有 {len(T['shared_drugs'])} 个药，区间很宽。这是“认识这个药”的优势主要来自记住结果的最直接证据。在截止后、隐藏身份并给出抽象人群时，加早期数据对三个模型都有正增益（区间排除 0），但这个增益在药内比较里并没有比截止前更大，所以不能说“记忆缺席时证据才有用”；更稳妥的说法是：没有记忆可用时，人群信息加早期数据是模型最好的组合，而只给早期数据的模型并不比贝叶斯好（Sol 截止后显著变差）。注意结果可能先于 CT.gov 在论文中发表，截止后组仍可能有少量记忆。</p>
+<p><b>解读。</b>“只给机制 比 贝叶斯”在截止前显著（Terra、Sol），截止后消失，主切点下三个模型“后−前”的区间都排除 0（Luna、Sol 接近边界）；只看同时出现在两期的药，方向一致但只有 {len(T['shared_drugs'])} 个药，区间很宽。</p>
+{cut_table()}
+<p>在截止后、隐藏身份并给出抽象人群时，加早期数据对三个模型都有正增益（区间排除 0），但这个增益在药内比较里并没有比截止前更大，所以不能说“记忆缺席时证据才有用”。截止后误差最低的是“抽象人群 + 早期数据”（点估计，未做组合间的正式检验）；只给早期数据的模型截止后不比贝叶斯好（后−前三个模型都为负，Luna、Sol 区间排除 0）。</p>
+{matched_table()}
+<p><b>结论（审阅后修订）。</b>“机制对贝叶斯”的差值在截止后变小，方向对切点稳健，但这个差值同时取决于贝叶斯和截止后配对的构成。同模型、只换身份线索的匹配对比在全部配对上并没有变小。只看两期都有的药，两种对比都变小，但只有 {len(S22['shared_drugs'])} 个药。所以时间分层与“部分身份优势来自记住结果”相容，但不能单独归因于记忆。机制描述带来的药物类别知识在截止后仍然有用，这部分不是对具体结果的记忆。对具体试验结果的记忆在哪里起作用，见 3.14 的逐对分析。还要注意：CT.gov 公布日期不等于结果首次公开的日期（论文、会议可能更早），切点也没有在分析前登记，所以本节是探索性分析。</p>
 """
 
 
 def strong_baseline_section() -> str:
     T = S23
-    subs = [("all", "全部配对"), ("probe_negative", "探针未检出识别"), ("doubly_clean", "双重去泄漏"), ("post_cutoff", "结果在截止后公布")]
+    subs = [("all", "全部配对"), ("probe_negative", "M8 探针阴性"), ("doubly_clean", "双探针阴性"), ("common_double_negative", "三个模型都双阴性"), ("post_cutoff", "结果在 2024-07 后公布")]
     rows = ""
     for k, lab in subs:
         rows += f"<tr><td>{lab}</td>" + "".join(f"<td class=n>{T['llm_vs_feature'][m][k]['n_pairs']}</td><td class=n>{ci3(T['llm_vs_feature'][m][k]['llm_better_than_bayes'])}</td><td class=n>{ci3(T['llm_vs_feature'][m][k]['llm_better_than_feature'])}</td>" for m in MODELS) + "</tr>"
     hdr = "".join(f"<th class=n>{m}：对数</th><th class=n>比贝叶斯</th><th class=n>比特征模型</th>" for m in MODELS)
     vlab = {"ridge_all": "全部特征", "ridge_offset_bayes": "贝叶斯为偏移、特征拟合残差", "ridge_all_plus_tumor": "全部特征 + 粗癌种"}
     vm = "，".join(f"{vlab[k]} {pp(v)}" for k, v in T["baseline_mae_lodo"].items())
-    alt = [T["llm_minus_each_variant"][m]["doubly_clean"][k][0] for m in MODELS for k in T["baseline_mae_lodo"] if k != T["baseline_used"]]
-    nalt = sum(T["llm_minus_each_variant"][m][sub][k][1] > 0 for m in MODELS for sub in ("probe_negative", "doubly_clean", "post_cutoff") for k in T["baseline_mae_lodo"])
+    vrows = "".join(f"<tr><td>{m}</td>" + "".join(f"<td class=n>{ci3(T['llm_minus_each_variant'][m]['doubly_clean'][k])}</td>" for k in vlab) + "</tr>" for m in MODELS)
+    pos = sum(T["llm_minus_each_variant"][m]["doubly_clean"][k][0] > 0 for m in MODELS for k in vlab)
     gains = "，".join(f"{m} {ci3(T['llm_vs_feature'][m]['doubly_clean']['early_data_gain_given_abstract_pop'])}" for m in MODELS)
     fl = {"mech_nodata_nopop": "只给机制", "mech_nodata_pop": "机制 + 人群全文", "blind_nodata_pop": "隐藏身份 + 人群全文", "blind_data_pop": "隐藏身份 + 人群全文 + 数据",
           "mech_data_pop": "机制 + 人群全文 + 数据", "blind_nodata_abspop": "隐藏身份 + 抽象人群", "blind_data_abspop": "隐藏身份 + 抽象人群 + 数据"}
     frows = "".join(f"<tr><td>{fl[c]}</td><td class=n>{ci3(v)}</td></tr>" for c, v in T["knowledge_within_pair_fe"].items())
     kr = "，".join(f"{m} {v['doubly_clean_pairs']} 对" for m, v in T["knowledge_rates"].items())
+    fc = T["fe_checks"]
     return f"""<h3>3.14 更强的基线：唯一的正面结果还剩多少</h3>
-<p>到 3.13 为止，唯一站得住的正面结果是“隐藏身份、只给抽象人群 + 早期数据时，模型比贝叶斯准”，3.12 里它还胜过一个只用 M6 人群类别的统计基线。但那个基线信息比模型少，也偏弱，所以我做了两件事。第一，给统计模型同样的信息：从抽象人群文本中按事先写定的规则抽出 5 个指标（是否按标志物入组、一线 / 后线、复发难治、非转移场景），再加上贝叶斯估计、实体瘤 / 血液、后期是否 III 期、两边样本量和 M6 关系类别；用岭回归，按“留一个药”预测，惩罚强度在训练集内部再做一次“留一个药”来选。规则在 12 条随机文本上核查过，修正了 3 处正则错误（例如 “unresectable” 被当成“可切除”），修正与结果无关。第二，用 M11 的结果知识补一层过滤：“双重去泄漏”指该模型既没从抽象人群认出药物（M8），也没自称知道该试验的结果（M11）（{kr}）。</p>
-<p>三种特征模型的“留一个药”误差分别为 {vm}，都不比贝叶斯（{pp(T['overall']['mae_bayes'])}）好；下表用其中误差最低的一种（{vlab[T['baseline_used']]}）。表中是 LLM（隐藏身份 + 抽象人群 + 早期数据）的误差下降（百分点，正值 = LLM 更准，按药 bootstrap）：</p>
+<p>到 3.13 为止，唯一站得住的正面结果是“隐藏身份、只给抽象人群 + 早期数据时，模型比贝叶斯准”，3.12 里它还胜过一个只用 M6 人群类别的统计基线。但那个基线信息比模型少，也偏弱，所以我做了两件事（均为事后的探索性分析）。</p>
+<ul>
+<li><b>结构化特征的统计模型。</b>从抽象人群文本中按事先写定的规则抽出 5 个指标：是否按标志物入组、一线、后线、复发难治、非转移场景。再加上贝叶斯估计、实体瘤 / 血液、后期是否 III 期、早期样本量和 M6 关系类别，都是后期试验登记时已知的信息。经验贝叶斯先验只用早期数据拟合，M6 读的是登记文本、不含结果。模型用岭回归，按“留一个药”预测；惩罚强度在训练集内部再做一次“留一个药”来选。规则在 12 条随机文本上核查过，修正了 3 处正则错误（例如 “unresectable” 被当成“可切除”），修正与结果无关。第一版特征里有后期可评价人数，审阅指出它是结果的分母、登记时并不知道，已删除。</li>
+<li><b>更严的过滤。</b>“双探针阴性”指该模型既没从抽象人群认出药物（M8），也没自称知道该试验的结果（M11）（{kr}）。两种探针都没有缺失记录（代码中有断言）。探针阴性不等于没有记忆，这些配对也是模型较不熟悉的那部分。</li>
+</ul>
+<p>三种特征模型的“留一个药”误差分别为 {vm}，都不比贝叶斯（{pp(T['overall']['mae_bayes'])}）好。下表用其中误差最低的一种（{vlab[T['baseline_used']]}），给出 LLM（隐藏身份 + 抽象人群 + 早期数据）的误差下降（百分点，正值 = LLM 更准，按药 bootstrap）：</p>
 <div class="scroll"><table><thead><tr><th>配对子集</th>{hdr}</tr></thead><tbody>{rows}</tbody></table></div>
-<p><b>结果。</b>在全部配对上，LLM 同时明显胜过贝叶斯和特征模型，但这包含记忆。排除记忆后：Terra 和 Sol 在双重去泄漏配对上仍比贝叶斯准，区间排除 0；Luna 方向相同但区间含 0。对比特征模型，优势缩到 {pp(min(T['llm_vs_feature'][m]['doubly_clean']['llm_better_than_feature'][0] for m in MODELS))}–{pp(max(T['llm_vs_feature'][m]['doubly_clean']['llm_better_than_feature'][0] for m in MODELS))} 个百分点，三个模型的区间都含 0。换成另外两种特征模型，点估计更大（双重去泄漏 {pp(min(alt))}–{pp(max(alt))}）；三个去泄漏子集 × 3 个模型 × 3 种基线共 27 个对比中，{nalt} 个区间排除 0，点估计全部为正。所以方向一致，但“LLM 比同等信息的简单统计模型更会做跨人群迁移”在这批数据上没有得到确立，幅度最多几个百分点。在双重去泄漏配对上，抽象人群之上再加早期数据的增益为：{gains}，只有最弱的 Luna 稳定获益。</p>
-<p><b>结果知识的逐对效应。</b>同一对配对，三个模型里有的记得后期结果、有的不记得。我用配对和模型双向固定效应估计“记得结果（M11 误差 ≤5 个百分点）”对误差下降的影响（按药 bootstrap）：</p>
-<div class="scroll"><table><thead><tr><th>条件</th><th class=n>记得结果时多准的百分点</th></tr></thead><tbody>{frows}</tbody></table></div>
-<p>给了人群全文的条件，记得结果都让同一对的预测更准约 4–5 个百分点；“隐藏身份 + 抽象人群 + 数据”也显著（区间排除 0），抽象人群不加数据时则检测不到。不给人群时也检测不到，可能因为模型不知道要预测的是哪一项试验。这说明抽象人群加上早期数据之后，仍会暴露足够的信息让记忆起作用，所以 3.12 只按 M8 探针过滤并不充分，这里的“双重去泄漏”子集是更可信的估计。局限：两种探针都只能发现模型自称知道的内容，弱记忆仍可能残留；双重去泄漏子集只有 41–96 对、18–26 个药，并且是“模型不熟悉”的配对，不代表全部。</p>
+<p>基线的设定会改变结论。下表是双探针阴性配对上 LLM 相对每种特征模型的误差下降：</p>
+<div class="scroll"><table><thead><tr><th>模型</th>{''.join(f'<th class=n>{v}</th>' for v in vlab.values())}</tr></thead><tbody>{vrows}</tbody></table></div>
+<p><b>结果。</b>在全部配对上，LLM 同时明显胜过贝叶斯和特征模型，但这包含记忆。在双探针阴性配对上，Terra 和 Sol 仍比贝叶斯准（区间排除 0），Luna 方向相同、区间含 0。相对特征模型，{pos}/9 个点估计为正，幅度约 1–4 个百分点；是否显著取决于基线：对总体误差最低的那一种，Terra 和 Sol 的区间排除 0；对另两种，三个模型的区间都含 0。这些对比之间高度相关，又没有做多重比较校正，所以我的结论是：LLM 可能比同等信息的简单统计模型多出几个百分点，这批数据既不能确定这一点，也不能排除更大的优势（区间上界可达 6–9 个百分点）。在双探针阴性配对上，抽象人群之上再加早期数据的增益为：{gains}，只有最弱的 Luna 稳定获益。</p>
+<p><b>结果知识与预测误差的逐对关联。</b>同一对配对，三个模型里有的在 M11 里报对了后期结果（误差 ≤5 个百分点），有的没有。我用配对和模型双向固定效应估计这个差别与误差下降的关联（按药 bootstrap）。面板是完整的（每对 3 个模型 × 每个条件都有预测）；显式虚拟变量回归给出相同的系数（{pp(fc['gamma_blind_data_abspop_explicit_dummy_ols'])}）；提供识别信息、即模型之间知识状态不同的配对有 {fc['informative_pairs']} 对、{fc['informative_drugs']} 个药。</p>
+<div class="scroll"><table><thead><tr><th>条件</th><th class=n>报对结果的模型多准的百分点</th></tr></thead><tbody>{frows}</tbody></table></div>
+<p>给了人群全文的条件，报对结果都与同一对上更低的误差相关，约 4–5 个百分点；“隐藏身份 + 抽象人群 + 数据”也是（区间排除 0）。只给机制、或只给抽象人群不加数据时检测不到。有无早期数据两个系数的差为 {ci3(fc['abspop_gamma_with_minus_without_data'])}，区间含 0，所以不能说加入早期数据才让记忆起作用。这是关联，不是因果：某个模型本来就更熟悉某类试验时，它既更容易报对，也更容易预测准。但它说明两件事：对具体结果的记忆主要在给出后期人群描述时起作用；只按 M8 探针过滤不充分。</p>
 """
 
 
@@ -380,7 +417,7 @@ def main() -> None:
 <section class="band top"><div class="wrap">
 <p class="meta">个人阅读版 · 2026-12-03 · 数据快照 2026-12-02（ClinicalTrials.gov 当前记录）· 模型经 Codex CLI 调用</p>
 <h1>早期信号试点：AI 的判断来自证据，还是来自“认识这个药”</h1>
-<p class="lede">在 {a1['n_units']} 个经过 4 轮独立核查的“早期癌种信号 → 后期单药缓解率”单元（{a1['n_drugs']} 个药）上，隐藏药名的 GPT-6 系列模型比贝叶斯收缩准 {rng([-d[0] for d in m2d])} 个百分点。但这份优势<b class="red">全部来自身份知识</b>：只给机制、不给早期数据时误差 {rng(mech)}，同样准甚至更准；在此基础上加入早期数据，误差变化 {srng(eg)} 个百分点，置信区间都含 0。身份完全隐藏时，模型与贝叶斯收缩未检出稳定差异（{rng(blind)} 对 {pp(a1['mae_shrunk'][0])}）。另一个限定同样重要：后续单药试验大多换了人群。模型判读加 20 对复核估计，只有约 {M6["spotcheck"]["est_comparable_share"]:.0%}（{M6["spotcheck"]["est_comparable_share_ci"][0]:.0%}–{M6["spotcheck"]["est_comparable_share_ci"][1]:.0%}）的“早期队列 → 后期试验”配对人群可比，其余换了线数、标志物或治疗场景，所以这里的“后期结果”主要是“这个药后来去了哪类人群”的结果。时间留出检验（3.13）进一步确认了身份优势与记忆有关：对结果在模型知识截止之后才公布的后期试验，“只给机制”的优势消失，三个模型截止前后之差的区间都排除 0。进一步的因子实验（3.9–3.12）显示，最能预测后期结果的是后期试验招什么人群，但这类描述本身就能让模型认出试验（遮蔽药名后仍有 49–81% 被认出药物）。不给身份、只给抽象人群时，“人群 + 早期数据”比贝叶斯准，排除认出药物和知道结果的配对后仍成立（{DC_LB_SIG}/3 个模型显著），但与同等信息的透明统计模型相比只好 {DC_LF} 个百分点、区间含 0（3.14）；早期数据的额外价值则取决于模型已经知道多少：已知身份时检测不到，最弱的模型在只给人群时仍能稳定获益。回顾性公开数据因此测不出“从证据中发现”；我已为 {len(P5)} 对尚未出结果的后续试验登记了预测（其中 {M10["clean_pairs"]} 对经泄漏探针未见已发表结果），作为泄漏风险较低的前瞻检验，分析规则已预注册（<code>PREREGISTRATION.md</code>）。</p>
+<p class="lede">在 {a1['n_units']} 个经过 4 轮独立核查的“早期癌种信号 → 后期单药缓解率”单元（{a1['n_drugs']} 个药）上，隐藏药名的 GPT-6 系列模型比贝叶斯收缩准 {rng([-d[0] for d in m2d])} 个百分点。但这份优势<b class="red">全部来自身份知识</b>：只给机制、不给早期数据时误差 {rng(mech)}，同样准甚至更准；在此基础上加入早期数据，误差变化 {srng(eg)} 个百分点，置信区间都含 0。身份完全隐藏时，模型与贝叶斯收缩未检出稳定差异（{rng(blind)} 对 {pp(a1['mae_shrunk'][0])}）。另一个限定同样重要：后续单药试验大多换了人群。模型判读加 20 对复核估计，只有约 {M6["spotcheck"]["est_comparable_share"]:.0%}（{M6["spotcheck"]["est_comparable_share_ci"][0]:.0%}–{M6["spotcheck"]["est_comparable_share_ci"][1]:.0%}）的“早期队列 → 后期试验”配对人群可比，其余换了线数、标志物或治疗场景，所以这里的“后期结果”主要是“这个药后来去了哪类人群”的结果。身份知识里有两种成分。一是药物类别知识：机制描述在截止后的试验上仍明显有用（3.13）。二是对具体试验结果的记忆：同一配对上，在探针里报对该试验结果的模型，给出后期人群描述时误差低 4–5 个百分点（逐对关联），只给机制时检测不到（3.14）。按结果公布时间分层，“机制对贝叶斯”的优势在截止后变小，与记忆相容，但截止前后配对构成不同，不能单独归因（3.13）。进一步的因子实验（3.9–3.12）显示，最能预测后期结果的是后期试验招什么人群，但这类描述本身就能让模型认出试验（遮蔽药名后仍有 49–81% 被认出药物）。不给身份、只给抽象人群时，“人群 + 早期数据”比贝叶斯准，在两种探针都阴性的配对上仍成立（{DC_LB_SIG}/3 个模型显著）；相对同等信息的透明统计模型，点估计都为正（{DC_VAR} 个百分点），但是否显著取决于统计模型的设定（3.14）；早期数据的额外价值则取决于模型已经知道多少：已知身份时检测不到，最弱的模型在只给人群时仍能稳定获益。回顾性公开数据因此测不出“从证据中发现”；我已为 {len(P5)} 对尚未出结果的后续试验登记了预测（其中 {M10["clean_pairs"]} 对经泄漏探针未见已发表结果），作为泄漏风险较低的前瞻检验，分析规则已预注册（<code>PREREGISTRATION.md</code>）。</p>
 <div class="kpis">
 <div class="kpi"><div class="n">{a1['n_units']}</div><div class="t">干净的可比单元（{a1['n_drugs']} 个药）；4 轮核查后残余错误：早期 {e4w}/{len(e4)}，配对 {l4w}/{len(l4)}</div></div>
 <div class="kpi"><div class="n red">≈0</div><div class="t">已知机制时早期数据的增益（{srng(eg)} 个百分点）</div></div>
@@ -450,8 +487,8 @@ def main() -> None:
 
 <section class="band" style="background:var(--soft)"><div class="wrap">
 <h2>4. 这些结果意味着什么</h2>
-<div class="box"><p><b>研究价值判断。</b>作为“AI 做医学发现”的评估，公开历史试验数据走不通：模型能认出大部分药和试验，身份优势在截止后的试验上消失（3.13），已知身份时早期证据测不出增益；同一人群的对照又几乎不存在，所以回顾性数据无法回答“模型会不会利用新证据”。作为一项方法学结果，“身份 × 证据”拆解加记忆探针加前瞻登记，是一个清楚、可复用的诊断，适合写成 AI 评估方向的短文或 workshop 论文（新意中等）；对医学期刊而言，回归均值和申办方行为的发现偏已知，价值有限。</p></div>
-<div class="box"><p><b>值得带到下一阶段的问题。</b>这批数据里真正有科学含量的能力，是“跨人群迁移”：给定一个药在早期队列里的结果，预测它在另一类人群（换了线数、标志物或场景）里会怎样。在排除记忆的配对上，模型用“抽象人群 + 早期数据”比贝叶斯准，但和用同样信息的透明统计模型相比，优势只有 {DC_LF} 个百分点、区间含 0（3.14），对换线这类变化的幅度判断也还不清楚（3.11）。也就是说，“LLM 比统计方法更会做跨人群迁移”目前只是一个方向一致、未确立的信号，需要更大的、模型没见过的数据来定。这正好可以用院内数据检验：在模型没见过的本院亚人群上，比较 LLM agent 与统计迁移方法（如按协变量重加权）的预测，并预先规定主要终点。</p></div>
+<div class="box"><p><b>研究价值判断。</b>作为“AI 做医学发现”的评估，公开历史试验数据走不通：模型能认出大部分药和试验，记得具体结果时预测明显更准（3.14），已知身份时早期证据测不出增益；同一人群的对照又几乎不存在，所以回顾性数据无法回答“模型会不会利用新证据”。作为一项方法学结果，“身份 × 证据”拆解加记忆探针加前瞻登记，是一个清楚、可复用的诊断，适合写成 AI 评估方向的短文或 workshop 论文（新意中等）；对医学期刊而言，回归均值和申办方行为的发现偏已知，价值有限。</p></div>
+<div class="box"><p><b>值得带到下一阶段的问题。</b>这批数据里真正有科学含量的能力，是“跨人群迁移”：给定一个药在早期队列里的结果，预测它在另一类人群（换了线数、标志物或场景）里会怎样。在两种探针都阴性的配对上，模型用“抽象人群 + 早期数据”比贝叶斯准；相对用同样信息的透明统计模型，点估计都为正（{DC_VAR} 个百分点），但显著与否取决于统计模型的设定（3.14），对换线这类变化的幅度判断也还不清楚（3.11）。也就是说，“LLM 比统计方法更会做跨人群迁移”目前只是一个方向一致、幅度不大、未确立的信号，需要更大的、模型没见过的数据来定。这正好可以用院内数据检验：在模型没见过的本院亚人群上，比较 LLM agent 与统计迁移方法（如按协变量重加权）的预测，并预先规定主要终点。</p></div>
 <h3>对原有设想的直接意见</h3>
 <ol>
 <li><b>“预测下一项试验招谁”不应作为主评估。</b>它预测的是申办方决定，且同样受记忆污染。</li>
@@ -463,6 +500,7 @@ def main() -> None:
 <ul>
 <li><b>后期试验大多换了人群（3.8）。</b>估计只有约 {M6["spotcheck"]["est_comparable_share"]:.0%}（{M6["spotcheck"]["est_comparable_share_ci"][0]:.0%}–{M6["spotcheck"]["est_comparable_share_ci"][1]:.0%}）的配对可比。这削弱早期数据的预测力，也可能让“身份先验”编码了“后来选了哪种人群”，是“数据无增益”的一个替代解释，前瞻登记也不能完全排除；需要按人群匹配的数据（如论文抽取或院内队列）才能检验。人群判断以模型为主，仅 20 对经过复核。</li>
 <li><b>机制描述可能暴露药物身份。</b>“只给机制”条件里混有记忆，所以“机制知识”和“记得答案”在回顾性数据中分不开。</li>
+<li><b>记忆的证据是间接的，且是关联。</b>时间分层受截止前后配对构成混杂，切点也未事先登记（3.13）。逐对固定效应是观察性关联：它依赖 M11 的结果知识，而且只有在模型之间的能力差别不随配对变化时才能这样解读（3.14）。两种探针都抓不到模型没说出口的弱记忆，探针双阴性子集又是模型不熟悉的配对，不代表全部。3.13–3.14 都是事后的探索性分析，对比很多，没有做多重比较校正。</li>
 <li><b>样本小且不均衡。</b>{a1['n_units']} 个单元、{a1['n_drugs']} 个药；血液肿瘤只有 {rob['heme']['n']} 个单元。配对层面 pembrolizumab 占 {round(S19['pairing_structure']['max_pairs_per_drug'] / S19['pairing_structure']['pairs'] * 100)}%，按药等权后主要排序不变，但 Luna 的部分结论会变（3.12）。</li>
 <li><b>多重比较与事后分层。</b>对比很多且没有预先注册，按识别状态分层是事后的；区间含 0 的结果只能写成“未检出稳定差异”，不能当作等效。</li>
 <li><b>残余数据错误。</b>最终核查早期单元 {e4w}/{len(e4)} 错、配对 {l4w}/{len(l4)} 错。</li>
@@ -470,7 +508,7 @@ def main() -> None:
 </ul>
 <h3>如果写成论文</h3>
 <p><b>题目（暂定）：</b>Do LLMs learn from early clinical evidence? An identity × evidence decomposition of oncology trial forecasts。</p>
-<p><b>核心主张：</b>用历史试验评估 AI 的“从证据中发现”会被身份知识主导，而身份优势在模型截止之后的试验上消失，说明它主要是记忆。被测模型对后期结果的预测优势来自认识药物，早期人体证据在其上没有可测的增量；而且公开登记里的后续试验大多换了人群，同一人群的对照几乎不存在。</p>
+<p><b>核心主张：</b>用历史试验评估 AI 的“从证据中发现”会被身份知识主导。身份知识包括药物类别知识和对具体试验结果的记忆，后者在给出后期人群描述时可测（同一配对上记得结果的模型更准）。被测模型对后期结果的预测优势来自认识药物，早期人体证据在其上没有可测的增量；而且公开登记里的后续试验大多换了人群，同一人群的对照几乎不存在。</p>
 <p><b>贡献：</b></p>
 <ol>
 <li>一个经过 4 轮记录级核查的“早期癌种信号 → 后期单药结果”数据集，报告残余错误率。</li>
@@ -484,8 +522,8 @@ def main() -> None:
 <li>图 2：回归均值。</li>
 <li>图 3：因子拆解柱图。</li>
 <li>图 4：人群因子实验（M7）。</li>
-<li>图 5：时间留出（结果知识随时间下降；截止前后的身份优势）。</li>
-<li>图 6：双重去泄漏配对上 LLM 与贝叶斯、透明特征模型的对比（3.14）。</li>
+<li>图 5：结果知识随公布时间下降；截止前后的机制优势与匹配对比（含构成差异）。</li>
+<li>图 6：双探针阴性配对上 LLM 与贝叶斯、透明特征模型的对比（3.14）。</li>
 <li>表：如果按 AI 或贝叶斯规则决定跟进。</li>
 </ul>
 <p><b>合适的去处：</b>ML4H Findings，或 AI for Science / 评测类 workshop。</p>
@@ -527,7 +565,7 @@ def main() -> None:
 <p class="note">可能被问：低信号组后期为什么变高？答：多半换了人群（3.8），比如换成标志物阳性或更早线；同一人群的对照在登记里几乎不存在，这是主要局限。</p></div>
 <div class="slide"><h3>第 4 页 · 核心发现：模型的准，主要来自认出药和试验</h3>
 <p><b>讲解思路：</b>先看柱图的顺序：什么都不给最差，只给早期数据约等于贝叶斯，给机制更好，给后期人群最好。然后点破：人群描述会让模型认出试验。最后讲清楚证据到底在哪里有用。</p>
-<div class="script">这一页是全场最重要的。我们把能给模型的信息拆成三样：药是什么、早期数据、后期试验招的人群，组合着给。只给早期数据，模型和贝叶斯差不多；给它机制，准一些；给它后期试验的人群描述，误差最低。但这里有个陷阱：哪怕把药名遮掉，模型也能从试验描述里认出药物，最强的模型能认出八成；改写成抽象的人群属性，也还能认出一半。所以回顾性的“准”很大一部分来自认出试验。更直接的证据是时间：对结果在模型知识截止之后才公布的试验，“知道这是什么药”的优势就消失了，三个模型都一样。早期数据本身是有信息的，但一旦模型知道这是什么药，再给它早期数据就测不出增益。不告诉它是什么药、只告诉它后期招什么人群时，“人群加早期数据”比贝叶斯准；把模型认出药或记得结果的配对都去掉，这个优势还在，但和一个拿同样信息的简单统计模型比，只好一到两个百分点，统计上分不开。所以我不说模型比统计方法更会迁移，只说方向一致、还没确立。我原本以为“认不出试验时证据更有用”，但直接检验没有支持，所以没写进结论。</div>
+<div class="script">这一页是全场最重要的。我们把能给模型的信息拆成三样：药是什么、早期数据、后期试验招的人群，组合着给。只给早期数据，模型和贝叶斯差不多；给它机制，准一些；给它后期试验的人群描述，误差最低。但这里有个陷阱：哪怕把药名遮掉，模型也能从试验描述里认出药物，最强的模型能认出八成；改写成抽象的人群属性，也还能认出一半。所以回顾性的“准”很大一部分来自认出试验。这份“认识药”的优势里有两种东西。一种是对药物类别的知识，比如知道这是靶向药、针对什么突变，这在模型截止以后的新试验上照样有用，不算作弊。另一种是记得具体试验的结果：同一对试验里，记得结果的那个模型，在我们给出后期人群描述时明显更准；只给机制时看不出来。按结果公布时间切开看，截止后“机制胜过贝叶斯”的优势变小，和记忆的解释相容，但前后两批试验的药不一样，不能单靠这个下结论。早期数据本身是有信息的，但一旦模型知道这是什么药，再给它早期数据就测不出增益。不告诉它是什么药、只告诉它后期招什么人群时，“人群加早期数据”比贝叶斯准；把模型认出药或记得结果的配对都去掉，这个优势还在；和拿同样信息的简单统计模型比，多出一到四个百分点，但换一种统计模型的设定就分不开了。所以我不说模型比统计方法更会迁移，只说方向一致、还没确立。我原本以为“认不出试验时证据更有用”，但直接检验没有支持，所以没写进结论。</div>
 <p class="note">可能被问：模型的知识截止是自己说的，可信吗？答：我们另外测了它“是否真的知道每项试验的结果”，这个比例随结果公布时间下降，在自报截止之后接近 0，两者吻合。</p>
 <p class="note">可能被问：这些对比做了很多次，会不会有偶然？答：会，所以只把在不同加权方式下都稳定的结论写进结论，分层结果都标为探索性；定论要靠前瞻登记和院内数据。</p></div>
 <div class="slide"><h3>第 5 页 · 结论与下一步</h3>
