@@ -1,10 +1,12 @@
-"""Test-retest of the abstract-population conditions (M8f was run once per condition).
+"""Test-retest of single-sample conditions (M7/M8f were run once per condition).
 
-build : runs/m8f2_tasks.jsonl, a second independent sample of blind_data_abspop and blind_nodata_abspop for all pairs.
+build : runs/m8f2_tasks.jsonl, a second independent sample of blind_data_abspop and blind_nodata_abspop for all pairs;
+        runs/m7r2_tasks.jsonl, the same for mech_nodata_nopop and blind_nodata_nopop (used by the 3.13 contrasts).
 score : agreement between the two samples, and whether the key abstract-population results replicate in sample 2 alone
         and with the two samples averaged:
         - LLM vs Bayes (all pairs and double-probe-negative pairs),
         - early-data gain given the abstract population.
+        For M7, the 3.13 contrasts (mechanism vs Bayes; matched identity cue) before/after the cut on two-sample averages.
         Writes report/s25_retest.json.
 Usage: python scripts/s25_retest.py build | score
 """
@@ -25,19 +27,24 @@ RNG = np.random.default_rng(25)
 NB = 1000
 
 
+M7_CONDS = ("mech_nodata_nopop", "blind_nodata_nopop")
+
+
 def build() -> None:
     rows = [dict(t, id=t["id"] + "_r2") for t in map(json.loads, open(ROOT / "runs/m8f_tasks.jsonl")) if t["cond"] in CONDS]
     (ROOT / "runs/m8f2_tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-    print("m8f2 tasks", len(rows))
+    rows7 = [dict(t, id=t["id"] + "_r2") for t in map(json.loads, open(ROOT / "runs/m7_tasks.jsonl")) if t["cond"] in M7_CONDS]
+    (ROOT / "runs/m7r2_tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows7))
+    print("m8f2 tasks", len(rows), "| m7r2 tasks", len(rows7))
 
 
-def _preds(name: str) -> pd.DataFrame:
+def _preds(name: str, conds=CONDS) -> pd.DataFrame:
     tasks = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / f"runs/{name}_tasks.jsonl")}
     rows = []
     for l in open(ROOT / f"runs/{name}/results.jsonl"):
         r = json.loads(l)
         t = tasks.get(r["id"])
-        if t and r.get("ok") and not r.get("tool_used") and t["cond"] in CONDS:
+        if t and r.get("ok") and not r.get("tool_used") and t["cond"] in conds:
             rows.append({"unit_id": t["unit_id"], "later_nct": t["later_nct"], "model": t["model"], "cond": t["cond"],
                          "pred": max(0.0, float((r.get("parsed") or {}).get("predicted_orr_pct", np.nan)) / 100)})
     return pd.DataFrame(rows)
@@ -75,12 +82,56 @@ def score() -> None:
                             "data_gain_given_abspop": boot(g, lambda d: float(gain(d).mean())), "n": int(len(g))}
                       for sub, g in (("all", w), ("double_negative", w[w.dneg]))}
         out["results"][m] = res
+    if (ROOT / "runs/m7r2/results.jsonl").exists():
+        out["m7_identity"] = m7_identity(P)
     (ROOT / "report/s25_retest.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out["agreement"], indent=1))
+    print(json.dumps(out.get("m7_identity", {}), indent=1))
     for m, r in out["results"].items():
         for s, x in r.items():
             for sub, v in x.items():
                 print(m, s, sub, v["n"], "vsB", v["llm_vs_bayes"], "dw", v["llm_vs_bayes_drug_weighted"], "gain", v["data_gain_given_abspop"])
+
+
+def m7_identity(P: pd.DataFrame) -> dict:
+    """Retest of the M7 identity conditions and the 3.13 contrasts recomputed on two-sample averages (separate RNG)."""
+    global RNG
+    main_rng, RNG = RNG, np.random.default_rng(251)
+    from s22_temporal import CUT, _later
+    recs = _later()
+    rp = {n: pd.to_datetime(((recs[n]["protocolSection"].get("statusModule") or {}).get("resultsFirstPostDateStruct") or {}).get("date")) for n in P.later_nct.unique()}
+    a, b = _preds("m7", M7_CONDS), _preds("m7r2", M7_CONDS)
+    W = a.merge(b, on=["unit_id", "later_nct", "model", "cond"], suffixes=("_1", "_2")).merge(P, on=["unit_id", "later_nct"])
+    W["pred_avg"] = (W.pred_1 + W.pred_2) / 2
+    out = {"agreement": {m: {c: {"pearson_r": round(float(g.pred_1.corr(g.pred_2)), 3), "mean_abs_diff_pp": round(float((g.pred_1 - g.pred_2).abs().mean() * 100), 2)}
+                             for c, g in W[W.model == m].groupby("cond")} for m in MODELS}, "contrasts": {}}
+    shared = None
+    for m in MODELS:
+        w = W[W.model == m].pivot_table(index=["unit_id", "later_nct", "drug", "shr", "later"], columns="cond", values=["pred_1", "pred_2", "pred_avg"]).reset_index()
+        w.columns = ["_".join(x for x in c if x) for c in w.columns]
+        w["post"] = w.later_nct.map(rp) >= CUT
+        if shared is None:
+            shared = [d for d, g in w.groupby("drug").post if g.any() and (~g).any()]
+        res = {}
+        for s_ in ("pred_1", "pred_2", "pred_avg"):
+            e = lambda d, c, s_=s_: (d[f"{s_}_{c}"] - d.later).abs()
+            w[f"ia_{s_}"] = (w.shr - w.later).abs() - e(w, "mech_nodata_nopop")
+            w[f"idm_{s_}"] = e(w, "blind_nodata_nopop") - e(w, "mech_nodata_nopop")
+            for k in ("ia", "idm"):
+                col = f"{k}_{s_}"
+                ws = w[w.drug.isin(shared)]
+
+                def within(d, col=col):
+                    g = d.groupby(["drug", "post"])[col].mean().unstack()
+                    return float((g[True] - g[False]).mean())
+                drugs = ws.drug.unique()
+                vals = [within(pd.concat([ws[ws.drug == x].assign(drug=f"{x}_{i}") for i, x in enumerate(RNG.choice(drugs, len(drugs)))])) for _ in range(NB)]
+                res[col] = {"pre": boot(w[~w.post], lambda d, col=col: float(d[col].mean())), "post": boot(w[w.post], lambda d, col=col: float(d[col].mean())),
+                            "post_minus_pre": boot(w, lambda d, col=col: float(d[d.post][col].mean() - d[~d.post][col].mean())),
+                            "within_drug_post_minus_pre": [round(within(ws), 4), round(float(np.nanpercentile(vals, 2.5)), 4), round(float(np.nanpercentile(vals, 97.5)), 4)]}
+        out["contrasts"][m] = res
+    RNG = main_rng
+    return out
 
 
 if __name__ == "__main__":

@@ -24,6 +24,11 @@ S22 = json.load(open(R / "s22_temporal.json"))
 S23 = json.load(open(R / "s23_strong_baseline.json"))
 FB = json.load(open(R / "m5_feature_baseline_model.json"))
 S25 = json.load(open(R / "s25_retest.json")) if (R / "s25_retest.json").exists() else None
+RETEST_M7_TEXT = (  # written after the M7 retest results were seen
+    "<p>Terra 和 Sol 在这两个条件上同样稳定（相关 0.92–0.99）。Luna 的“只给机制”较稳定（0.91），“什么都不给”不稳定（0.63）。"
+    "用两次平均重算 3.13：“只给机制 比 贝叶斯”的后−前，三个模型都为负且区间都排除 0，但上界贴近 0；"
+    "匹配对比的后−前在全部配对上仍为正（区间含 0）；药内比较方向不变。"
+    "3.13 中“药内匹配对比 Luna 区间排除 0”在第 2 次样本中不重现，两次平均也含 0。3.13 的结论不变：时间分层与记忆相容，但受构成混杂。</p>")
 RETEST_TEXT = (  # interpretation, written after the retest results were seen
     "<p><b>结果。</b>Terra 和 Sol 两次预测几乎一样（相关 0.94–0.99，平均差 1.4–3.0 个百分点），关键结论在第 2 次样本中重现。"
     "在双探针阴性配对上，两者都比贝叶斯准，配对等权两次都排除 0；Terra 的药物等权在第 2 次和两次平均时也排除 0。"
@@ -278,7 +283,7 @@ def matched_table() -> str:
     cp = lambda k: f"{comp[k]['pairs']} 对、{comp[k]['drugs']} 个药，后期缓解率均值 {comp[k]['mean_later_orr']:.0%}，血液肿瘤占 {comp[k]['heme_share']:.0%}，贝叶斯误差 {pp(comp[k]['bayes_mae'])}"
     return f"""<p><b>匹配对比与构成差异（审阅后补充）。</b>上面的“只给机制 比 贝叶斯”不是只改身份线索的对比：贝叶斯用了早期数据，机制条件没有。同一模型、同一配对、都不给数据和人群，只改“是否给机制描述”，误差下降为：</p>
 <div class="scroll"><table><thead><tr><th>模型</th><th class=n>截止前</th><th class=n>截止后</th><th class=n>后−前</th><th class=n>药内后−前（{len(S22['shared_drugs'])} 个药）</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p>在全部配对上，机制线索在截止后的作用不降反升（区间含 0）。原因之一是两期配对构成不同：截止前 {cp('pre')}；截止后 {cp('post')}。截止后的药整体更活跃，不给任何线索时误差更大，机制线索的作用也就更大。只看两期都有的药，匹配对比在截止后变小（Luna 区间排除 0），与“机制对贝叶斯”的药内结果方向一致。</p>"""
+<p>在全部配对上，机制线索在截止后的作用不降反升（区间含 0）。原因之一是两期配对构成不同：截止前 {cp('pre')}；截止后 {cp('post')}。截止后的药整体更活跃，不给任何线索时误差更大，机制线索的作用也就更大。只看两期都有的药，匹配对比在截止后变小（Luna 区间排除 0，但重测时不重现，见 3.15），与“机制对贝叶斯”的药内结果方向一致。</p>"""
 
 
 def cut_table() -> str:
@@ -368,12 +373,31 @@ def retest_section() -> str:
         for k, kl in (("llm_vs_bayes", "比贝叶斯（配对等权）"), ("llm_vs_bayes_drug_weighted", "比贝叶斯（药物等权）"), ("data_gain_given_abspop", "加早期数据的增益")):
             rows += f"<tr><td>{sl}：{kl}</td>" + "".join(f"<td class=n>{ci3(T['results'][m]['pred_1'][sub][k])}</td><td class=n>{ci3(T['results'][m]['pred_2'][sub][k])}</td><td class=n>{ci3(T['results'][m]['pred_avg'][sub][k])}</td>" for m in MODELS) + "</tr>"
     hdr = "".join(f"<th class=n>{m}：第 1 次</th><th class=n>第 2 次</th><th class=n>平均</th>" for m in MODELS)
-    return f"""<h3>3.15 重测：抽象人群条件的结果稳不稳</h3>
+    return f"""<h3>3.15 重测：单次采样的结果稳不稳</h3>
 <p>M8f 每个条件只采样一次。我对“抽象人群”和“抽象人群 + 数据”两个条件，按相同提示再独立采样一次（{T['n_rows']} 条，<code>runs/m8f2/</code>），看两次预测的一致程度，以及关键结论在第 2 次样本、两次平均时是否重现（误差下降，百分点，按药 bootstrap）。</p>
 <div class="scroll"><table><thead><tr><th>模型</th>{ahdr}</tr></thead><tbody>{arows}</tbody></table></div>
 <div class="scroll"><table><thead><tr><th>对比</th>{hdr}</tr></thead><tbody>{rows}</tbody></table></div>
 {RETEST_TEXT}
+{retest_m7()}
 """
+
+
+def retest_m7() -> str:
+    if S25 is None or "m7_identity" not in S25:
+        return ""
+    T = S25["m7_identity"]
+    lab = {"mech_nodata_nopop": "只给机制", "blind_nodata_nopop": "什么都不给"}
+    arows = "".join(f"<tr><td>{m}</td>" + "".join(f"<td class=n>{T['agreement'][m][c]['pearson_r']:.2f}</td><td class=n>{T['agreement'][m][c]['mean_abs_diff_pp']:.1f}</td>" for c in lab) + "</tr>" for m in MODELS)
+    ahdr = "".join(f"<th class=n>{v}：r</th><th class=n>平均差（pp）</th>" for v in lab.values())
+    rows = ""
+    for k, kl in (("ia", "只给机制 比 贝叶斯"), ("idm", "匹配对比：机制线索")):
+        for f, fl in (("post_minus_pre", "后−前"), ("within_drug_post_minus_pre", "药内后−前")):
+            rows += f"<tr><td>{kl}：{fl}</td>" + "".join(f"<td class=n>{ci3(T['contrasts'][m][f'{k}_pred_1'][f])}</td><td class=n>{ci3(T['contrasts'][m][f'{k}_pred_2'][f])}</td><td class=n>{ci3(T['contrasts'][m][f'{k}_pred_avg'][f])}</td>" for m in MODELS) + "</tr>"
+    hdr = "".join(f"<th class=n>{m}：第 1 次</th><th class=n>第 2 次</th><th class=n>平均</th>" for m in MODELS)
+    return f"""<p><b>3.13 所用条件的重测。</b>3.13 的对比用的是 M7 的“只给机制”和“什么都不给”，也只采样过一次。我对这两个条件同样再采样一次（<code>runs/m7r2/</code>）：</p>
+<div class="scroll"><table><thead><tr><th>模型</th>{ahdr}</tr></thead><tbody>{arows}</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>对比（截止 2024-07-01）</th>{hdr}</tr></thead><tbody>{rows}</tbody></table></div>
+{RETEST_M7_TEXT}"""
 
 
 def s8_table():
@@ -637,7 +661,7 @@ def main() -> None:
 <li>代码修正：按药等权 bootstrap 不再折叠重复抽中的药。这影响 3.12 和 3.14 的药物等权区间，点估计不变。</li>
 </ul></li>
 <li><b>一致性核查后的修正（独立 agent 通读全文）：</b>修正首页“已知机制时加入早期数据”一栏的符号；补上药物等权的显著性；把“零污染”“分清知识与记忆”等过强说法改掉。</li>
-<li><b>新增 3.15：</b>抽象人群两个条件的重测（第二次独立采样，1,194 次调用）。结论：Terra、Sol 的结果稳定；Luna 噪声大，相关说法已降级。</li>
+<li><b>新增 3.15：</b>对抽象人群两个条件、M7 两个身份条件各做一次重测（第二次独立采样，各 1,194 次调用）。结论：Terra、Sol 的结果稳定；Luna 噪声大，相关说法已降级；3.13 的结论在两次平均后不变。</li>
 <li><b>预注册修订 1：</b>新增 H5（匹配身份线索）和 H6（对比已存档的透明特征基线），H1–H4 不变。</li>
 </ul>
 <p class="note">资源：约 {N_RESULTS:,} 个模型任务的结果存于 <code>runs/*/results.jsonl</code>（实际调用次数更多，含重试与修复后的补跑；Codex，ChatGPT 账号额度），约 580 次 CT.gov 请求，全部在本机完成，未用 GPU。模型：gpt-5.6-sol（仅 M1）、gpt-6-luna、gpt-6.1-terra、gpt-6.2-sol，推理强度 medium（M0 机制描述为 low，两轮审阅为 high）。Codex CLI 0.172→0.173（运行中自动更新）。</p>
