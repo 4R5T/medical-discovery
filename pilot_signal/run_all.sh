@@ -57,6 +57,7 @@ models() {
   $PY scripts/s25_retest.py build
   $PY scripts/codex_runner.py --tasks runs/m8f2_tasks.jsonl --out runs/m8f2 --workers "$W"
   $PY scripts/codex_runner.py --tasks runs/m7r2_tasks.jsonl --out runs/m7r2 --workers "$W"
+  $PY scripts/codex_runner.py --tasks runs/m7r2b_tasks.jsonl --out runs/m7r2b --workers "$W"
 }
 score() {
   $PY scripts/m1a_score.py

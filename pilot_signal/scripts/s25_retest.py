@@ -1,12 +1,14 @@
 """Test-retest of single-sample conditions (M7/M8f were run once per condition).
 
 build : runs/m8f2_tasks.jsonl, a second independent sample of blind_data_abspop and blind_nodata_abspop for all pairs;
-        runs/m7r2_tasks.jsonl, the same for mech_nodata_nopop and blind_nodata_nopop (used by the 3.13 contrasts).
+        runs/m7r2_tasks.jsonl, the same for mech_nodata_nopop and blind_nodata_nopop (used by the 3.13 contrasts);
+        runs/m7r2b_tasks.jsonl, the remaining six M7 conditions.
 score : agreement between the two samples, and whether the key abstract-population results replicate in sample 2 alone
         and with the two samples averaged:
         - LLM vs Bayes (all pairs and double-probe-negative pairs),
         - early-data gain given the abstract population.
-        For M7, the 3.13 contrasts (mechanism vs Bayes; matched identity cue) before/after the cut on two-sample averages.
+        For M7, the 3.13 contrasts (mechanism vs Bayes; matched identity cue) before/after the cut on two-sample averages,
+        and all eight M7 cells and the s15 contrasts on sample 2 and on averages.
         Writes report/s25_retest.json.
 Usage: python scripts/s25_retest.py build | score
 """
@@ -28,6 +30,7 @@ NB = 1000
 
 
 M7_CONDS = ("mech_nodata_nopop", "blind_nodata_nopop")
+M7_REST = ("blind_data_nopop", "mech_data_nopop", "blind_nodata_pop", "blind_data_pop", "mech_nodata_pop", "mech_data_pop")
 
 
 def build() -> None:
@@ -35,7 +38,9 @@ def build() -> None:
     (ROOT / "runs/m8f2_tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
     rows7 = [dict(t, id=t["id"] + "_r2") for t in map(json.loads, open(ROOT / "runs/m7_tasks.jsonl")) if t["cond"] in M7_CONDS]
     (ROOT / "runs/m7r2_tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows7))
-    print("m8f2 tasks", len(rows), "| m7r2 tasks", len(rows7))
+    rows7b = [dict(t, id=t["id"] + "_r2") for t in map(json.loads, open(ROOT / "runs/m7_tasks.jsonl")) if t["cond"] in M7_REST]
+    (ROOT / "runs/m7r2b_tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows7b))
+    print("m8f2 tasks", len(rows), "| m7r2 tasks", len(rows7), "| m7r2b tasks", len(rows7b))
 
 
 def _preds(name: str, conds=CONDS) -> pd.DataFrame:
@@ -84,6 +89,8 @@ def score() -> None:
         out["results"][m] = res
     if (ROOT / "runs/m7r2/results.jsonl").exists():
         out["m7_identity"] = m7_identity(P)
+    if (ROOT / "runs/m7r2b/results.jsonl").exists():
+        out["m7_full"] = m7_full(P)
     (ROOT / "report/s25_retest.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out["agreement"], indent=1))
     print(json.dumps(out.get("m7_identity", {}), indent=1))
@@ -130,6 +137,44 @@ def m7_identity(P: pd.DataFrame) -> dict:
                             "post_minus_pre": boot(w, lambda d, col=col: float(d[d.post][col].mean() - d[~d.post][col].mean())),
                             "within_drug_post_minus_pre": [round(within(ws), 4), round(float(np.nanpercentile(vals, 2.5)), 4), round(float(np.nanpercentile(vals, 97.5)), 4)]}
         out["contrasts"][m] = res
+    RNG = main_rng
+    return out
+
+
+M7_CONTRASTS = {  # same definitions as s15 (positive = the second condition has lower error)
+    "population_effect_blind_with_data": ("blind_data_nopop", "blind_data_pop"),
+    "population_effect_mech_no_data": ("mech_nodata_nopop", "mech_nodata_pop"),
+    "identity_effect_with_pop_no_data": ("blind_nodata_pop", "mech_nodata_pop"),
+    "identity_effect_with_pop_and_data": ("blind_data_pop", "mech_data_pop"),
+    "identity_effect_no_pop_no_data": ("blind_nodata_nopop", "mech_nodata_nopop"),
+    "evidence_effect_mech_pop": ("mech_nodata_pop", "mech_data_pop"),
+    "evidence_effect_blind_pop": ("blind_nodata_pop", "blind_data_pop"),
+    "evidence_effect_mech_nopop": ("mech_nodata_nopop", "mech_data_nopop"),
+    "blind_pop_data_vs_mech_nopop_nodata": ("mech_nodata_nopop", "blind_data_pop"),
+}
+
+
+def m7_full(P: pd.DataFrame) -> dict:
+    """All 8 M7 conditions with two samples: agreement, cell MAE and the s15 contrasts on sample 2 and on averages (separate RNG)."""
+    global RNG
+    main_rng, RNG = RNG, np.random.default_rng(252)
+    allc = M7_CONDS + M7_REST
+    a = _preds("m7", allc)
+    b = pd.concat([_preds("m7r2", M7_CONDS), _preds("m7r2b", M7_REST)])
+    W = a.merge(b, on=["unit_id", "later_nct", "model", "cond"], suffixes=("_1", "_2")).merge(P, on=["unit_id", "later_nct"])
+    W["pred_avg"] = (W.pred_1 + W.pred_2) / 2
+    out = {"n_rows": int(len(W)), "agreement": {}, "cell_mae": {}, "contrasts": {}}
+    for m in MODELS:
+        g = W[W.model == m]
+        out["agreement"][m] = {c: {"pearson_r": round(float(x.pred_1.corr(x.pred_2)), 3), "mean_abs_diff_pp": round(float((x.pred_1 - x.pred_2).abs().mean() * 100), 2)}
+                               for c, x in g.groupby("cond")}
+        out["cell_mae"][m] = {c: {s_: round(float((x[s_] - x.later).abs().mean()), 4) for s_ in ("pred_1", "pred_2", "pred_avg")} for c, x in g.groupby("cond")}
+        res = {}
+        for s_ in ("pred_1", "pred_2", "pred_avg"):
+            w = g.pivot_table(index=["unit_id", "later_nct", "drug", "later"], columns="cond", values=s_).reset_index()
+            res[s_] = {k: boot(w.assign(d_=(w[x] - w.later).abs() - (w[y] - w.later).abs()), lambda d: float(d.d_.mean())) for k, (x, y) in M7_CONTRASTS.items()}
+        out["contrasts"][m] = res
+    out["cell_mae_model_average"] = {c: {s_: round(float(np.mean([out["cell_mae"][m][c][s_] for m in MODELS])), 4) for s_ in ("pred_1", "pred_2", "pred_avg")} for c in allc}
     RNG = main_rng
     return out
 

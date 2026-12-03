@@ -837,5 +837,713 @@
         }
       }
     }
+  },
+  "m7_full": {
+    "n_rows": 4776,
+    "agreement": {
+      "gpt-6-luna": {
+        "blind_data_nopop": {
+          "pearson_r": 0.846,
+          "mean_abs_diff_pp": 3.25
+        },
+        "blind_data_pop": {
+          "pearson_r": 0.915,
+          "mean_abs_diff_pp": 4.56
+        },
+        "blind_nodata_nopop": {
+          "pearson_r": 0.632,
+          "mean_abs_diff_pp": 3.48
+        },
+        "blind_nodata_pop": {
+          "pearson_r": 0.847,
+          "mean_abs_diff_pp": 6.78
+        },
+        "mech_data_nopop": {
+          "pearson_r": 0.954,
+          "mean_abs_diff_pp": 2.23
+        },
+        "mech_data_pop": {
+          "pearson_r": 0.941,
+          "mean_abs_diff_pp": 3.99
+        },
+        "mech_nodata_nopop": {
+          "pearson_r": 0.908,
+          "mean_abs_diff_pp": 4.65
+        },
+        "mech_nodata_pop": {
+          "pearson_r": 0.9,
+          "mean_abs_diff_pp": 4.55
+        }
+      },
+      "gpt-6.1-terra": {
+        "blind_data_nopop": {
+          "pearson_r": 0.991,
+          "mean_abs_diff_pp": 0.97
+        },
+        "blind_data_pop": {
+          "pearson_r": 0.981,
+          "mean_abs_diff_pp": 2.02
+        },
+        "blind_nodata_nopop": {
+          "pearson_r": 0.915,
+          "mean_abs_diff_pp": 1.01
+        },
+        "blind_nodata_pop": {
+          "pearson_r": 0.982,
+          "mean_abs_diff_pp": 1.72
+        },
+        "mech_data_nopop": {
+          "pearson_r": 0.99,
+          "mean_abs_diff_pp": 1.24
+        },
+        "mech_data_pop": {
+          "pearson_r": 0.975,
+          "mean_abs_diff_pp": 1.74
+        },
+        "mech_nodata_nopop": {
+          "pearson_r": 0.983,
+          "mean_abs_diff_pp": 1.75
+        },
+        "mech_nodata_pop": {
+          "pearson_r": 0.977,
+          "mean_abs_diff_pp": 1.56
+        }
+      },
+      "gpt-6.2-sol": {
+        "blind_data_nopop": {
+          "pearson_r": 0.997,
+          "mean_abs_diff_pp": 0.66
+        },
+        "blind_data_pop": {
+          "pearson_r": 0.967,
+          "mean_abs_diff_pp": 1.45
+        },
+        "blind_nodata_nopop": {
+          "pearson_r": 0.952,
+          "mean_abs_diff_pp": 0.99
+        },
+        "blind_nodata_pop": {
+          "pearson_r": 0.959,
+          "mean_abs_diff_pp": 1.5
+        },
+        "mech_data_nopop": {
+          "pearson_r": 0.993,
+          "mean_abs_diff_pp": 1.05
+        },
+        "mech_data_pop": {
+          "pearson_r": 0.994,
+          "mean_abs_diff_pp": 0.92
+        },
+        "mech_nodata_nopop": {
+          "pearson_r": 0.991,
+          "mean_abs_diff_pp": 1.39
+        },
+        "mech_nodata_pop": {
+          "pearson_r": 0.997,
+          "mean_abs_diff_pp": 0.7
+        }
+      }
+    },
+    "cell_mae": {
+      "gpt-6-luna": {
+        "blind_data_nopop": {
+          "pred_1": 0.1398,
+          "pred_2": 0.1447,
+          "pred_avg": 0.1407
+        },
+        "blind_data_pop": {
+          "pred_1": 0.1081,
+          "pred_2": 0.1158,
+          "pred_avg": 0.1088
+        },
+        "blind_nodata_nopop": {
+          "pred_1": 0.203,
+          "pred_2": 0.2081,
+          "pred_avg": 0.2044
+        },
+        "blind_nodata_pop": {
+          "pred_1": 0.125,
+          "pred_2": 0.1132,
+          "pred_avg": 0.1119
+        },
+        "mech_data_nopop": {
+          "pred_1": 0.1339,
+          "pred_2": 0.1345,
+          "pred_avg": 0.1328
+        },
+        "mech_data_pop": {
+          "pred_1": 0.096,
+          "pred_2": 0.0939,
+          "pred_avg": 0.0934
+        },
+        "mech_nodata_nopop": {
+          "pred_1": 0.1339,
+          "pred_2": 0.1339,
+          "pred_avg": 0.1311
+        },
+        "mech_nodata_pop": {
+          "pred_1": 0.0883,
+          "pred_2": 0.09,
+          "pred_avg": 0.0846
+        }
+      },
+      "gpt-6.1-terra": {
+        "blind_data_nopop": {
+          "pred_1": 0.136,
+          "pred_2": 0.1332,
+          "pred_avg": 0.1344
+        },
+        "blind_data_pop": {
+          "pred_1": 0.0704,
+          "pred_2": 0.0677,
+          "pred_avg": 0.0682
+        },
+        "blind_nodata_nopop": {
+          "pred_1": 0.1904,
+          "pred_2": 0.1931,
+          "pred_avg": 0.1916
+        },
+        "blind_nodata_pop": {
+          "pred_1": 0.071,
+          "pred_2": 0.0694,
+          "pred_avg": 0.0693
+        },
+        "mech_data_nopop": {
+          "pred_1": 0.1202,
+          "pred_2": 0.121,
+          "pred_avg": 0.1203
+        },
+        "mech_data_pop": {
+          "pred_1": 0.0662,
+          "pred_2": 0.064,
+          "pred_avg": 0.0636
+        },
+        "mech_nodata_nopop": {
+          "pred_1": 0.1168,
+          "pred_2": 0.1169,
+          "pred_avg": 0.1164
+        },
+        "mech_nodata_pop": {
+          "pred_1": 0.0607,
+          "pred_2": 0.0632,
+          "pred_avg": 0.0611
+        }
+      },
+      "gpt-6.2-sol": {
+        "blind_data_nopop": {
+          "pred_1": 0.1322,
+          "pred_2": 0.1319,
+          "pred_avg": 0.132
+        },
+        "blind_data_pop": {
+          "pred_1": 0.0576,
+          "pred_2": 0.0566,
+          "pred_avg": 0.0557
+        },
+        "blind_nodata_nopop": {
+          "pred_1": 0.1692,
+          "pred_2": 0.169,
+          "pred_avg": 0.169
+        },
+        "blind_nodata_pop": {
+          "pred_1": 0.057,
+          "pred_2": 0.058,
+          "pred_avg": 0.0562
+        },
+        "mech_data_nopop": {
+          "pred_1": 0.1159,
+          "pred_2": 0.115,
+          "pred_avg": 0.1153
+        },
+        "mech_data_pop": {
+          "pred_1": 0.0542,
+          "pred_2": 0.0504,
+          "pred_avg": 0.0521
+        },
+        "mech_nodata_nopop": {
+          "pred_1": 0.1111,
+          "pred_2": 0.1128,
+          "pred_avg": 0.1118
+        },
+        "mech_nodata_pop": {
+          "pred_1": 0.0546,
+          "pred_2": 0.0526,
+          "pred_avg": 0.0535
+        }
+      }
+    },
+    "contrasts": {
+      "gpt-6-luna": {
+        "pred_1": {
+          "population_effect_blind_with_data": [
+            0.0317,
+            0.0093,
+            0.0774
+          ],
+          "population_effect_mech_no_data": [
+            0.0456,
+            0.0249,
+            0.0787
+          ],
+          "identity_effect_with_pop_no_data": [
+            0.0367,
+            0.014,
+            0.0463
+          ],
+          "identity_effect_with_pop_and_data": [
+            0.0121,
+            -0.0046,
+            0.0191
+          ],
+          "identity_effect_no_pop_no_data": [
+            0.0691,
+            0.0275,
+            0.1398
+          ],
+          "evidence_effect_mech_pop": [
+            -0.0077,
+            -0.0202,
+            0.0026
+          ],
+          "evidence_effect_blind_pop": [
+            0.0169,
+            0.0013,
+            0.03
+          ],
+          "evidence_effect_mech_nopop": [
+            0.0001,
+            -0.014,
+            0.0293
+          ],
+          "blind_pop_data_vs_mech_nopop_nodata": [
+            0.0258,
+            0.0069,
+            0.0699
+          ]
+        },
+        "pred_2": {
+          "population_effect_blind_with_data": [
+            0.029,
+            0.0011,
+            0.0962
+          ],
+          "population_effect_mech_no_data": [
+            0.0438,
+            0.0168,
+            0.0795
+          ],
+          "identity_effect_with_pop_no_data": [
+            0.0232,
+            -0.005,
+            0.0367
+          ],
+          "identity_effect_with_pop_and_data": [
+            0.0218,
+            -0.0039,
+            0.0329
+          ],
+          "identity_effect_no_pop_no_data": [
+            0.0742,
+            0.0371,
+            0.1453
+          ],
+          "evidence_effect_mech_pop": [
+            -0.0039,
+            -0.0175,
+            0.013
+          ],
+          "evidence_effect_blind_pop": [
+            -0.0025,
+            -0.0137,
+            0.0168
+          ],
+          "evidence_effect_mech_nopop": [
+            -0.0007,
+            -0.0221,
+            0.0301
+          ],
+          "blind_pop_data_vs_mech_nopop_nodata": [
+            0.0181,
+            -0.0071,
+            0.0801
+          ]
+        },
+        "pred_avg": {
+          "population_effect_blind_with_data": [
+            0.0319,
+            0.0087,
+            0.0862
+          ],
+          "population_effect_mech_no_data": [
+            0.0464,
+            0.0243,
+            0.0845
+          ],
+          "identity_effect_with_pop_no_data": [
+            0.0273,
+            0.0043,
+            0.038
+          ],
+          "identity_effect_with_pop_and_data": [
+            0.0154,
+            -0.0022,
+            0.0235
+          ],
+          "identity_effect_no_pop_no_data": [
+            0.0734,
+            0.0349,
+            0.1436
+          ],
+          "evidence_effect_mech_pop": [
+            -0.0087,
+            -0.0249,
+            0.004
+          ],
+          "evidence_effect_blind_pop": [
+            0.0031,
+            -0.0097,
+            0.0157
+          ],
+          "evidence_effect_mech_nopop": [
+            -0.0017,
+            -0.0229,
+            0.029
+          ],
+          "blind_pop_data_vs_mech_nopop_nodata": [
+            0.0222,
+            0.0019,
+            0.0734
+          ]
+        }
+      },
+      "gpt-6.1-terra": {
+        "pred_1": {
+          "population_effect_blind_with_data": [
+            0.0656,
+            0.0436,
+            0.1097
+          ],
+          "population_effect_mech_no_data": [
+            0.0561,
+            0.0379,
+            0.0931
+          ],
+          "identity_effect_with_pop_no_data": [
+            0.0103,
+            0.0002,
+            0.018
+          ],
+          "identity_effect_with_pop_and_data": [
+            0.0042,
+            -0.0059,
+            0.0082
+          ],
+          "identity_effect_no_pop_no_data": [
+            0.0735,
+            0.0379,
+            0.1607
+          ],
+          "evidence_effect_mech_pop": [
+            -0.0055,
+            -0.0204,
+            -0.0007
+          ],
+          "evidence_effect_blind_pop": [
+            0.0006,
+            -0.0111,
+            0.0074
+          ],
+          "evidence_effect_mech_nopop": [
+            -0.0034,
+            -0.0196,
+            0.0061
+          ],
+          "blind_pop_data_vs_mech_nopop_nodata": [
+            0.0464,
+            0.0268,
+            0.0825
+          ]
+        },
+        "pred_2": {
+          "population_effect_blind_with_data": [
+            0.0655,
+            0.0424,
+            0.1026
+          ],
+          "population_effect_mech_no_data": [
+            0.0537,
+            0.0289,
+            0.0921
+          ],
+          "identity_effect_with_pop_no_data": [
+            0.0062,
+            -0.0037,
+            0.0101
+          ],
+          "identity_effect_with_pop_and_data": [
+            0.0037,
+            -0.0015,
+            0.0095
+          ],
+          "identity_effect_no_pop_no_data": [
+            0.0762,
+            0.0392,
+            0.1597
+          ],
+          "evidence_effect_mech_pop": [
+            -0.0007,
+            -0.0044,
+            0.0041
+          ],
+          "evidence_effect_blind_pop": [
+            0.0017,
+            -0.0106,
+            0.007
+          ],
+          "evidence_effect_mech_nopop": [
+            -0.004,
+            -0.0165,
+            0.0105
+          ],
+          "blind_pop_data_vs_mech_nopop_nodata": [
+            0.0492,
+            0.0237,
+            0.0872
+          ]
+        },
+        "pred_avg": {
+          "population_effect_blind_with_data": [
+            0.0662,
+            0.0423,
+            0.1057
+          ],
+          "population_effect_mech_no_data": [
+            0.0553,
+            0.0341,
+            0.0911
+          ],
+          "identity_effect_with_pop_no_data": [
+            0.0081,
+            -0.0011,
+            0.0125
+          ],
+          "identity_effect_with_pop_and_data": [
+            0.0046,
+            -0.0012,
+            0.008
+          ],
+          "identity_effect_no_pop_no_data": [
+            0.0752,
+            0.038,
+            0.1542
+          ],
+          "evidence_effect_mech_pop": [
+            -0.0025,
+            -0.0089,
+            0.0018
+          ],
+          "evidence_effect_blind_pop": [
+            0.0011,
+            -0.0103,
+            0.0072
+          ],
+          "evidence_effect_mech_nopop": [
+            -0.0039,
+            -0.018,
+            0.007
+          ],
+          "blind_pop_data_vs_mech_nopop_nodata": [
+            0.0482,
+            0.0241,
+            0.088
+          ]
+        }
+      },
+      "gpt-6.2-sol": {
+        "pred_1": {
+          "population_effect_blind_with_data": [
+            0.0746,
+            0.051,
+            0.112
+          ],
+          "population_effect_mech_no_data": [
+            0.0565,
+            0.0297,
+            0.0892
+          ],
+          "identity_effect_with_pop_no_data": [
+            0.0024,
+            -0.0043,
+            0.0062
+          ],
+          "identity_effect_with_pop_and_data": [
+            0.0034,
+            -0.0031,
+            0.0069
+          ],
+          "identity_effect_no_pop_no_data": [
+            0.0581,
+            0.0212,
+            0.1331
+          ],
+          "evidence_effect_mech_pop": [
+            0.0004,
+            -0.0037,
+            0.0061
+          ],
+          "evidence_effect_blind_pop": [
+            -0.0006,
+            -0.0048,
+            0.0083
+          ],
+          "evidence_effect_mech_nopop": [
+            -0.0048,
+            -0.0103,
+            0.0048
+          ],
+          "blind_pop_data_vs_mech_nopop_nodata": [
+            0.0535,
+            0.0313,
+            0.0912
+          ]
+        },
+        "pred_2": {
+          "population_effect_blind_with_data": [
+            0.0752,
+            0.0562,
+            0.1147
+          ],
+          "population_effect_mech_no_data": [
+            0.0602,
+            0.038,
+            0.0979
+          ],
+          "identity_effect_with_pop_no_data": [
+            0.0054,
+            -0.0032,
+            0.0089
+          ],
+          "identity_effect_with_pop_and_data": [
+            0.0062,
+            -0.0008,
+            0.0088
+          ],
+          "identity_effect_no_pop_no_data": [
+            0.0562,
+            0.016,
+            0.1308
+          ],
+          "evidence_effect_mech_pop": [
+            0.0022,
+            -0.0014,
+            0.0072
+          ],
+          "evidence_effect_blind_pop": [
+            0.0014,
+            -0.0028,
+            0.0063
+          ],
+          "evidence_effect_mech_nopop": [
+            -0.0022,
+            -0.0087,
+            0.0084
+          ],
+          "blind_pop_data_vs_mech_nopop_nodata": [
+            0.0562,
+            0.0373,
+            0.0946
+          ]
+        },
+        "pred_avg": {
+          "population_effect_blind_with_data": [
+            0.0763,
+            0.054,
+            0.1133
+          ],
+          "population_effect_mech_no_data": [
+            0.0583,
+            0.0361,
+            0.0967
+          ],
+          "identity_effect_with_pop_no_data": [
+            0.0027,
+            -0.008,
+            0.0066
+          ],
+          "identity_effect_with_pop_and_data": [
+            0.0037,
+            -0.0046,
+            0.0063
+          ],
+          "identity_effect_no_pop_no_data": [
+            0.0572,
+            0.0213,
+            0.1396
+          ],
+          "evidence_effect_mech_pop": [
+            0.0015,
+            -0.0014,
+            0.0062
+          ],
+          "evidence_effect_blind_pop": [
+            0.0005,
+            -0.004,
+            0.0064
+          ],
+          "evidence_effect_mech_nopop": [
+            -0.0035,
+            -0.0095,
+            0.0063
+          ],
+          "blind_pop_data_vs_mech_nopop_nodata": [
+            0.0561,
+            0.0362,
+            0.0947
+          ]
+        }
+      }
+    },
+    "cell_mae_model_average": {
+      "mech_nodata_nopop": {
+        "pred_1": 0.1206,
+        "pred_2": 0.1212,
+        "pred_avg": 0.1198
+      },
+      "blind_nodata_nopop": {
+        "pred_1": 0.1875,
+        "pred_2": 0.1901,
+        "pred_avg": 0.1883
+      },
+      "blind_data_nopop": {
+        "pred_1": 0.136,
+        "pred_2": 0.1366,
+        "pred_avg": 0.1357
+      },
+      "mech_data_nopop": {
+        "pred_1": 0.1233,
+        "pred_2": 0.1235,
+        "pred_avg": 0.1228
+      },
+      "blind_nodata_pop": {
+        "pred_1": 0.0843,
+        "pred_2": 0.0802,
+        "pred_avg": 0.0791
+      },
+      "blind_data_pop": {
+        "pred_1": 0.0787,
+        "pred_2": 0.08,
+        "pred_avg": 0.0776
+      },
+      "mech_nodata_pop": {
+        "pred_1": 0.0679,
+        "pred_2": 0.0686,
+        "pred_avg": 0.0664
+      },
+      "mech_data_pop": {
+        "pred_1": 0.0721,
+        "pred_2": 0.0694,
+        "pred_avg": 0.0697
+      }
+    }
   }
 }

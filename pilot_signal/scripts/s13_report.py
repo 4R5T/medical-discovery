@@ -24,6 +24,12 @@ S22 = json.load(open(R / "s22_temporal.json"))
 S23 = json.load(open(R / "s23_strong_baseline.json"))
 FB = json.load(open(R / "m5_feature_baseline_model.json"))
 S25 = json.load(open(R / "s25_retest.json")) if (R / "s25_retest.json").exists() else None
+RETEST_M7_FULL_TEXT = (  # written after the full M7 retest results were seen
+    "<p>3 个模型平均的各条件误差，两次相差不超过 0.5 个百分点，排序不变，所以第 4 页的柱状图不受单次采样影响。"
+    "人群全文的作用、机制线索相对“什么都不给”的作用，两次都稳定、区间都排除 0。"
+    "已给人群全文后再给机制，只有 Luna 在两次平均时仍显著，Terra、Sol 都检测不到。"
+    "第 1 次样本里少数显著的“数据效应”，第 2 次都不重现：Luna 在人群全文上加数据的 +1.7，Terra 在“机制 + 人群全文”上加数据变差的 −0.6。"
+    "两次平均后，所有“加入早期数据”的对比区间都含 0。这让“已知身份或人群时，早期数据没有可测增益”这一结论更稳。</p>")
 RETEST_M7_TEXT = (  # written after the M7 retest results were seen
     "<p>Terra 和 Sol 在这两个条件上同样稳定（相关 0.92–0.99）。Luna 的“只给机制”较稳定（0.91），“什么都不给”不稳定（0.63）。"
     "用两次平均重算 3.13：“只给机制 比 贝叶斯”的后−前，三个模型都为负且区间都排除 0，但上界贴近 0；"
@@ -406,7 +412,27 @@ def retest_m7() -> str:
     return f"""<p><b>3.13 所用条件的重测。</b>3.13 的对比用的是 M7 的“只给机制”和“什么都不给”，也只采样过一次。我对这两个条件同样再采样一次（<code>runs/m7r2/</code>）：</p>
 <div class="scroll"><table><thead><tr><th>模型</th>{ahdr}</tr></thead><tbody>{arows}</tbody></table></div>
 <div class="scroll"><table><thead><tr><th>对比（截止 2024-07-01）</th>{hdr}</tr></thead><tbody>{rows}</tbody></table></div>
-{RETEST_M7_TEXT}"""
+{RETEST_M7_TEXT}{retest_m7_full()}"""
+
+
+def retest_m7_full() -> str:
+    if S25 is None or "m7_full" not in S25:
+        return ""
+    T = S25["m7_full"]
+    cl = {"blind_nodata_nopop": "什么都不给", "blind_data_nopop": "只给早期数据", "mech_nodata_nopop": "只给机制", "mech_data_nopop": "机制 + 数据",
+          "blind_nodata_pop": "只给人群全文", "blind_data_pop": "人群全文 + 数据", "mech_nodata_pop": "机制 + 人群全文", "mech_data_pop": "机制 + 人群全文 + 数据"}
+    rr = {m: [v["pearson_r"] for v in T["agreement"][m].values()] for m in MODELS}
+    arow = "，".join(f"{m} {min(v):.2f}–{max(v):.2f}" for m, v in rr.items())
+    crows = "".join(f"<tr><td>{l}</td><td class=n>{pp(T['cell_mae_model_average'][c]['pred_1'])}</td><td class=n>{pp(T['cell_mae_model_average'][c]['pred_2'])}</td><td class=n>{pp(T['cell_mae_model_average'][c]['pred_avg'])}</td></tr>" for c, l in cl.items())
+    kl = {"population_effect_blind_with_data": "人群全文的作用（隐藏身份 + 数据）", "identity_effect_with_pop_no_data": "机制的作用（已给人群全文）",
+          "evidence_effect_mech_nopop": "数据的作用（已给机制）", "evidence_effect_mech_pop": "数据的作用（机制 + 人群全文）", "evidence_effect_blind_pop": "数据的作用（人群全文）"}
+    hdr = "".join(f"<th class=n>{m}：第 1 次</th><th class=n>第 2 次</th><th class=n>平均</th>" for m in MODELS)
+    rows = "".join(f"<tr><td>{l}</td>" + "".join(f"<td class=n>{ci3(T['contrasts'][m]['pred_1'][k])}</td><td class=n>{ci3(T['contrasts'][m]['pred_2'][k])}</td><td class=n>{ci3(T['contrasts'][m]['pred_avg'][k])}</td>" for m in MODELS) + "</tr>" for k, l in kl.items())
+    return f"""<p><b>其余 M7 条件的重测。</b>其余 6 个 M7 条件也各再采样一次（<code>runs/m7r2b/</code>），这样 M7 的 8 个条件全部有两次样本（共 {T['n_rows']} 条配对预测）。两次预测的相关：{arow}。下表是 3 个模型平均的误差（百分点；第 4 页柱状图用的是第 1 次样本）：</p>
+<div class="scroll"><table><thead><tr><th>条件</th><th class=n>第 1 次</th><th class=n>第 2 次</th><th class=n>两次平均</th></tr></thead><tbody>{crows}</tbody></table></div>
+<p>M7 的主要对比（误差下降，百分点，正值 = 后一项信息有帮助，按药 bootstrap）：</p>
+<div class="scroll"><table><thead><tr><th>对比</th>{hdr}</tr></thead><tbody>{rows}</tbody></table></div>
+{RETEST_M7_FULL_TEXT}"""
 
 
 def s8_table():
@@ -670,7 +696,7 @@ def main() -> None:
 <li>代码修正：按药等权 bootstrap 不再折叠重复抽中的药。这影响 3.12 和 3.14 的药物等权区间，点估计不变。</li>
 </ul></li>
 <li><b>一致性核查后的修正（独立 agent 通读全文）：</b>修正首页“已知机制时加入早期数据”一栏的符号；补上药物等权的显著性；把“零污染”“分清知识与记忆”等过强说法改掉。</li>
-<li><b>新增 3.15：</b>对抽象人群两个条件、M7 两个身份条件各做一次重测（第二次独立采样，各 1,194 次调用）。结论：Terra、Sol 的结果稳定；Luna 噪声大，相关说法已降级；3.13 的结论在两次平均后不变。</li>
+<li><b>新增 3.15：</b>重测（第二次独立采样）。覆盖抽象人群两个条件和 M7 全部 8 个条件，共 5,970 次调用。结论：Terra、Sol 的结果稳定；Luna 噪声大，相关说法已降级；3.13 的结论、第 4 页柱状图和“早期数据无可测增益”在两次平均后都不变。</li>
 <li><b>预注册修订 1：</b>新增 H5（匹配身份线索）和 H6（对比已存档的透明特征基线），H1–H4 不变。</li>
 </ul>
 <p class="note">资源：约 {N_RESULTS:,} 个模型任务的结果存于 <code>runs/*/results.jsonl</code>（实际调用次数更多，含重试与修复后的补跑；Codex，ChatGPT 账号额度），约 580 次 CT.gov 请求，全部在本机完成，未用 GPU。模型：gpt-5.6-sol（仅 M1）、gpt-6-luna、gpt-6.1-terra、gpt-6.2-sol，推理强度 medium（M0 机制描述为 low，两轮审阅为 high）。Codex CLI 0.172→0.173（运行中自动更新）。</p>
