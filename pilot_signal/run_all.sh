@@ -68,6 +68,7 @@ score() {
   [ -f runs/m10/results.jsonl ] && $PY scripts/s20_leak_probe.py score > /dev/null
   $PY scripts/s19_review_checks.py > /dev/null
   [ -f runs/m11/results.jsonl ] && $PY scripts/s22_temporal.py score > /dev/null
+  [ -f runs/m11/results.jsonl ] && $PY scripts/s23_strong_baseline.py > /dev/null
   $PY scripts/s13_report.py
 }
 case "$stage" in

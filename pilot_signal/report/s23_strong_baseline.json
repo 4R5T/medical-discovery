@@ -1,0 +1,796 @@
+{
+  "features": [
+    "biomarker_selected",
+    "first_line",
+    "later_line",
+    "relapsed_refractory",
+    "non_metastatic",
+    "shr",
+    "heme",
+    "later_phase3",
+    "log_later_n",
+    "log_early_n",
+    "rel_biomarker_broader",
+    "rel_biomarker_enriched",
+    "rel_different_setting",
+    "rel_earlier_line",
+    "rel_later_line",
+    "rel_other"
+  ],
+  "feature_prevalence": {
+    "biomarker_selected": 0.588,
+    "first_line": 0.276,
+    "later_line": 0.462,
+    "relapsed_refractory": 0.075,
+    "non_metastatic": 0.116,
+    "heme": 0.116,
+    "later_phase3": 0.281,
+    "rel_biomarker_broader": 0.09,
+    "rel_biomarker_enriched": 0.221,
+    "rel_different_setting": 0.121,
+    "rel_earlier_line": 0.196,
+    "rel_later_line": 0.101,
+    "rel_other": 0.231
+  },
+  "baseline_mae_lodo": {
+    "ridge_all": 0.1335,
+    "ridge_offset_bayes": 0.1348,
+    "ridge_all_plus_tumor": 0.1439
+  },
+  "baseline_used": "ridge_all",
+  "alpha_chosen_counts": {
+    "1.0": 6,
+    "10.0": 32,
+    "100.0": 0,
+    "1000.0": 0,
+    "10000.0": 0
+  },
+  "overall": {
+    "mae_feature_lodo": 0.1335,
+    "mae_bayes": 0.1312,
+    "feature_better_than_bayes": [
+      -0.0022,
+      -0.0266,
+      0.0172
+    ]
+  },
+  "llm_vs_feature": {
+    "gpt-6-luna": {
+      "all": {
+        "n_pairs": 199,
+        "n_drugs": 38,
+        "mae": {
+          "e_llm": 0.1087,
+          "e_feat": 0.1335,
+          "e_bayes": 0.1312
+        },
+        "llm_better_than_feature": [
+          0.0248,
+          0.0033,
+          0.0526
+        ],
+        "llm_better_than_feature_drug_weighted": [
+          0.0185,
+          -0.0047,
+          0.0411
+        ],
+        "llm_better_than_bayes": [
+          0.0226,
+          0.0008,
+          0.0462
+        ],
+        "llm_better_than_bayes_drug_weighted": [
+          0.0177,
+          -0.0054,
+          0.0408
+        ],
+        "feature_better_than_bayes": [
+          -0.0022,
+          -0.0272,
+          0.0162
+        ],
+        "early_data_gain_given_abstract_pop": [
+          0.0344,
+          0.019,
+          0.0688
+        ]
+      },
+      "probe_negative": {
+        "n_pairs": 165,
+        "n_drugs": 36,
+        "mae": {
+          "e_llm": 0.1127,
+          "e_feat": 0.1337,
+          "e_bayes": 0.1289
+        },
+        "llm_better_than_feature": [
+          0.021,
+          0.0019,
+          0.056
+        ],
+        "llm_better_than_feature_drug_weighted": [
+          0.0117,
+          -0.0102,
+          0.0344
+        ],
+        "llm_better_than_bayes": [
+          0.0162,
+          -0.004,
+          0.0486
+        ],
+        "llm_better_than_bayes_drug_weighted": [
+          0.0141,
+          -0.0117,
+          0.0378
+        ],
+        "feature_better_than_bayes": [
+          -0.0048,
+          -0.0325,
+          0.0171
+        ],
+        "early_data_gain_given_abstract_pop": [
+          0.0331,
+          0.0178,
+          0.0579
+        ]
+      },
+      "doubly_clean": {
+        "n_pairs": 59,
+        "n_drugs": 18,
+        "mae": {
+          "e_llm": 0.1298,
+          "e_feat": 0.1544,
+          "e_bayes": 0.1653
+        },
+        "llm_better_than_feature": [
+          0.0247,
+          -0.0065,
+          0.0774
+        ],
+        "llm_better_than_feature_drug_weighted": [
+          0.0297,
+          -0.0063,
+          0.0622
+        ],
+        "llm_better_than_bayes": [
+          0.0355,
+          -0.0067,
+          0.0815
+        ],
+        "llm_better_than_bayes_drug_weighted": [
+          0.0267,
+          -0.0108,
+          0.061
+        ],
+        "feature_better_than_bayes": [
+          0.0109,
+          -0.0393,
+          0.0368
+        ],
+        "early_data_gain_given_abstract_pop": [
+          0.047,
+          0.0139,
+          0.0919
+        ]
+      },
+      "post_cutoff": {
+        "n_pairs": 56,
+        "n_drugs": 17,
+        "mae": {
+          "e_llm": 0.1072,
+          "e_feat": 0.1275,
+          "e_bayes": 0.1404
+        },
+        "llm_better_than_feature": [
+          0.0203,
+          -0.0187,
+          0.0743
+        ],
+        "llm_better_than_feature_drug_weighted": [
+          0.0178,
+          -0.0156,
+          0.051
+        ],
+        "llm_better_than_bayes": [
+          0.0332,
+          -0.0252,
+          0.0858
+        ],
+        "llm_better_than_bayes_drug_weighted": [
+          0.0177,
+          -0.0286,
+          0.0619
+        ],
+        "feature_better_than_bayes": [
+          0.013,
+          -0.0294,
+          0.0387
+        ],
+        "early_data_gain_given_abstract_pop": [
+          0.0521,
+          0.002,
+          0.1054
+        ]
+      }
+    },
+    "gpt-6.1-terra": {
+      "all": {
+        "n_pairs": 199,
+        "n_drugs": 38,
+        "mae": {
+          "e_llm": 0.094,
+          "e_feat": 0.1335,
+          "e_bayes": 0.1312
+        },
+        "llm_better_than_feature": [
+          0.0394,
+          0.0178,
+          0.0616
+        ],
+        "llm_better_than_feature_drug_weighted": [
+          0.0288,
+          0.0062,
+          0.0537
+        ],
+        "llm_better_than_bayes": [
+          0.0372,
+          0.0158,
+          0.0573
+        ],
+        "llm_better_than_bayes_drug_weighted": [
+          0.028,
+          0.0121,
+          0.0427
+        ],
+        "feature_better_than_bayes": [
+          -0.0022,
+          -0.0265,
+          0.0145
+        ],
+        "early_data_gain_given_abstract_pop": [
+          0.0144,
+          -0.0031,
+          0.0359
+        ]
+      },
+      "probe_negative": {
+        "n_pairs": 117,
+        "n_drugs": 29,
+        "mae": {
+          "e_llm": 0.1161,
+          "e_feat": 0.1332,
+          "e_bayes": 0.1525
+        },
+        "llm_better_than_feature": [
+          0.0171,
+          -0.008,
+          0.0418
+        ],
+        "llm_better_than_feature_drug_weighted": [
+          0.0043,
+          -0.0191,
+          0.0297
+        ],
+        "llm_better_than_bayes": [
+          0.0365,
+          0.0121,
+          0.0558
+        ],
+        "llm_better_than_bayes_drug_weighted": [
+          0.0243,
+          0.0049,
+          0.0418
+        ],
+        "feature_better_than_bayes": [
+          0.0193,
+          -0.0116,
+          0.0391
+        ],
+        "early_data_gain_given_abstract_pop": [
+          0.0127,
+          -0.0049,
+          0.0299
+        ]
+      },
+      "doubly_clean": {
+        "n_pairs": 96,
+        "n_drugs": 26,
+        "mae": {
+          "e_llm": 0.124,
+          "e_feat": 0.1422,
+          "e_bayes": 0.1654
+        },
+        "llm_better_than_feature": [
+          0.0182,
+          -0.0126,
+          0.0439
+        ],
+        "llm_better_than_feature_drug_weighted": [
+          0.0044,
+          -0.0202,
+          0.0329
+        ],
+        "llm_better_than_bayes": [
+          0.0414,
+          0.0075,
+          0.0585
+        ],
+        "llm_better_than_bayes_drug_weighted": [
+          0.0185,
+          0.0021,
+          0.0351
+        ],
+        "feature_better_than_bayes": [
+          0.0232,
+          -0.0116,
+          0.0407
+        ],
+        "early_data_gain_given_abstract_pop": [
+          0.0084,
+          -0.0071,
+          0.0308
+        ]
+      },
+      "post_cutoff": {
+        "n_pairs": 56,
+        "n_drugs": 17,
+        "mae": {
+          "e_llm": 0.1062,
+          "e_feat": 0.1275,
+          "e_bayes": 0.1404
+        },
+        "llm_better_than_feature": [
+          0.0213,
+          -0.0294,
+          0.0741
+        ],
+        "llm_better_than_feature_drug_weighted": [
+          0.0098,
+          -0.0331,
+          0.0586
+        ],
+        "llm_better_than_bayes": [
+          0.0342,
+          -0.0063,
+          0.0748
+        ],
+        "llm_better_than_bayes_drug_weighted": [
+          0.0097,
+          -0.0098,
+          0.0266
+        ],
+        "feature_better_than_bayes": [
+          0.013,
+          -0.0249,
+          0.0422
+        ],
+        "early_data_gain_given_abstract_pop": [
+          0.029,
+          0.0014,
+          0.0663
+        ]
+      }
+    },
+    "gpt-6.2-sol": {
+      "all": {
+        "n_pairs": 199,
+        "n_drugs": 38,
+        "mae": {
+          "e_llm": 0.081,
+          "e_feat": 0.1335,
+          "e_bayes": 0.1312
+        },
+        "llm_better_than_feature": [
+          0.0525,
+          0.0325,
+          0.0759
+        ],
+        "llm_better_than_feature_drug_weighted": [
+          0.0417,
+          0.0161,
+          0.0672
+        ],
+        "llm_better_than_bayes": [
+          0.0503,
+          0.0275,
+          0.0782
+        ],
+        "llm_better_than_bayes_drug_weighted": [
+          0.0409,
+          0.0246,
+          0.057
+        ],
+        "feature_better_than_bayes": [
+          -0.0022,
+          -0.0284,
+          0.0175
+        ],
+        "early_data_gain_given_abstract_pop": [
+          0.005,
+          -0.011,
+          0.01
+        ]
+      },
+      "probe_negative": {
+        "n_pairs": 67,
+        "n_drugs": 24,
+        "mae": {
+          "e_llm": 0.1126,
+          "e_feat": 0.1328,
+          "e_bayes": 0.1595
+        },
+        "llm_better_than_feature": [
+          0.0202,
+          -0.0084,
+          0.0592
+        ],
+        "llm_better_than_feature_drug_weighted": [
+          0.0144,
+          -0.0229,
+          0.0525
+        ],
+        "llm_better_than_bayes": [
+          0.0469,
+          0.0152,
+          0.0683
+        ],
+        "llm_better_than_bayes_drug_weighted": [
+          0.043,
+          0.015,
+          0.0709
+        ],
+        "feature_better_than_bayes": [
+          0.0267,
+          -0.0169,
+          0.054
+        ],
+        "early_data_gain_given_abstract_pop": [
+          0.0106,
+          -0.0266,
+          0.0258
+        ]
+      },
+      "doubly_clean": {
+        "n_pairs": 41,
+        "n_drugs": 19,
+        "mae": {
+          "e_llm": 0.1283,
+          "e_feat": 0.1393,
+          "e_bayes": 0.1521
+        },
+        "llm_better_than_feature": [
+          0.011,
+          -0.0303,
+          0.0622
+        ],
+        "llm_better_than_feature_drug_weighted": [
+          0.0066,
+          -0.0333,
+          0.0491
+        ],
+        "llm_better_than_bayes": [
+          0.0238,
+          0.0019,
+          0.0382
+        ],
+        "llm_better_than_bayes_drug_weighted": [
+          0.0169,
+          -0.0023,
+          0.0339
+        ],
+        "feature_better_than_bayes": [
+          0.0128,
+          -0.0371,
+          0.0528
+        ],
+        "early_data_gain_given_abstract_pop": [
+          -0.0054,
+          -0.0272,
+          0.0098
+        ]
+      },
+      "post_cutoff": {
+        "n_pairs": 56,
+        "n_drugs": 17,
+        "mae": {
+          "e_llm": 0.0867,
+          "e_feat": 0.1275,
+          "e_bayes": 0.1404
+        },
+        "llm_better_than_feature": [
+          0.0407,
+          -0.013,
+          0.1033
+        ],
+        "llm_better_than_feature_drug_weighted": [
+          0.02,
+          -0.0217,
+          0.0672
+        ],
+        "llm_better_than_bayes": [
+          0.0537,
+          0.0002,
+          0.1067
+        ],
+        "llm_better_than_bayes_drug_weighted": [
+          0.0199,
+          0.0008,
+          0.0393
+        ],
+        "feature_better_than_bayes": [
+          0.013,
+          -0.0307,
+          0.037
+        ],
+        "early_data_gain_given_abstract_pop": [
+          0.0201,
+          0.0072,
+          0.0373
+        ]
+      }
+    }
+  },
+  "knowledge_within_pair_fe": {
+    "mech_nodata_nopop": [
+      0.0096,
+      -0.0028,
+      0.0427
+    ],
+    "mech_nodata_pop": [
+      0.0431,
+      0.0224,
+      0.0668
+    ],
+    "blind_nodata_pop": [
+      0.0479,
+      0.0172,
+      0.0664
+    ],
+    "blind_data_pop": [
+      0.0386,
+      0.0113,
+      0.0544
+    ],
+    "mech_data_pop": [
+      0.0386,
+      0.0145,
+      0.0594
+    ],
+    "blind_data_abspop": [
+      0.0331,
+      0.0137,
+      0.088
+    ],
+    "blind_nodata_abspop": [
+      0.0112,
+      -0.0168,
+      0.0536
+    ]
+  },
+  "knowledge_rates": {
+    "gpt-6-luna": {
+      "correct": 0.286,
+      "doubly_clean_pairs": 59
+    },
+    "gpt-6.1-terra": {
+      "correct": 0.271,
+      "doubly_clean_pairs": 96
+    },
+    "gpt-6.2-sol": {
+      "correct": 0.477,
+      "doubly_clean_pairs": 41
+    }
+  },
+  "llm_minus_each_variant": {
+    "gpt-6-luna": {
+      "all": {
+        "ridge_all": [
+          0.0248,
+          0.005,
+          0.0548
+        ],
+        "ridge_offset_bayes": [
+          0.0262,
+          0.01,
+          0.0596
+        ],
+        "ridge_all_plus_tumor": [
+          0.0353,
+          0.0093,
+          0.0775
+        ]
+      },
+      "probe_negative": {
+        "ridge_all": [
+          0.021,
+          0.001,
+          0.0537
+        ],
+        "ridge_offset_bayes": [
+          0.0219,
+          0.0035,
+          0.0625
+        ],
+        "ridge_all_plus_tumor": [
+          0.032,
+          0.0084,
+          0.0707
+        ]
+      },
+      "doubly_clean": {
+        "ridge_all": [
+          0.0247,
+          -0.007,
+          0.0771
+        ],
+        "ridge_offset_bayes": [
+          0.0372,
+          0.0047,
+          0.091
+        ],
+        "ridge_all_plus_tumor": [
+          0.0332,
+          -0.0036,
+          0.0953
+        ]
+      },
+      "post_cutoff": {
+        "ridge_all": [
+          0.0203,
+          -0.0185,
+          0.0734
+        ],
+        "ridge_offset_bayes": [
+          0.036,
+          0.0002,
+          0.0767
+        ],
+        "ridge_all_plus_tumor": [
+          0.043,
+          -0.0106,
+          0.1183
+        ]
+      }
+    },
+    "gpt-6.1-terra": {
+      "all": {
+        "ridge_all": [
+          0.0394,
+          0.0159,
+          0.0651
+        ],
+        "ridge_offset_bayes": [
+          0.0408,
+          0.026,
+          0.0694
+        ],
+        "ridge_all_plus_tumor": [
+          0.0499,
+          0.0265,
+          0.0829
+        ]
+      },
+      "probe_negative": {
+        "ridge_all": [
+          0.0171,
+          -0.0061,
+          0.0403
+        ],
+        "ridge_offset_bayes": [
+          0.0305,
+          0.0147,
+          0.0614
+        ],
+        "ridge_all_plus_tumor": [
+          0.0281,
+          0.0038,
+          0.0476
+        ]
+      },
+      "doubly_clean": {
+        "ridge_all": [
+          0.0182,
+          -0.0135,
+          0.0431
+        ],
+        "ridge_offset_bayes": [
+          0.0345,
+          0.0156,
+          0.0607
+        ],
+        "ridge_all_plus_tumor": [
+          0.0273,
+          -0.004,
+          0.0503
+        ]
+      },
+      "post_cutoff": {
+        "ridge_all": [
+          0.0213,
+          -0.0232,
+          0.0709
+        ],
+        "ridge_offset_bayes": [
+          0.037,
+          0.011,
+          0.0711
+        ],
+        "ridge_all_plus_tumor": [
+          0.044,
+          -0.0045,
+          0.1147
+        ]
+      }
+    },
+    "gpt-6.2-sol": {
+      "all": {
+        "ridge_all": [
+          0.0525,
+          0.0329,
+          0.0768
+        ],
+        "ridge_offset_bayes": [
+          0.0539,
+          0.0396,
+          0.0836
+        ],
+        "ridge_all_plus_tumor": [
+          0.063,
+          0.0385,
+          0.1021
+        ]
+      },
+      "probe_negative": {
+        "ridge_all": [
+          0.0202,
+          -0.0095,
+          0.0561
+        ],
+        "ridge_offset_bayes": [
+          0.043,
+          0.028,
+          0.0756
+        ],
+        "ridge_all_plus_tumor": [
+          0.0343,
+          0.0085,
+          0.0699
+        ]
+      },
+      "doubly_clean": {
+        "ridge_all": [
+          0.011,
+          -0.0331,
+          0.0597
+        ],
+        "ridge_offset_bayes": [
+          0.0311,
+          0.0135,
+          0.0632
+        ],
+        "ridge_all_plus_tumor": [
+          0.0297,
+          -0.0096,
+          0.0696
+        ]
+      },
+      "post_cutoff": {
+        "ridge_all": [
+          0.0407,
+          -0.0099,
+          0.1015
+        ],
+        "ridge_offset_bayes": [
+          0.0565,
+          0.0266,
+          0.1006
+        ],
+        "ridge_all_plus_tumor": [
+          0.0634,
+          0.0022,
+          0.1465
+        ]
+      }
+    }
+  }
+}

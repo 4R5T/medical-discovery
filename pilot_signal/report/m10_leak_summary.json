@@ -4,7 +4,7 @@
   "flagged_by_>=2_models": 3,
   "claim_rate_by_model": {
     "gpt-6-luna": 0.15,
-    "gpt-6.1-terra": 0.051,
+    "gpt-6.1-terra": 0.05,
     "gpt-6.2-sol": 0.075
   },
   "clean_pairs": 46,

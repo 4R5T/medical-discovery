@@ -116,6 +116,27 @@ def test_combination_named_early_trial_excluded(early):
 
 # ---------- full offline rebuild
 @pytest.mark.slow
+@pytest.mark.parametrize("txt,expect", [
+    # cases from the s23 feature QA (12 random abstract texts)
+    ("tumor subtype: NSCLC; line of therapy: Second line after first-line EGFR inhibitor alone; biomarker selection: EGFR T790M; "
+     "setting: Locally advanced or metastatic disease; prior therapy: First-line EGFR TKI; other key criteria: none",
+     {"first_line": 0.0, "later_line": 1.0, "biomarker_selected": 1.0, "non_metastatic": 0.0}),
+    ("tumor subtype: gastric; line of therapy: Second-line therapy after progression on or after first-line treatment; biomarker selection: Known HER2 status; "
+     "setting: Metastatic or locally advanced unresectable disease; prior therapy: Prior platinum doublet; other key criteria: none",
+     {"first_line": 0.0, "later_line": 1.0, "non_metastatic": 0.0}),
+    ("tumor subtype: CRC; line of therapy: First-line systemic therapy for metastatic disease; biomarker selection: No biomarker selection specified; "
+     "setting: Stage IV; prior therapy: No prior systemic therapy; other key criteria: none",
+     {"first_line": 1.0, "later_line": 0.0, "biomarker_selected": 0.0}),
+    ("tumor subtype: NSCLC; line of therapy: Consolidation after definitive chemoradiotherapy; biomarker selection: No biomarker selection specified; "
+     "setting: Locally advanced, unresectable stage III disease; prior therapy: platinum chemoradiation; other key criteria: none",
+     {"non_metastatic": 1.0}),
+])
+def test_abstract_population_features(txt, expect):
+    from s23_strong_baseline import text_features
+    f = text_features(txt)
+    assert {k: f[k] for k in expect} == expect
+
+
 def test_offline_rebuild_matches_committed(tmp_path):
     work = tmp_path / "pilot"
     shutil.copytree(ROOT / "scripts", work / "scripts")

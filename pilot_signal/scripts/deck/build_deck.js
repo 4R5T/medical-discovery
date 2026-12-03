@@ -160,10 +160,12 @@ const iaPre = MODELS.map((m) => S22.models[m].ia.pre[0] * 100), iaPost = MODELS.
 T(s, `药名遮蔽后仍能认出 ${pr(rf)} 的药物。结果在模型截止后才公布的试验上，“只给机制”的优势从 ${sgn(Math.min(...iaPre))}~${sgn(Math.max(...iaPre))} 变为 ${sgn(Math.min(...iaPost))}~${sgn(Math.max(...iaPost))}：主要是记忆。`, { x: 8.7, y: 2.05, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
 T(s, "已知身份时", { x: 8.7, y: 3.45, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
 T(s, `加入早期数据，误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点，置信区间都含 0。扰动实验显示模型会处理样本量（与贝叶斯相关 0.62–0.72）。`, { x: 8.7, y: 3.85, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
-const S19 = JSON.parse(fs.readFileSync(R + "s19_review_checks.json"));
-const sb = MODELS.map((m) => S19.statistical_transport_baseline.models[m].llm_minus_stat[0] * 100);
+const S23 = JSON.parse(fs.readFileSync(R + "s23_strong_baseline.json"));
+const dc = MODELS.map((m) => S23.llm_vs_feature[m].doubly_clean);
+const lb = dc.map((d) => d.llm_better_than_bayes[0] * 100), lf = dc.map((d) => d.llm_better_than_feature[0] * 100);
+const lbSig = dc.filter((d) => d.llm_better_than_bayes[1] > 0).length;
 T(s, "不给身份时", { x: 8.7, y: 5.25, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
-T(s, `在探针未检出识别的配对上，“抽象人群 + 早期数据”比贝叶斯准，也比用同样人群类别的统计模型准 ${pp(Math.min(...sb))}–${pp(Math.max(...sb))} 个百分点。`, { x: 8.7, y: 5.65, w: 4, h: 1.2, fontSize: 13, color: C.text1, valign: "top" });
+T(s, `排除认出药物和知道结果的配对后，“抽象人群 + 早期数据”比贝叶斯准 ${pp(Math.min(...lb))}–${pp(Math.max(...lb))} 个百分点（${lbSig}/3 个模型显著）；比同等信息的透明统计模型只好 ${pp(Math.min(...lf))}–${pp(Math.max(...lf))}，区间含 0。`, { x: 8.7, y: 5.65, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
 s.addNotes("全场最重要的一页。信息越接近“这是哪项试验”，误差越低；但认出试验不是推理。早期数据单独有信息，已知身份时检测不到增益；“认不出时证据更有用”经直接交互检验不成立，未写入结论。");
 
 // ---------- 5. Conclusion
