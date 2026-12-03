@@ -355,6 +355,7 @@ def main() -> None:
 
 <h3>3.7 前瞻预测登记（M5）</h3>
 <p>{len(P5)} 对“早期单元 → 尚未在 CT.gov 公布结果的同药同癌种单药后续试验”（{P5.later_nct.nunique()} 项试验，{P5.drug.nunique()} 个药；{(yrs.isin(['2027', '2028'])).mean():.0%} 预计 2027–2028 年完成）。每对记录了贝叶斯预测和 3 个模型 × 隐藏/显示药名的预测（<code>report/m5_predictions.tsv</code>）。git 提交时间就是预测时间戳。结果公布后，这是唯一能区分“机制知识”和“记得答案”的检验：如果身份先验在没人知道答案的试验上依然胜过贝叶斯，它就是真正的知识；如果优势消失，回顾性的优势就是记忆。另有 {110} 对试验已完成但未在 CT.gov 公布，结果可能已见于论文，单列为易泄漏层，未做预测。</p>
+<p>为了让 3.4–3.11 的回顾性结论能被前瞻地重新检验，我对同一批目标还登记了与 M7/M8 相同的因子条件（<code>report/m5_factorial_predictions.tsv</code>）：隐藏身份 × 给 / 不给早期数据 × 给 / 不给抽象后期人群，外加只给机制；3 个模型。结果公布后，可以直接检验三件事：认不出试验时人群推理是否仍胜过贝叶斯；早期证据是否有正向增益；变化幅度是否仍被低估。</p>
 <h3>3.8 后续试验和早期队列是同一群人吗（M6）</h3>
 <p>两个模型（{" 与 ".join(["gpt-6.2-sol", "gpt-6.1-terra"])}）各自阅读早期队列与每项后期单药试验的标题、条件、单药臂和入组标准（药名遮蔽），判断人群是否可直接比较缓解率。{M6["pairs"]} 对中两者一致判“可比”的只有 {M6["pairs_comparable_both"]} 对（“可比”判断一致率 {M6["classifier_agreement"]:.0%}）。独立 agent 对照原始记录复核了 20 对：与分类结果一致 {M6["spotcheck"]["agree_with_both_rule"]}/20，分歧全部是分类器过严（都判不可比的配对中 {M6["spotcheck"]["both_false_comparable"]} 实际可比，至少一方判可比的 {M6["spotcheck"]["either_true_comparable"]} 都可比）。按分层外推，可比配对约占 {M6["spotcheck"]["est_comparable_share"]:.0%}（{M6["spotcheck"]["est_comparable_share_ci"][0]:.0%}–{M6["spotcheck"]["est_comparable_share_ci"][1]:.0%}）。gpt-6.2-sol 给出的关系：{"，".join(f"{k} {v}" for k, v in M6["relations"]["gpt-6.2-sol"].items())}。抽查的理由与原始记录相符，例如早期为铂类后进展、后期为一线高 PD-L1；早期为甲状腺髓样癌、后期为分化型甲状腺癌（这也暴露了癌种分类的粒度不足）。</p>
 <p>按严格规则筛出的人群匹配子集只有 {M6["matched_units"]} 个单元；即使按复核后的估计，可比配对也只有几十对、分散在更少的单元上，样本不足以单独重做拆解。含义：本研究的“证实”是“这个药之后在申办方选择的人群里表现如何”，不是“同一人群里信号是否复现”。早期数据对这种结果的预测力天然有限，模型的身份优势里可能包含“知道药后来用在哪类人群”。这不推翻“回顾性数据测不出证据利用”的结论，但改变了它的解释：问题不只是记忆，也在于公开登记几乎不提供同一人群的对照。</p>
@@ -455,7 +456,7 @@ def main() -> None:
 <li><code>runs/&lt;实验&gt;_tasks.jsonl</code> 与 <code>runs/&lt;实验&gt;/results.jsonl</code>：每次模型调用的提示、模型、原始回答和解析结果；工具调用审计全部为 0。</li>
 <li><code>report/</code>：各实验汇总 JSON / TSV、4 轮核查记录（<code>qa*_audit.tsv</code>）、前瞻登记 <code>m5_predictions.tsv</code>、本报告与 <code>teacher_deck.pptx</code>。</li>
 </ul>
-<p class="note">资源：约 13,600 次模型调用（Codex，ChatGPT 账号额度，含重试与修复后的补跑），约 580 次 CT.gov 请求，全部在本机完成，未用 GPU。模型：gpt-5.6-sol（仅 M1）、gpt-6-luna、gpt-6.1-terra、gpt-6.2-sol，推理强度 medium（M0 机制描述为 low）。Codex CLI 0.172→0.173（运行中自动更新）。</p>
+<p class="note">资源：约 14,600 次模型调用（Codex，ChatGPT 账号额度，含重试与修复后的补跑），约 580 次 CT.gov 请求，全部在本机完成，未用 GPU。模型：gpt-5.6-sol（仅 M1）、gpt-6-luna、gpt-6.1-terra、gpt-6.2-sol，推理强度 medium（M0 机制描述为 low）。Codex CLI 0.172→0.173（运行中自动更新）。</p>
 </div></section>
 """
     html = "<!doctype html>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" + f"<title>早期信号试点报告</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n<style>{CSS}</style>\n{body}"

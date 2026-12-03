@@ -44,6 +44,11 @@ models() {
   $PY scripts/s16_m8.py build_forecast && $PY scripts/s16_m8.py build_recall_abstract
   $PY scripts/codex_runner.py --tasks runs/m8f_tasks.jsonl --out runs/m8f --workers "$W"
   $PY scripts/codex_runner.py --tasks runs/m8ra_tasks.jsonl --out runs/m8ra --workers "$W"
+  # M9: pre-registered factorial forecasts for the prospective registry (needs full prospective records)
+  [ -f raw/prospective_records.json.gz ] && $PY scripts/s18_m5_factorial.py build_extract
+  $PY scripts/codex_runner.py --tasks runs/m9x_tasks.jsonl --out runs/m9x --workers "$W"
+  [ -f raw/prospective_records.json.gz ] && $PY scripts/s18_m5_factorial.py build_forecast
+  $PY scripts/codex_runner.py --tasks runs/m9f_tasks.jsonl --out runs/m9f --workers "$W"
 }
 score() {
   $PY scripts/m1a_score.py
@@ -55,6 +60,7 @@ score() {
   [ -f runs/m7/results.jsonl ] && $PY scripts/s15_population_forecast.py score > /dev/null
   [ -f runs/m8f/results.jsonl ] && $PY scripts/s16_m8.py score > /dev/null
   [ -f runs/m8f/results.jsonl ] && $PY scripts/s17_transport.py > /dev/null
+  [ -f runs/m9f/results.jsonl ] && $PY scripts/s18_m5_factorial.py table > /dev/null
   $PY scripts/s13_report.py
 }
 case "$stage" in
