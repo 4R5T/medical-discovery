@@ -133,7 +133,7 @@ s.addNotes(`早期数据本身有信息（比常数好），回落是统计规�
 
 // ---------- 4. Finding 2: decomposition
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "发现" });
-s.addText("模型的准主要来自认出药和试验；证据的增益取决于它已知多少", { placeholder: "title" });
+s.addText("模型的准主要来自认出药和试验；知道药后几乎不按新证据更新", { placeholder: "title" });
 const c7 = (c) => avg(MODELS.map((m) => (c === "abspop" ? M8.cells[m].blind_nodata_abspop : M7.cells[m][c]) * 100));
 const conds = [
   ["什么都不给", c7("blind_nodata_nopop")],
