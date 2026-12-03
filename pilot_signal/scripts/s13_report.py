@@ -355,7 +355,7 @@ def main() -> None:
 <p class="note">资源：约 6,600 次模型调用（Codex，ChatGPT 账号额度，含重试与修复后的补跑），约 580 次 CT.gov 请求，全部在本机完成，未用 GPU。模型：gpt-5.6-sol（仅 M1）、gpt-6-luna、gpt-6.1-terra、gpt-6.2-sol，推理强度 medium（M0 机制描述为 low）。Codex CLI 0.172→0.173（运行中自动更新）。</p>
 </div></section>
 """
-    html = f"<title>早期信号试点报告</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n<style>{CSS}</style>\n{body}"
+    html = "<!doctype html>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n" + f"<title>早期信号试点报告</title>\n<meta name=\"claude:viewport-fit-sides\" content=\"cover\">\n<style>{CSS}</style>\n{body}"
     (R / "final_report.html").write_text(html)
     print("wrote report/final_report.html", len(html), "chars")
 
