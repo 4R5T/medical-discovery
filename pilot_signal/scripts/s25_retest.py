@@ -63,7 +63,7 @@ def score() -> None:
     a, b = _preds("m8f"), _preds("m8f2")
     W = a.merge(b, on=["unit_id", "later_nct", "model", "cond"], suffixes=("_1", "_2")).merge(P, on=["unit_id", "later_nct"])
     W = W.merge(K, on=["later_nct", "model"], how="left")
-    W["dneg"] = [not recog.get((l, m), False) for l, m in zip(W.later_nct, W.model)] & ~W.claim
+    W["dneg"] = pd.Series([not recog.get((l, m), False) for l, m in zip(W.later_nct, W.model)], index=W.index) & ~W.claim.astype(bool)
     W["pred_avg"] = (W.pred_1 + W.pred_2) / 2
     out = {"n_rows": int(len(W)), "agreement": {}, "results": {}}
     dw = lambda d, c: float(c(d).groupby(d.drug).mean().mean())

@@ -21,7 +21,7 @@
 - 按结果公布时间分层（M11 + `s22_temporal.py`，探索性）：模型对后期试验结果的掌握随公布时间下降，在自报截止（Luna、Terra 约 2024 年中）后接近 0。“只给机制 比 贝叶斯”的优势在 2024-07 之后公布的试验上消失，方向对切点稳健，显著性不稳健。但同模型、只换身份线索的匹配对比在全部配对上并未变小（截止后的药整体更活跃），只在两期都有的 7 个药内变小。所以时间分层与“部分身份优势来自记忆”相容，但受配对构成混杂；机制描述带来的药物类别知识在截止后仍然有用。
 - 前瞻登记：为 61 对尚未在 CT.gov 公布结果的后续试验存档了预测，见 `report/m5_predictions.tsv`。另外按 M7/M8 的因子条件登记了预测（M9），见 `report/m5_factorial_predictions.tsv`。泄漏探针（M10）发现 40 项试验中有 6 项结果可能已在别处发表，已标记；干净集合为 46 对、34 项试验。本目录的 git 提交时间即预测时间戳。
 
-前瞻检验的预注册方案（主假设 H1–H4、主要指标、打分规则；修订 1 加入次要假设 H5 匹配身份线索、H6 对比已存档的透明特征基线 `report/m5_feature_baseline_predictions.tsv`）：[`PREREGISTRATION.md`](PREREGISTRATION.md)；结果公布后用 `python scripts/s21_score_prospective.py` 打分（需联网，中间运行只报告可打分数量）。
+前瞻检验的预注册方案（主假设 H1–H4、主要指标、打分规则；修订 1 加入次要假设 H5 匹配身份线索、H6 对比已存档的透明特征基线 `report/m5_feature_baseline_predictions.tsv`）：[`PREREGISTRATION.md`](PREREGISTRATION.md)；结果公布后用 `python scripts/s21_score_prospective.py` 打分（需联网，中间运行只报告可打分数量）。2026-12-03 首次中期运行：40 项目标试验均未公布结果（30 项仍在招募），可打分 0 对，见 `report/prospective_scores_2026-12-03.json`。
 
 完整说明、每页 PPT 的讲稿：`report/final_report.html`。汇报用 PPT：`report/teacher_deck.pptx`。
 

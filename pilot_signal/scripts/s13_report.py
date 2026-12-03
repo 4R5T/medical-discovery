@@ -361,6 +361,15 @@ def strong_baseline_section() -> str:
 """
 
 
+def interim_line() -> str:
+    runs = sorted((R).glob("prospective_scores_*.json"))
+    if not runs:
+        return ""
+    d = json.load(open(runs[-1]))
+    return (f"<p><b>中期运行。</b>{d['run_date']} 用实时 CT.gov 记录运行了一次打分脚本（含修订 1 的特征基线）：主集合 {d['primary_pairs']} 对中可打分 {d['scorable_primary']} 对，"
+            f"按预注册规则不报告效应。这一步验证了打分流程在真实数据上能跑通。</p>")
+
+
 def retest_section() -> str:
     if S25 is None:
         return ""
@@ -545,7 +554,7 @@ def main() -> None:
 <li>H5：同模型只改机制线索（“什么都不给” vs “只给机制”）。</li>
 <li>H6：LLM（抽象人群 + 早期数据）vs 一个已存档的透明特征基线。该基线由 <code>scripts/s24_register_feature_baseline.py</code> 在全部回顾性配对上训练，对前瞻配对的预测见 <code>report/m5_feature_baseline_predictions.tsv</code>，回顾性药物等权误差 {pp(FB['retrospective_lodo_mae_drug_weighted'])}，贝叶斯为 {pp(FB['retrospective_bayes_mae_drug_weighted'])}。前瞻配对没有 M6 关系标签，所以它比 3.14 的特征模型少这一项。</li>
 </ul>
-<p>这样，前瞻检验能同时回答两个问题：类别知识是否有用；LLM 是否胜过同等信息的统计模型。</p>
+<p>这样，前瞻检验能同时回答两个问题：类别知识是否有用；LLM 是否胜过同等信息的统计模型。</p>{interim_line()}
 <h3>3.8 后续试验和早期队列是同一群人吗（M6）</h3>
 <p>两个模型（{" 与 ".join(["gpt-6.2-sol", "gpt-6.1-terra"])}）各自阅读早期队列与每项后期单药试验的标题、条件、单药臂和入组标准（药名遮蔽），判断人群是否可直接比较缓解率。{M6["pairs"]} 对中两者一致判“可比”的只有 {M6["pairs_comparable_both"]} 对（“可比”判断一致率 {M6["classifier_agreement"]:.0%}）。独立 agent 对照原始记录复核了 20 对：与分类结果一致 {M6["spotcheck"]["agree_with_both_rule"]}/20，分歧全部是分类器过严（都判不可比的配对中 {M6["spotcheck"]["both_false_comparable"]} 实际可比，至少一方判可比的 {M6["spotcheck"]["either_true_comparable"]} 都可比）。按分层外推，可比配对约占 {M6["spotcheck"]["est_comparable_share"]:.0%}（{M6["spotcheck"]["est_comparable_share_ci"][0]:.0%}–{M6["spotcheck"]["est_comparable_share_ci"][1]:.0%}）。gpt-6.2-sol 给出的关系：{"，".join(f"{k} {v}" for k, v in M6["relations"]["gpt-6.2-sol"].items())}。抽查的理由与原始记录相符，例如早期为铂类后进展、后期为一线高 PD-L1；早期为甲状腺髓样癌、后期为分化型甲状腺癌（这也暴露了癌种分类的粒度不足）。</p>
 <p>按严格规则筛出的人群匹配子集只有 {M6["matched_units"]} 个单元；即使按复核后的估计，可比配对也只有几十对、分散在更少的单元上，样本不足以单独重做拆解。含义：本研究的“证实”是“这个药之后在申办方选择的人群里表现如何”，不是“同一人群里信号是否复现”。早期数据对这种结果的预测力天然有限，模型的身份优势里可能包含“知道药后来用在哪类人群”。这不推翻“回顾性数据测不出证据利用”的结论，但改变了它的解释：问题不只是记忆，也在于公开登记几乎不提供同一人群的对照。</p>
