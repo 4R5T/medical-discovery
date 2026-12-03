@@ -153,7 +153,8 @@ T(s, `在已知机制的基础上再给早期数据，误差变化 ${sgn(Math.mi
 T(s, "身份隐藏时", { x: 8.7, y: 3.65, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
 T(s, "只给数据的模型与贝叶斯收缩一样准。扰动实验里它对样本量的反应与贝叶斯方向一致（相关 0.62–0.72）：会用证据，只是在这里证据没增加信息。", { x: 8.7, y: 4.05, w: 4, h: 1.4, fontSize: 13, color: C.text1, valign: "top" });
 T(s, "无法区分", { x: 8.7, y: 5.5, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
-T(s, "“机制知识”还是“记得答案”：回顾性数据里分不开，只有前瞻预测能分开。", { x: 8.7, y: 5.9, w: 4, h: 0.8, fontSize: 13, color: C.text1, valign: "top" });
+const TS = X.temporal_split;
+T(s, `“机制知识”还是“记得答案”，回顾性数据分不开。时间切分提示记忆占一部分：结果 2023 年后才公布的 ${TS.cells["recent=True"].units} 个单元上，召回下降、身份优势缩小。定论要靠前瞻预测。`, { x: 8.7, y: 5.9, w: 4, h: 1.0, fontSize: 13, color: C.text1, valign: "top" });
 s.addNotes("这是全场最重要的一页：信息来源拆解。用药名或机制时误差约 10 个百分点，只给数据约 12.6；把数据叠加上去没有改进，显式贝叶斯混合的最优权重也是忽略数据。");
 
 // ---------- 5. Conclusion

@@ -188,5 +188,101 @@
       "n": 7
     },
     "constant_baseline_mae": 0.1677
+  },
+  "temporal_split": {
+    "recall_by_period": {
+      "gpt-5.6-sol|recent=False": 0.731,
+      "gpt-5.6-sol|recent=True": 0.526,
+      "gpt-6-luna|recent=False": 0.308,
+      "gpt-6-luna|recent=True": 0.211,
+      "gpt-6.1-terra|recent=False": 0.654,
+      "gpt-6.1-terra|recent=True": 0.211,
+      "gpt-6.2-sol|recent=False": 0.75,
+      "gpt-6.2-sol|recent=True": 0.421
+    },
+    "cells": {
+      "recent=False": {
+        "units": 52,
+        "drugs": 28,
+        "mae_bayes": 0.1229,
+        "gpt-6-luna": {
+          "mech_nodata": 0.101,
+          "masked": 0.1061,
+          "blind_data": 0.1202,
+          "name_nodata": 0.0926,
+          "named": 0.0935,
+          "add_data_change": [
+            0.0051,
+            -0.0163,
+            0.0251
+          ]
+        },
+        "gpt-6.1-terra": {
+          "mech_nodata": 0.0971,
+          "masked": 0.1028,
+          "blind_data": 0.1301,
+          "name_nodata": 0.088,
+          "named": 0.0973,
+          "add_data_change": [
+            0.0057,
+            -0.0116,
+            0.0183
+          ]
+        },
+        "gpt-6.2-sol": {
+          "mech_nodata": 0.0897,
+          "masked": 0.102,
+          "blind_data": 0.1213,
+          "name_nodata": 0.0833,
+          "named": 0.0932,
+          "add_data_change": [
+            0.0123,
+            -0.0074,
+            0.0296
+          ]
+        }
+      },
+      "recent=True": {
+        "units": 19,
+        "drugs": 16,
+        "mae_bayes": 0.1336,
+        "gpt-6-luna": {
+          "mech_nodata": 0.1323,
+          "masked": 0.1282,
+          "blind_data": 0.1383,
+          "name_nodata": 0.1451,
+          "named": 0.125,
+          "add_data_change": [
+            -0.0041,
+            -0.0362,
+            0.0288
+          ]
+        },
+        "gpt-6.1-terra": {
+          "mech_nodata": 0.0958,
+          "masked": 0.1217,
+          "blind_data": 0.1394,
+          "name_nodata": 0.1123,
+          "named": 0.1229,
+          "add_data_change": [
+            0.0259,
+            0.0052,
+            0.0436
+          ]
+        },
+        "gpt-6.2-sol": {
+          "mech_nodata": 0.1215,
+          "masked": 0.1225,
+          "blind_data": 0.1376,
+          "name_nodata": 0.1176,
+          "named": 0.1136,
+          "add_data_change": [
+            0.0009,
+            -0.0139,
+            0.0151
+          ]
+        }
+      }
+    }
   }
 }

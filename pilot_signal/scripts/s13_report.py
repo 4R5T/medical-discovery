@@ -135,6 +135,18 @@ def m1_tables():
     return a, b
 
 
+def temporal_table():
+    T = X["temporal_split"]
+    rows = []
+    for rec, lab in (("False", "较早（结果 2023 年前公布）"), ("True", "近期（2023 年及以后）")):
+        c = T["cells"][f"recent={rec}"]
+        for m in MODELS:
+            e = c[m]
+            rows.append(f"<tr><td>{lab}</td><td>{m}</td><td class=n>{T['recall_by_period'][f'{m}|recent={rec}']:.0%}</td><td class=n>{pp(e['mech_nodata'])}</td>"
+                        f"<td class=n>{pp(e['name_nodata'])}</td><td class=n>{pp(e['blind_data'])}</td><td class=n>{pp(c['mae_bayes'])}</td><td class=n>{ci3(e['add_data_change'])}</td></tr>")
+    return rows, T
+
+
 def s8_table():
     keys = [("bayes_p20_ge_0.5", "贝叶斯 P(≥20%) ≥0.5"), ("raw_ge_20pct", "早期原始值 ≥20%")] + [(f"{m}|masked", f"{m}（隐藏药名）") for m in MODELS]
     rows = [f"<tr><td>申办方实际</td><td class=n>100%</td><td class=n>{S8['sponsor_baseline']['precision_confirmed_among_pursued']:.0%}</td><td class=n>100%</td><td class=n>0</td><td class=n>0</td></tr>"]
@@ -267,7 +279,12 @@ def main() -> None:
 <div class="scroll"><table><thead><tr><th>模型</th><th class=n>样本量变化时 P(≥20%) 变化</th><th class=n>与贝叶斯相关</th><th class=n>方向一致</th><th class=n>打乱顺序噪声</th><th class=n>对调后翻转</th><th class=n>跟随幅度</th><th class=n>小样本过度自信</th></tr></thead><tbody>{m3_table()}</tbody></table></div>
 <p>模型对样本量的反应方向对、幅度略小于贝叶斯，没有被小样本骗。所以 3.4 的“数据无增益”不能归因于模型不会处理证据。</p>
 
-<h3>3.6 前瞻预测登记（M5）</h3>
+<h3>3.6 时间切分：记忆变弱时会怎样</h3>
+<p>按后期单药结果首次在 CT.gov 公布的时间把 {a1['n_units']} 个单元分成较早（{X['temporal_split']['cells']['recent=False']['units']} 个）和近期（2023 年及以后，{X['temporal_split']['cells']['recent=True']['units']} 个）。近期单元离模型训练截止更近，模型更可能没见过。</p>
+<div class="scroll"><table><thead><tr><th>时期</th><th>模型</th><th class=n>M1-B 召回</th><th class=n>只机制</th><th class=n>只药名</th><th class=n>只数据</th><th class=n>贝叶斯</th><th class=n>加数据的误差变化</th></tr></thead><tbody>{''.join(temporal_table()[0])}</tbody></table></div>
+<p>近期单元上记忆召回明显下降，身份先验相对贝叶斯的优势对 Luna 和 Sol 基本消失，Terra 仍保留；加入早期数据在两个时期都没有稳定的增益。方向上支持“回顾性优势里有一部分是记忆”，但近期只有 {X['temporal_split']['cells']['recent=True']['units']} 个单元、{X['temporal_split']['cells']['recent=True']['drugs']} 个药，置信区间很宽，只能当作提示，最终要靠 3.7 的前瞻登记判定。</p>
+
+<h3>3.7 前瞻预测登记（M5）</h3>
 <p>{len(P5)} 对“早期单元 → 尚未在 CT.gov 公布结果的同药同癌种单药后续试验”（{P5.later_nct.nunique()} 项试验，{P5.drug.nunique()} 个药；{(yrs.isin(['2027', '2028'])).mean():.0%} 预计 2027–2028 年完成）。每对记录了贝叶斯预测和 3 个模型 × 隐藏/显示药名的预测（<code>report/m5_predictions.tsv</code>）。git 提交时间就是预测时间戳。结果公布后，这是唯一能区分“机制知识”和“记得答案”的检验：如果身份先验在没人知道答案的试验上依然胜过贝叶斯，它就是真正的知识；如果优势消失，回顾性的优势就是记忆。另有 {110} 对试验已完成但未在 CT.gov 公布，结果可能已见于论文，单列为易泄漏层，未做预测。</p>
 </div></section>
 

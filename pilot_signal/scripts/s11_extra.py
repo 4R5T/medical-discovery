@@ -77,13 +77,46 @@ def slope_robustness(D: pd.DataFrame) -> dict:
     }
 
 
+def temporal_split(P: pd.DataFrame, X: pd.DataFrame, D: pd.DataFrame) -> dict:
+    """Split comparable units by when the later monotherapy results were first posted (>=2023 = 'recent')."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).parent))
+    from ctgov import load_records
+    recs = {r["protocolSection"]["identificationModule"]["nctId"]: r for r in load_records(ROOT, "later_records")}
+
+    def first_post(s):
+        ds = []
+        for t in str(s).split(";"):
+            r = recs.get(t.split(":")[0])
+            d = (((r or {}).get("protocolSection", {}).get("statusModule") or {}).get("resultsFirstPostDateStruct") or {}).get("date")
+            if d:
+                ds.append(d)
+        return min(ds) if ds else None
+
+    C = D[D.later_mono_evaluable.fillna(0) >= 10].copy()
+    C["recent"] = pd.to_datetime(C.later_mono_trials.map(first_post), errors="coerce").dt.year >= 2023
+    key = C[["nct_id", "tumor_fine", "recent"]]
+    Pm = P.merge(key, on=["nct_id", "tumor_fine"]).assign(err=lambda d: (d.pred_orr - d.later_orr).abs())
+    Xm = X.merge(key, on=["nct_id", "tumor_fine"])
+    out = {"recall_by_period": {f"{m}|recent={r}": round(float(v), 3) for (m, r), v in Xm.groupby(["model", "recent"]).nct_hit.mean().items()}, "cells": {}}
+    for rec, g in Pm.groupby("recent"):
+        b = g.drop_duplicates(["nct_id", "tumor_fine"])
+        out["cells"][f"recent={rec}"] = {"units": int(len(b)), "drugs": int(b.drug.nunique()), "mae_bayes": round(float((b.shrunk_orr - b.later_orr).abs().mean()), 4)}
+        w = g.pivot_table(index=["nct_id", "tumor_fine", "drug", "model"], columns="variant", values="err").reset_index()
+        for m, ww in w.groupby("model"):
+            out["cells"][f"recent={rec}"][m] = {v: round(float(ww[v].mean()), 4) for v in ("mech_nodata", "masked", "blind_data", "name_nodata", "named")}
+            out["cells"][f"recent={rec}"][m]["add_data_change"] = boot_mean(ww.masked - ww.mech_nodata, ww.drug)
+    return out
+
+
 def main() -> None:
     P = pd.read_csv(ROOT / "report/m4_unit_predictions.tsv", sep="\t")
     X = pd.read_csv(ROOT / "report/m1b_rows.tsv", sep="\t")
     D = pd.read_csv(ROOT / "data/units_analysis.tsv", sep="\t")
     Di = D.set_index("unit_id")
     X["nct_id"] = X.unit_id.map(Di.nct_id); X["tumor_fine"] = X.unit_id.map(Di.tumor_fine)
-    out = {"stratified_by_recall": stratified(P, X, D), "hybrid_llm_prior_plus_bayes": hybrid(P), "a1_slope_robustness": slope_robustness(D)}
+    out = {"stratified_by_recall": stratified(P, X, D), "hybrid_llm_prior_plus_bayes": hybrid(P), "a1_slope_robustness": slope_robustness(D),
+           "temporal_split": temporal_split(P, X, D)}
     (ROOT / "report/s11_extra.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=1)[:3000])
 
