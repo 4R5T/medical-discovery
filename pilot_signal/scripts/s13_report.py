@@ -17,6 +17,7 @@ P5 = pd.read_csv(R / "m5_predictions.tsv", sep="\t")
 M6 = json.load(open(R / "m6_population.json"))
 M7 = json.load(open(R / "m7_population_forecast.json")) if (R / "m7_population_forecast.json").exists() else None
 M8 = json.load(open(R / "m8_recognition.json")) if (R / "m8_recognition.json").exists() else None
+S17 = json.load(open(R / "s17_transport.json")) if (R / "s17_transport.json").exists() else None
 MODELS = ["gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol"]
 
 
@@ -195,6 +196,26 @@ def m8_section() -> str:
 """
 
 
+def transport_section() -> str:
+    if S17 is None:
+        return ""
+    lab = {"earlier_line": "后期换到更早线", "later_line": "后期换到更晚线", "biomarker_enriched": "后期加标志物筛选", "biomarker_broader": "后期放宽标志物",
+           "different_setting": "场景不同（辅助、维持等）", "other": "其他差异", "same": "人群相同"}
+    rows = []
+    for m in MODELS:
+        u = S17["models"][m]["unrecognised"]
+        rows.append(f"<tr><td>{m}</td><td class=n>{u['n']}</td><td class=n>{u['corr_model']:.2f}</td><td class=n>{u['corr_bayes']:.2f}</td><td class=n>{u['corr_diff'][0]:+.2f}（{u['corr_diff'][1]:+.2f}, {u['corr_diff'][2]:+.2f}）</td><td class=n>{u['direction_model']:.0%}</td><td class=n>{u['direction_bayes']:.0%}</td></tr>")
+    br = S17["models"]["gpt-6.1-terra"]["unrecognised_by_relation"]
+    rel_rows = "".join(f"<tr><td>{lab.get(k, k)}</td><td class=n>{v['n']}</td><td class=n>{sg(v['actual_delta'])}</td><td class=n>{sg(v['model_delta'])}</td><td class=n>{sg(v['bayes_delta'])}</td></tr>" for k, v in br.items())
+    return f"""<h3>3.11 模型能不能预判“换了人群，疗效往哪边变”（迁移的种子结果）</h3>
+<p>不新增调用，复用 M8 中“隐藏身份 + 抽象后期人群 + 早期数据”的预测：比较模型预测的变化（预测 − 早期原始值）与实际变化（后期 − 早期原始值）；贝叶斯的变化只是往平均值收缩。只看模型连抽象描述都认不出的配对：</p>
+<div class="scroll"><table><thead><tr><th>模型</th><th class=n>配对</th><th class=n>与实际变化相关：模型</th><th class=n>贝叶斯</th><th class=n>差值（95% CI）</th><th class=n>方向正确（|Δ|≥10）：模型</th><th class=n>贝叶斯</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<p>按 M6 的人群关系分组（gpt-6.1-terra，认不出的配对；单位百分点）：</p>
+<div class="scroll"><table><thead><tr><th>人群变化</th><th class=n>配对</th><th class=n>实际变化</th><th class=n>模型预测变化</th><th class=n>贝叶斯变化</th></tr></thead><tbody>{rel_rows}</tbody></table></div>
+<p>模型抓住了方向（换到更早线时上调，换到更晚线时下调），但幅度只有实际的四分之一到三分之一；对“标志物筛选”这类变化几乎没有判断力。这是一个具体、可检验的缺陷，也正是下一阶段值得研究的能力。样本小、关系标签来自模型、“认不出”来自自报，所以这里只是种子结果。</p>
+"""
+
+
 def s8_table():
     keys = [("bayes_p20_ge_0.5", "贝叶斯 P(≥20%) ≥0.5"), ("raw_ge_20pct", "早期原始值 ≥20%")] + [(f"{m}|masked", f"{m}（隐藏药名）") for m in MODELS]
     rows = [f"<tr><td>申办方实际</td><td class=n>100%</td><td class=n>{S8['sponsor_baseline']['precision_confirmed_among_pursued']:.0%}</td><td class=n>100%</td><td class=n>0</td><td class=n>0</td></tr>"]
@@ -337,13 +358,13 @@ def main() -> None:
 <h3>3.8 后续试验和早期队列是同一群人吗（M6）</h3>
 <p>两个模型（{" 与 ".join(["gpt-6.2-sol", "gpt-6.1-terra"])}）各自阅读早期队列与每项后期单药试验的标题、条件、单药臂和入组标准（药名遮蔽），判断人群是否可直接比较缓解率。{M6["pairs"]} 对中两者一致判“可比”的只有 {M6["pairs_comparable_both"]} 对（“可比”判断一致率 {M6["classifier_agreement"]:.0%}）。独立 agent 对照原始记录复核了 20 对：与分类结果一致 {M6["spotcheck"]["agree_with_both_rule"]}/20，分歧全部是分类器过严（都判不可比的配对中 {M6["spotcheck"]["both_false_comparable"]} 实际可比，至少一方判可比的 {M6["spotcheck"]["either_true_comparable"]} 都可比）。按分层外推，可比配对约占 {M6["spotcheck"]["est_comparable_share"]:.0%}（{M6["spotcheck"]["est_comparable_share_ci"][0]:.0%}–{M6["spotcheck"]["est_comparable_share_ci"][1]:.0%}）。gpt-6.2-sol 给出的关系：{"，".join(f"{k} {v}" for k, v in M6["relations"]["gpt-6.2-sol"].items())}。抽查的理由与原始记录相符，例如早期为铂类后进展、后期为一线高 PD-L1；早期为甲状腺髓样癌、后期为分化型甲状腺癌（这也暴露了癌种分类的粒度不足）。</p>
 <p>按严格规则筛出的人群匹配子集只有 {M6["matched_units"]} 个单元；即使按复核后的估计，可比配对也只有几十对、分散在更少的单元上，样本不足以单独重做拆解。含义：本研究的“证实”是“这个药之后在申办方选择的人群里表现如何”，不是“同一人群里信号是否复现”。早期数据对这种结果的预测力天然有限，模型的身份优势里可能包含“知道药后来用在哪类人群”。这不推翻“回顾性数据测不出证据利用”的结论，但改变了它的解释：问题不只是记忆，也在于公开登记几乎不提供同一人群的对照。</p>
-{m7_section()}{m8_section()}
+{m7_section()}{m8_section()}{transport_section()}
 </div></section>
 
 <section class="band" style="background:var(--soft)"><div class="wrap">
 <h2>4. 这些结果意味着什么</h2>
-<div class="box"><p><b>研究价值判断。</b>作为“AI 做医学发现”的评估，公开历史试验数据走不通：模型已经知道大部分答案，早期证据带不来可测的增益。作为一项方法学结果，“身份 × 证据”拆解加记忆探针加前瞻登记，是一个清楚、可复用的诊断，适合写成 AI 评估方向的短文或 workshop 论文（新意中等）；对医学期刊而言，回归均值和申办方行为的发现偏已知，价值有限。</p></div>
-<div class="box"><p><b>值得带到下一阶段的问题。</b>这批数据里真正有科学含量的能力，是“跨人群迁移”：给定一个药在早期队列里的结果，预测它在另一类人群（换了线数、标志物或场景）里会怎样。模型在认不出试验时仍能做到比贝叶斯好，证据也开始有贡献。这正好可以用院内数据检验：在模型没见过的本院亚人群上，比较 LLM agent 与统计迁移方法（如按协变量重加权）的预测。</p></div>
+<div class="box"><p><b>研究价值判断。</b>作为“AI 做医学发现”的评估，公开历史试验数据走不通：模型能认出大部分药和试验，早期证据的作用被记忆掩盖，只在认不出的少数配对上显现。作为一项方法学结果，“身份 × 证据”拆解加记忆探针加前瞻登记，是一个清楚、可复用的诊断，适合写成 AI 评估方向的短文或 workshop 论文（新意中等）；对医学期刊而言，回归均值和申办方行为的发现偏已知，价值有限。</p></div>
+<div class="box"><p><b>值得带到下一阶段的问题。</b>这批数据里真正有科学含量的能力，是“跨人群迁移”：给定一个药在早期队列里的结果，预测它在另一类人群（换了线数、标志物或场景）里会怎样。模型在认不出试验时仍能做到比贝叶斯好，证据也开始有贡献；它能判断变化方向（变化 ≥10 个百分点的配对中 77–78% 方向正确，贝叶斯 60–66%），但幅度只给到实际的四分之一到三分之一（3.11）。这正好可以用院内数据检验：在模型没见过的本院亚人群上，比较 LLM agent 与统计迁移方法（如按协变量重加权）的预测。</p></div>
 <h3>对原有设想的直接意见</h3>
 <ol>
 <li><b>“预测下一项试验招谁”不应作为主评估。</b>它预测的是申办方决定，且同样受记忆污染。</li>

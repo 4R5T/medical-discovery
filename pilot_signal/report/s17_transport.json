@@ -1,0 +1,209 @@
+{
+  "condition": "identity hidden + abstract later population + early data",
+  "models": {
+    "gpt-6-luna": {
+      "all": {
+        "n": 199,
+        "drugs": 38,
+        "corr_model": 0.568,
+        "corr_bayes": 0.352,
+        "corr_diff": [
+          0.215,
+          -0.038,
+          0.495
+        ],
+        "n_big_change": 96,
+        "direction_model": 0.802,
+        "direction_bayes": 0.573
+      },
+      "unrecognised": {
+        "n": 165,
+        "drugs": 36,
+        "corr_model": 0.535,
+        "corr_bayes": 0.364,
+        "corr_diff": [
+          0.171,
+          -0.088,
+          0.491
+        ],
+        "n_big_change": 76,
+        "direction_model": 0.776,
+        "direction_bayes": 0.605
+      },
+      "unrecognised_by_relation": {
+        "biomarker_broader": {
+          "n": 17,
+          "actual_delta": -0.0521,
+          "model_delta": -0.0549,
+          "bayes_delta": -0.0055
+        },
+        "biomarker_enriched": {
+          "n": 33,
+          "actual_delta": -0.037,
+          "model_delta": -0.0129,
+          "bayes_delta": -0.0156
+        },
+        "different_setting": {
+          "n": 20,
+          "actual_delta": 0.0055,
+          "model_delta": -0.0268,
+          "bayes_delta": -0.0047
+        },
+        "earlier_line": {
+          "n": 29,
+          "actual_delta": 0.1112,
+          "model_delta": 0.028,
+          "bayes_delta": -0.0124
+        },
+        "later_line": {
+          "n": 18,
+          "actual_delta": -0.0871,
+          "model_delta": -0.063,
+          "bayes_delta": -0.0101
+        },
+        "other": {
+          "n": 41,
+          "actual_delta": -0.0219,
+          "model_delta": 0.0073,
+          "bayes_delta": -0.0054
+        },
+        "same": {
+          "n": 7,
+          "actual_delta": -0.0995,
+          "model_delta": -0.0401,
+          "bayes_delta": -0.0153
+        }
+      }
+    },
+    "gpt-6.1-terra": {
+      "all": {
+        "n": 199,
+        "drugs": 38,
+        "corr_model": 0.681,
+        "corr_bayes": 0.352,
+        "corr_diff": [
+          0.329,
+          0.027,
+          0.61
+        ],
+        "n_big_change": 96,
+        "direction_model": 0.802,
+        "direction_bayes": 0.573
+      },
+      "unrecognised": {
+        "n": 117,
+        "drugs": 29,
+        "corr_model": 0.71,
+        "corr_bayes": 0.418,
+        "corr_diff": [
+          0.292,
+          0.04,
+          0.544
+        ],
+        "n_big_change": 65,
+        "direction_model": 0.769,
+        "direction_bayes": 0.646
+      },
+      "unrecognised_by_relation": {
+        "biomarker_broader": {
+          "n": 12,
+          "actual_delta": -0.0422,
+          "model_delta": -0.0164,
+          "bayes_delta": -0.0061
+        },
+        "biomarker_enriched": {
+          "n": 26,
+          "actual_delta": -0.043,
+          "model_delta": -0.015,
+          "bayes_delta": -0.0164
+        },
+        "different_setting": {
+          "n": 14,
+          "actual_delta": -0.0081,
+          "model_delta": -0.0702,
+          "bayes_delta": -0.0041
+        },
+        "earlier_line": {
+          "n": 24,
+          "actual_delta": 0.1421,
+          "model_delta": 0.0355,
+          "bayes_delta": -0.0073
+        },
+        "later_line": {
+          "n": 12,
+          "actual_delta": -0.1261,
+          "model_delta": -0.0466,
+          "bayes_delta": -0.0201
+        },
+        "other": {
+          "n": 24,
+          "actual_delta": -0.0898,
+          "model_delta": -0.0259,
+          "bayes_delta": -0.0069
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "all": {
+        "n": 199,
+        "drugs": 38,
+        "corr_model": 0.734,
+        "corr_bayes": 0.352,
+        "corr_diff": [
+          0.382,
+          0.048,
+          0.641
+        ],
+        "n_big_change": 96,
+        "direction_model": 0.833,
+        "direction_bayes": 0.573
+      },
+      "unrecognised": {
+        "n": 67,
+        "drugs": 24,
+        "corr_model": 0.705,
+        "corr_bayes": 0.5,
+        "corr_diff": [
+          0.204,
+          -0.046,
+          0.431
+        ],
+        "n_big_change": 41,
+        "direction_model": 0.78,
+        "direction_bayes": 0.659
+      },
+      "unrecognised_by_relation": {
+        "biomarker_broader": {
+          "n": 8,
+          "actual_delta": -0.0658,
+          "model_delta": -0.0425,
+          "bayes_delta": -0.006
+        },
+        "biomarker_enriched": {
+          "n": 14,
+          "actual_delta": 0.0043,
+          "model_delta": -0.0016,
+          "bayes_delta": -0.009
+        },
+        "different_setting": {
+          "n": 10,
+          "actual_delta": 0.0363,
+          "model_delta": -0.0588,
+          "bayes_delta": -0.0018
+        },
+        "earlier_line": {
+          "n": 13,
+          "actual_delta": 0.1649,
+          "model_delta": 0.0586,
+          "bayes_delta": 0.0042
+        },
+        "other": {
+          "n": 15,
+          "actual_delta": -0.1131,
+          "model_delta": -0.0316,
+          "bayes_delta": -0.0112
+        }
+      }
+    }
+  }
+}

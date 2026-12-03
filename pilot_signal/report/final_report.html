@@ -125,13 +125,19 @@ code{font-size:13.5px;overflow-wrap:anywhere}
 <p>在模型连抽象描述都认不出的配对上（“认不出”由模型自报，可能低估部分记忆）：</p>
 <div class="scroll"><table><thead><tr><th>模型</th><th class=n>配对</th><th class=n>贝叶斯</th><th class=n>抽象人群</th><th class=n>抽象人群 + 早期数据</th><th class=n>加数据的增益</th><th class=n>“人群 + 数据” 比贝叶斯</th></tr></thead><tbody><tr><td>gpt-6-luna</td><td class=n>165（36 药）</td><td class=n>12.9</td><td class=n>14.6</td><td class=n>11.3</td><td class=n>+3.3（+1.5, +5.9）</td><td class=n>+1.6（-0.1, +5.1）</td></tr><tr><td>gpt-6.1-terra</td><td class=n>117（29 药）</td><td class=n>15.2</td><td class=n>12.9</td><td class=n>11.6</td><td class=n>+1.3（-0.5, +3.0）</td><td class=n>+3.6（+1.0, +5.5）</td></tr><tr><td>gpt-6.2-sol</td><td class=n>67（24 药）</td><td class=n>16.0</td><td class=n>12.3</td><td class=n>11.3</td><td class=n>+1.1（-2.6, +2.6）</td><td class=n>+4.7（+2.3, +6.6）</td></tr></tbody></table></div>
 <p><b>解读。</b>三点。第一，M7 的大部分“人群增益”是识别：全文比抽象多降 1.8–3.7 个百分点，而全文的识别率最高。第二，去掉可识别文本、且模型认不出时，较强的两个模型仅凭抽象人群就比贝叶斯准 2–4 个百分点，说明它们确实能推理“换成什么人群、疗效会怎样变”。第三，早期证据并非没用，而是被记忆掩盖：能认出时加数据几乎无增益，认不出时增益为正（Luna 显著，另两个区间含 0），“人群 + 数据”比贝叶斯准 1.6–4.7 个百分点。这是本研究里第一次看到证据对模型有正向贡献，而它恰好出现在记忆缺席的地方。</p>
+<h3>3.11 模型能不能预判“换了人群，疗效往哪边变”（迁移的种子结果）</h3>
+<p>不新增调用，复用 M8 中“隐藏身份 + 抽象后期人群 + 早期数据”的预测：比较模型预测的变化（预测 − 早期原始值）与实际变化（后期 − 早期原始值）；贝叶斯的变化只是往平均值收缩。只看模型连抽象描述都认不出的配对：</p>
+<div class="scroll"><table><thead><tr><th>模型</th><th class=n>配对</th><th class=n>与实际变化相关：模型</th><th class=n>贝叶斯</th><th class=n>差值（95% CI）</th><th class=n>方向正确（|Δ|≥10）：模型</th><th class=n>贝叶斯</th></tr></thead><tbody><tr><td>gpt-6-luna</td><td class=n>165</td><td class=n>0.54</td><td class=n>0.36</td><td class=n>+0.17（-0.09, +0.49）</td><td class=n>78%</td><td class=n>60%</td></tr><tr><td>gpt-6.1-terra</td><td class=n>117</td><td class=n>0.71</td><td class=n>0.42</td><td class=n>+0.29（+0.04, +0.54）</td><td class=n>77%</td><td class=n>65%</td></tr><tr><td>gpt-6.2-sol</td><td class=n>67</td><td class=n>0.70</td><td class=n>0.50</td><td class=n>+0.20（-0.05, +0.43）</td><td class=n>78%</td><td class=n>66%</td></tr></tbody></table></div>
+<p>按 M6 的人群关系分组（gpt-6.1-terra，认不出的配对；单位百分点）：</p>
+<div class="scroll"><table><thead><tr><th>人群变化</th><th class=n>配对</th><th class=n>实际变化</th><th class=n>模型预测变化</th><th class=n>贝叶斯变化</th></tr></thead><tbody><tr><td>后期放宽标志物</td><td class=n>12</td><td class=n>-4.2</td><td class=n>-1.6</td><td class=n>-0.6</td></tr><tr><td>后期加标志物筛选</td><td class=n>26</td><td class=n>-4.3</td><td class=n>-1.5</td><td class=n>-1.6</td></tr><tr><td>场景不同（辅助、维持等）</td><td class=n>14</td><td class=n>-0.8</td><td class=n>-7.0</td><td class=n>-0.4</td></tr><tr><td>后期换到更早线</td><td class=n>24</td><td class=n>+14.2</td><td class=n>+3.5</td><td class=n>-0.7</td></tr><tr><td>后期换到更晚线</td><td class=n>12</td><td class=n>-12.6</td><td class=n>-4.7</td><td class=n>-2.0</td></tr><tr><td>其他差异</td><td class=n>24</td><td class=n>-9.0</td><td class=n>-2.6</td><td class=n>-0.7</td></tr></tbody></table></div>
+<p>模型抓住了方向（换到更早线时上调，换到更晚线时下调），但幅度只有实际的四分之一到三分之一；对“标志物筛选”这类变化几乎没有判断力。这是一个具体、可检验的缺陷，也正是下一阶段值得研究的能力。样本小、关系标签来自模型、“认不出”来自自报，所以这里只是种子结果。</p>
 
 </div></section>
 
 <section class="band" style="background:var(--soft)"><div class="wrap">
 <h2>4. 这些结果意味着什么</h2>
-<div class="box"><p><b>研究价值判断。</b>作为“AI 做医学发现”的评估，公开历史试验数据走不通：模型已经知道大部分答案，早期证据带不来可测的增益。作为一项方法学结果，“身份 × 证据”拆解加记忆探针加前瞻登记，是一个清楚、可复用的诊断，适合写成 AI 评估方向的短文或 workshop 论文（新意中等）；对医学期刊而言，回归均值和申办方行为的发现偏已知，价值有限。</p></div>
-<div class="box"><p><b>值得带到下一阶段的问题。</b>这批数据里真正有科学含量的能力，是“跨人群迁移”：给定一个药在早期队列里的结果，预测它在另一类人群（换了线数、标志物或场景）里会怎样。模型在认不出试验时仍能做到比贝叶斯好，证据也开始有贡献。这正好可以用院内数据检验：在模型没见过的本院亚人群上，比较 LLM agent 与统计迁移方法（如按协变量重加权）的预测。</p></div>
+<div class="box"><p><b>研究价值判断。</b>作为“AI 做医学发现”的评估，公开历史试验数据走不通：模型能认出大部分药和试验，早期证据的作用被记忆掩盖，只在认不出的少数配对上显现。作为一项方法学结果，“身份 × 证据”拆解加记忆探针加前瞻登记，是一个清楚、可复用的诊断，适合写成 AI 评估方向的短文或 workshop 论文（新意中等）；对医学期刊而言，回归均值和申办方行为的发现偏已知，价值有限。</p></div>
+<div class="box"><p><b>值得带到下一阶段的问题。</b>这批数据里真正有科学含量的能力，是“跨人群迁移”：给定一个药在早期队列里的结果，预测它在另一类人群（换了线数、标志物或场景）里会怎样。模型在认不出试验时仍能做到比贝叶斯好，证据也开始有贡献；它能判断变化方向（变化 ≥10 个百分点的配对中 77–78% 方向正确，贝叶斯 60–66%），但幅度只给到实际的四分之一到三分之一（3.11）。这正好可以用院内数据检验：在模型没见过的本院亚人群上，比较 LLM agent 与统计迁移方法（如按协变量重加权）的预测。</p></div>
 <h3>对原有设想的直接意见</h3>
 <ol>
 <li><b>“预测下一项试验招谁”不应作为主评估。</b>它预测的是申办方决定，且同样受记忆污染。</li>

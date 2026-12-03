@@ -54,6 +54,7 @@ score() {
   $PY scripts/s14_population.py score > /dev/null
   [ -f runs/m7/results.jsonl ] && $PY scripts/s15_population_forecast.py score > /dev/null
   [ -f runs/m8f/results.jsonl ] && $PY scripts/s16_m8.py score > /dev/null
+  [ -f runs/m8f/results.jsonl ] && $PY scripts/s17_transport.py > /dev/null
   $PY scripts/s13_report.py
 }
 case "$stage" in
