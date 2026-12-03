@@ -1,0 +1,403 @@
+{
+  "n_rows": 1194,
+  "agreement": {
+    "gpt-6-luna": {
+      "blind_data_abspop": {
+        "pearson_r": 0.808,
+        "mean_abs_diff_pp": 6.79,
+        "mae_1": 0.1087,
+        "mae_2": 0.1185,
+        "mae_avg": 0.1097
+      },
+      "blind_nodata_abspop": {
+        "pearson_r": 0.645,
+        "mean_abs_diff_pp": 9.09,
+        "mae_1": 0.1431,
+        "mae_2": 0.133,
+        "mae_avg": 0.1301
+      }
+    },
+    "gpt-6.1-terra": {
+      "blind_data_abspop": {
+        "pearson_r": 0.98,
+        "mean_abs_diff_pp": 2.12,
+        "mae_1": 0.094,
+        "mae_2": 0.0938,
+        "mae_avg": 0.0937
+      },
+      "blind_nodata_abspop": {
+        "pearson_r": 0.935,
+        "mean_abs_diff_pp": 3.04,
+        "mae_1": 0.1084,
+        "mae_2": 0.1085,
+        "mae_avg": 0.1062
+      }
+    },
+    "gpt-6.2-sol": {
+      "blind_data_abspop": {
+        "pearson_r": 0.987,
+        "mean_abs_diff_pp": 1.41,
+        "mae_1": 0.081,
+        "mae_2": 0.0809,
+        "mae_avg": 0.0808
+      },
+      "blind_nodata_abspop": {
+        "pearson_r": 0.985,
+        "mean_abs_diff_pp": 1.94,
+        "mae_1": 0.086,
+        "mae_2": 0.0816,
+        "mae_avg": 0.0833
+      }
+    }
+  },
+  "results": {
+    "gpt-6-luna": {
+      "pred_1": {
+        "all": {
+          "llm_vs_bayes": [
+            0.0226,
+            0.0021,
+            0.0495
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.0177,
+            -0.0107,
+            0.0505
+          ],
+          "data_gain_given_abspop": [
+            0.0344,
+            0.0186,
+            0.0688
+          ],
+          "n": 199
+        },
+        "double_negative": {
+          "llm_vs_bayes": [
+            0.0355,
+            -0.0088,
+            0.0828
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.0267,
+            -0.0158,
+            0.0789
+          ],
+          "data_gain_given_abspop": [
+            0.047,
+            0.0174,
+            0.0934
+          ],
+          "n": 59
+        }
+      },
+      "pred_2": {
+        "all": {
+          "llm_vs_bayes": [
+            0.0127,
+            -0.0082,
+            0.0256
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            -0.0029,
+            -0.0249,
+            0.0171
+          ],
+          "data_gain_given_abspop": [
+            0.0144,
+            -0.0064,
+            0.0523
+          ],
+          "n": 199
+        },
+        "double_negative": {
+          "llm_vs_bayes": [
+            0.0189,
+            -0.0076,
+            0.049
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            -0.0012,
+            -0.0381,
+            0.0258
+          ],
+          "data_gain_given_abspop": [
+            0.0644,
+            0.0293,
+            0.1185
+          ],
+          "n": 59
+        }
+      },
+      "pred_avg": {
+        "all": {
+          "llm_vs_bayes": [
+            0.0215,
+            0.005,
+            0.0398
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.0111,
+            -0.0074,
+            0.0307
+          ],
+          "data_gain_given_abspop": [
+            0.0204,
+            0.0061,
+            0.0535
+          ],
+          "n": 199
+        },
+        "double_negative": {
+          "llm_vs_bayes": [
+            0.0299,
+            -0.0044,
+            0.0671
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.0136,
+            -0.0155,
+            0.0436
+          ],
+          "data_gain_given_abspop": [
+            0.0505,
+            0.0237,
+            0.0927
+          ],
+          "n": 59
+        }
+      }
+    },
+    "gpt-6.1-terra": {
+      "pred_1": {
+        "all": {
+          "llm_vs_bayes": [
+            0.0372,
+            0.0154,
+            0.0576
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.028,
+            0.0084,
+            0.0493
+          ],
+          "data_gain_given_abspop": [
+            0.0144,
+            -0.0039,
+            0.0362
+          ],
+          "n": 199
+        },
+        "double_negative": {
+          "llm_vs_bayes": [
+            0.0414,
+            0.0075,
+            0.0579
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.0185,
+            -0.0033,
+            0.0408
+          ],
+          "data_gain_given_abspop": [
+            0.0084,
+            -0.0069,
+            0.0307
+          ],
+          "n": 96
+        }
+      },
+      "pred_2": {
+        "all": {
+          "llm_vs_bayes": [
+            0.0374,
+            0.0192,
+            0.0591
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.0275,
+            0.0099,
+            0.0466
+          ],
+          "data_gain_given_abspop": [
+            0.0147,
+            -0.001,
+            0.0389
+          ],
+          "n": 199
+        },
+        "double_negative": {
+          "llm_vs_bayes": [
+            0.0468,
+            0.0123,
+            0.0682
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.0241,
+            0.0036,
+            0.0453
+          ],
+          "data_gain_given_abspop": [
+            0.0147,
+            -0.0057,
+            0.0506
+          ],
+          "n": 96
+        }
+      },
+      "pred_avg": {
+        "all": {
+          "llm_vs_bayes": [
+            0.0375,
+            0.0174,
+            0.0565
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.0278,
+            0.0094,
+            0.048
+          ],
+          "data_gain_given_abspop": [
+            0.0125,
+            -0.0048,
+            0.033
+          ],
+          "n": 199
+        },
+        "double_negative": {
+          "llm_vs_bayes": [
+            0.0445,
+            0.0133,
+            0.0657
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.0216,
+            0.0013,
+            0.0435
+          ],
+          "data_gain_given_abspop": [
+            0.0087,
+            -0.0128,
+            0.0344
+          ],
+          "n": 96
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "pred_1": {
+        "all": {
+          "llm_vs_bayes": [
+            0.0503,
+            0.027,
+            0.0778
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.0409,
+            0.0195,
+            0.0649
+          ],
+          "data_gain_given_abspop": [
+            0.005,
+            -0.0084,
+            0.0105
+          ],
+          "n": 199
+        },
+        "double_negative": {
+          "llm_vs_bayes": [
+            0.0238,
+            0.0013,
+            0.0373
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.0169,
+            -0.0042,
+            0.0437
+          ],
+          "data_gain_given_abspop": [
+            -0.0054,
+            -0.0301,
+            0.0091
+          ],
+          "n": 41
+        }
+      },
+      "pred_2": {
+        "all": {
+          "llm_vs_bayes": [
+            0.0503,
+            0.0278,
+            0.0815
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.0405,
+            0.0201,
+            0.0646
+          ],
+          "data_gain_given_abspop": [
+            0.0007,
+            -0.0171,
+            0.0069
+          ],
+          "n": 199
+        },
+        "double_negative": {
+          "llm_vs_bayes": [
+            0.0212,
+            0.003,
+            0.0322
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.0139,
+            -0.0052,
+            0.0357
+          ],
+          "data_gain_given_abspop": [
+            -0.0179,
+            -0.0482,
+            -0.0006
+          ],
+          "n": 41
+        }
+      },
+      "pred_avg": {
+        "all": {
+          "llm_vs_bayes": [
+            0.0504,
+            0.026,
+            0.0807
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.0408,
+            0.0186,
+            0.0657
+          ],
+          "data_gain_given_abspop": [
+            0.0025,
+            -0.0119,
+            0.0082
+          ],
+          "n": 199
+        },
+        "double_negative": {
+          "llm_vs_bayes": [
+            0.0225,
+            0.0002,
+            0.0344
+          ],
+          "llm_vs_bayes_drug_weighted": [
+            0.0154,
+            -0.0052,
+            0.0375
+          ],
+          "data_gain_given_abspop": [
+            -0.0125,
+            -0.0373,
+            0.0022
+          ],
+          "n": 41
+        }
+      }
+    }
+  }
+}

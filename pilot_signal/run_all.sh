@@ -54,6 +54,8 @@ models() {
   $PY scripts/s24_register_feature_baseline.py > /dev/null   # registered prospective feature baseline (deterministic)
   $PY scripts/s22_temporal.py build
   $PY scripts/codex_runner.py --tasks runs/m11_tasks.jsonl --out runs/m11 --workers "$W"
+  $PY scripts/s25_retest.py build
+  $PY scripts/codex_runner.py --tasks runs/m8f2_tasks.jsonl --out runs/m8f2 --workers "$W"
 }
 score() {
   $PY scripts/m1a_score.py
@@ -70,6 +72,7 @@ score() {
   $PY scripts/s19_review_checks.py > /dev/null
   [ -f runs/m11/results.jsonl ] && $PY scripts/s22_temporal.py score > /dev/null
   [ -f runs/m11/results.jsonl ] && $PY scripts/s23_strong_baseline.py > /dev/null
+  [ -f runs/m8f2/results.jsonl ] && $PY scripts/s25_retest.py score > /dev/null
   $PY scripts/s13_report.py
 }
 case "$stage" in

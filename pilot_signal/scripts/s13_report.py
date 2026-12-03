@@ -23,6 +23,16 @@ M10 = json.load(open(R / "m10_leak_summary.json"))
 S22 = json.load(open(R / "s22_temporal.json"))
 S23 = json.load(open(R / "s23_strong_baseline.json"))
 FB = json.load(open(R / "m5_feature_baseline_model.json"))
+S25 = json.load(open(R / "s25_retest.json")) if (R / "s25_retest.json").exists() else None
+RETEST_TEXT = (  # interpretation, written after the retest results were seen
+    "<p><b>结果。</b>Terra 和 Sol 两次预测几乎一样（相关 0.94–0.99，平均差 1.4–3.0 个百分点），关键结论在第 2 次样本中重现。"
+    "在双探针阴性配对上，两者都比贝叶斯准，配对等权两次都排除 0；Terra 的药物等权在第 2 次和两次平均时也排除 0。"
+    "Luna 的两次预测差别很大（相关 0.65–0.81，平均差 6.8–9.1 个百分点）。它在全部配对上相对贝叶斯的优势，第 2 次变小且区间含 0；"
+    "“抽象人群上加数据”的增益在全部配对上也不再显著，只在双探针阴性配对上两次都显著。"
+    "Luna 不给数据时预测更不稳定，所以它的“数据增益”可能有一部分来自数据让预测更稳，而不是推理更好。"
+    "Sol 在双探针阴性配对上加入早期数据反而略差（第 2 次区间排除 0，两次平均含 0）。</p>"
+    "<p>结论：抽象人群条件下的主要结论对 Terra、Sol 稳定。Luna 的单次结果噪声大，涉及 Luna 的结论"
+    "（包括“最弱的模型从早期数据获益”）只能算方向一致、噪声大。其余 M7/M8 条件仍只有一次采样，这是一个局限。</p>")
 N_RESULTS = sum(sum(1 for _ in open(f)) for f in sorted((R.parent / "runs").glob("*/results.jsonl")) if f.parent.name != "smoke")  # smoke test excluded
 _DC = [S23["llm_vs_feature"][m]["doubly_clean"] for m in ("gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol")]
 DC_LF = f'{min(d["llm_better_than_feature"][0] for d in _DC) * 100:.1f}–{max(d["llm_better_than_feature"][0] for d in _DC) * 100:.1f}'
@@ -205,7 +215,7 @@ def m8_section() -> str:
 <div class="scroll"><table><thead><tr><th>模型（{M7['pairs']} 对，隐藏身份、不给数据）</th><th class=n>无人群</th><th class=n>抽象人群</th><th class=n>全文人群</th><th class=n>只给机制</th><th class=n>全文比抽象多降的误差</th></tr></thead><tbody>{cmp_rows}</tbody></table></div>
 <p>在探针连抽象描述都未检出识别的配对上（“未检出”来自模型自报，可能低估部分记忆）：</p>
 <div class="scroll"><table><thead><tr><th>模型</th><th class=n>配对</th><th class=n>贝叶斯</th><th class=n>抽象人群</th><th class=n>抽象人群 + 早期数据</th><th class=n>加数据的增益</th><th class=n>“人群 + 数据” 比贝叶斯</th></tr></thead><tbody>{un_rows}</tbody></table></div>
-<p><b>解读。</b>第一，M7 的大部分“人群增益”与识别有关：全文比抽象多降 1.8–3.7 个百分点，而全文的识别率最高。第二，在探针未检出识别的配对上，较强的两个模型仅凭抽象人群就比贝叶斯准 2–4 个百分点。第三，加早期数据的增益为正但幅度不一（只有 Luna 的区间不含 0）。我最初把这解读为“证据被记忆掩盖”，但 3.12 的直接交互检验没有发现“探针未检出识别时增益更大”，所以这一说法不成立；能说的是，早期数据的边际价值取决于提示里已有的信息，而且较弱的模型更依赖它。</p>
+<p><b>解读。</b>第一，M7 的大部分“人群增益”与识别有关：全文比抽象多降 1.8–3.7 个百分点，而全文的识别率最高。第二，在探针未检出识别的配对上，较强的两个模型仅凭抽象人群就比贝叶斯准 2–4 个百分点。第三，加早期数据的增益为正但幅度不一（只有 Luna 的区间不含 0，且 Luna 重测时噪声大，见 3.15）。我最初把这解读为“证据被记忆掩盖”，但 3.12 的直接交互检验没有发现“探针未检出识别时增益更大”，所以这一说法不成立；能说的是，早期数据的边际价值取决于提示里已有的信息，而且较弱的模型更依赖它。</p>
 """
 
 
@@ -339,10 +349,30 @@ def strong_baseline_section() -> str:
 <div class="scroll"><table><thead><tr><th>配对子集</th>{hdr}</tr></thead><tbody>{rows}</tbody></table></div>
 <p>基线的设定会改变结论。下表是双探针阴性配对上 LLM 相对每种特征模型的误差下降（与上表的 bootstrap 抽样不同，区间略有出入）：</p>
 <div class="scroll"><table><thead><tr><th>模型</th>{''.join(f'<th class=n>{v}</th>' for v in vlab.values())}</tr></thead><tbody>{vrows}</tbody></table></div>
-<p><b>结果。</b>在全部配对上，LLM 同时明显胜过贝叶斯和特征模型，但这包含记忆。在双探针阴性配对上，Terra 和 Sol 仍比贝叶斯准（区间排除 0），Luna 方向相同、区间含 0。相对特征模型，{pos}/{npos} 个点估计为正，幅度约 1–4 个百分点；是否显著取决于基线：对嵌套选择的主基线（以及它多数折选中的“贝叶斯为偏移”），Terra 和 Sol 的区间排除 0，Luna 的下界贴近 0；对固定的“全部特征”和“全部特征 + 粗癌种”，三个模型的区间都含 0。按预注册的药物等权（先药内平均）：相对贝叶斯，三个模型的区间都含 0（下界贴近 0）；相对嵌套特征基线，{DC_LF_SIG_DW}/3 个模型区间排除 0。这些对比之间高度相关，又没有做多重比较校正，所以我的结论是：LLM 可能比同等信息的简单统计模型多出几个百分点，这批数据既不能确定这一点，也不能排除更大的优势（区间上界可达 6–9 个百分点）。在双探针阴性配对上，抽象人群之上再加早期数据的增益为：{gains}，只有最弱的 Luna 稳定获益。</p>
+<p><b>结果。</b>在全部配对上，LLM 同时明显胜过贝叶斯和特征模型，但这包含记忆。在双探针阴性配对上，Terra 和 Sol 仍比贝叶斯准（区间排除 0），Luna 方向相同、区间含 0。相对特征模型，{pos}/{npos} 个点估计为正，幅度约 1–4 个百分点；是否显著取决于基线：对嵌套选择的主基线（以及它多数折选中的“贝叶斯为偏移”），Terra 和 Sol 的区间排除 0，Luna 的下界贴近 0；对固定的“全部特征”和“全部特征 + 粗癌种”，三个模型的区间都含 0。按预注册的药物等权（先药内平均）：相对贝叶斯，三个模型的区间都含 0（下界贴近 0）；相对嵌套特征基线，{DC_LF_SIG_DW}/3 个模型区间排除 0。这些对比之间高度相关，又没有做多重比较校正，所以我的结论是：LLM 可能比同等信息的简单统计模型多出几个百分点，这批数据既不能确定这一点，也不能排除更大的优势（区间上界可达 6–9 个百分点）。在双探针阴性配对上，抽象人群之上再加早期数据的增益为：{gains}，只有最弱的 Luna 获益（重测见 3.15：在双探针阴性配对上重现，但 Luna 的预测本身噪声大）。</p>
 <p><b>结果知识与预测误差的逐对关联。</b>同一对配对，三个模型里有的在 M11 里报对了后期结果（误差 ≤5 个百分点），有的没有。我用配对和模型双向固定效应估计这个差别与误差下降的关联（按药 bootstrap）。面板是完整的（每对 3 个模型 × 每个条件都有预测）；显式虚拟变量回归给出相同的系数（两种算法均为 {pp(fc['gamma_blind_data_abspop_explicit_dummy_ols'])}）；提供识别信息、即模型之间知识状态不同的配对有 {fc['informative_pairs']} 对、{fc['informative_drugs']} 个药。</p>
 <div class="scroll"><table><thead><tr><th>条件</th><th class=n>报对结果的模型多准的百分点</th></tr></thead><tbody>{frows}</tbody></table></div>
 <p>给了人群全文的条件，报对结果都与同一对上更低的误差相关，约 4–5 个百分点；“隐藏身份 + 抽象人群 + 数据”也是（区间排除 0）。只给机制、或只给抽象人群不加数据时检测不到。有无早期数据两个系数的差为 {ci3(fc['abspop_gamma_with_minus_without_data'])}，区间含 0，所以不能说加入早期数据才让记忆起作用。这是关联，不是因果：某个模型本来就更熟悉某类试验时，它既更容易报对，也更容易预测准。但它说明两件事：对具体结果的记忆主要在给出后期人群描述时起作用；只按 M8 探针过滤不充分。</p>
+"""
+
+
+def retest_section() -> str:
+    if S25 is None:
+        return ""
+    T = S25
+    lab = {"blind_data_abspop": "抽象人群 + 数据", "blind_nodata_abspop": "抽象人群"}
+    arows = "".join(f"<tr><td>{m}</td>" + "".join(f"<td class=n>{T['agreement'][m][c]['pearson_r']:.2f}</td><td class=n>{T['agreement'][m][c]['mean_abs_diff_pp']:.1f}</td>" for c in lab) + "</tr>" for m in MODELS)
+    ahdr = "".join(f"<th class=n>{v}：r</th><th class=n>平均差（pp）</th>" for v in lab.values())
+    rows = ""
+    for sub, sl in (("all", "全部配对"), ("double_negative", "双探针阴性")):
+        for k, kl in (("llm_vs_bayes", "比贝叶斯（配对等权）"), ("llm_vs_bayes_drug_weighted", "比贝叶斯（药物等权）"), ("data_gain_given_abspop", "加早期数据的增益")):
+            rows += f"<tr><td>{sl}：{kl}</td>" + "".join(f"<td class=n>{ci3(T['results'][m]['pred_1'][sub][k])}</td><td class=n>{ci3(T['results'][m]['pred_2'][sub][k])}</td><td class=n>{ci3(T['results'][m]['pred_avg'][sub][k])}</td>" for m in MODELS) + "</tr>"
+    hdr = "".join(f"<th class=n>{m}：第 1 次</th><th class=n>第 2 次</th><th class=n>平均</th>" for m in MODELS)
+    return f"""<h3>3.15 重测：抽象人群条件的结果稳不稳</h3>
+<p>M8f 每个条件只采样一次。我对“抽象人群”和“抽象人群 + 数据”两个条件，按相同提示再独立采样一次（{T['n_rows']} 条，<code>runs/m8f2/</code>），看两次预测的一致程度，以及关键结论在第 2 次样本、两次平均时是否重现（误差下降，百分点，按药 bootstrap）。</p>
+<div class="scroll"><table><thead><tr><th>模型</th>{ahdr}</tr></thead><tbody>{arows}</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>对比</th>{hdr}</tr></thead><tbody>{rows}</tbody></table></div>
+{RETEST_TEXT}
 """
 
 
@@ -424,7 +454,7 @@ def main() -> None:
 <section class="band top"><div class="wrap">
 <p class="meta">个人阅读版 · 2026-12-03 · 数据快照 2026-12-02（ClinicalTrials.gov 当前记录）· 模型经 Codex CLI 调用</p>
 <h1>早期信号试点：AI 的判断来自证据，还是来自“认识这个药”</h1>
-<p class="lede">在 {a1['n_units']} 个经过 4 轮独立核查的“早期癌种信号 → 后期单药缓解率”单元（{a1['n_drugs']} 个药）上，隐藏药名的 GPT-6 系列模型比贝叶斯收缩准 {rng([-d[0] for d in m2d])} 个百分点（{sum(d[2] < 0 for d in m2d)}/3 个模型区间排除 0）。但这份优势<b class="red">全部来自身份知识</b>：只给机制、不给早期数据时误差 {rng(mech)}，同样准甚至更准；在此基础上加入早期数据，误差变化 {srng(eg)} 个百分点，置信区间都含 0。身份完全隐藏时，模型与贝叶斯收缩未检出稳定差异（{rng(blind)} 对 {pp(a1['mae_shrunk'][0])}）。另一个限定同样重要：后续单药试验大多换了人群。模型判读加 20 对复核估计，只有约 {M6["spotcheck"]["est_comparable_share"]:.0%}（{M6["spotcheck"]["est_comparable_share_ci"][0]:.0%}–{M6["spotcheck"]["est_comparable_share_ci"][1]:.0%}）的“早期队列 → 后期试验”配对人群可比，其余换了线数、标志物或治疗场景，所以这里的“后期结果”主要是“这个药后来去了哪类人群”的结果。身份知识里有两种成分。一是药物类别知识：机制描述在截止后的试验上仍明显有用（3.13）。二是对具体试验结果的记忆：同一配对上，在探针里报对该试验结果的模型，给出后期人群描述时误差低 4–5 个百分点（逐对关联），只给机制时检测不到（3.14）。按结果公布时间分层，“机制对贝叶斯”的优势在截止后变小，与记忆相容，但截止前后配对构成不同，不能单独归因（3.13）。进一步的因子实验（3.9–3.12）显示，最能预测后期结果的是后期试验招什么人群，但这类描述本身就能让模型认出试验（遮蔽药名后仍有 49–81% 被认出药物）。不给身份、只给抽象人群时，“人群 + 早期数据”比贝叶斯准，在两种探针都阴性的配对上方向不变（配对等权 {DC_LB_SIG}/3 个模型显著，按预注册的药物等权 {DC_LB_SIG_DW}/3）；相对同等信息的透明统计模型，点估计都为正（{DC_VAR} 个百分点），但是否显著取决于统计模型的设定（3.14）；早期数据的额外价值取决于提示里已有的信息：已知身份时检测不到，最弱的模型在只给抽象人群时仍能稳定获益。回顾性公开数据因此测不出“从证据中发现”；我已为 {len(P5)} 对尚未出结果的后续试验登记了预测（其中 {M10["clean_pairs"]} 对经泄漏探针未见已发表结果），作为泄漏风险较低的前瞻检验，分析规则已预注册（<code>PREREGISTRATION.md</code>）。</p>
+<p class="lede">在 {a1['n_units']} 个经过 4 轮独立核查的“早期癌种信号 → 后期单药缓解率”单元（{a1['n_drugs']} 个药）上，隐藏药名的 GPT-6 系列模型比贝叶斯收缩准 {rng([-d[0] for d in m2d])} 个百分点（{sum(d[2] < 0 for d in m2d)}/3 个模型区间排除 0）。但这份优势<b class="red">全部来自身份知识</b>：只给机制、不给早期数据时误差 {rng(mech)}，同样准甚至更准；在此基础上加入早期数据，误差变化 {srng(eg)} 个百分点，置信区间都含 0。身份完全隐藏时，模型与贝叶斯收缩未检出稳定差异（{rng(blind)} 对 {pp(a1['mae_shrunk'][0])}）。另一个限定同样重要：后续单药试验大多换了人群。模型判读加 20 对复核估计，只有约 {M6["spotcheck"]["est_comparable_share"]:.0%}（{M6["spotcheck"]["est_comparable_share_ci"][0]:.0%}–{M6["spotcheck"]["est_comparable_share_ci"][1]:.0%}）的“早期队列 → 后期试验”配对人群可比，其余换了线数、标志物或治疗场景，所以这里的“后期结果”主要是“这个药后来去了哪类人群”的结果。身份知识里有两种成分。一是药物类别知识：机制描述在截止后的试验上仍明显有用（3.13）。二是对具体试验结果的记忆：同一配对上，在探针里报对该试验结果的模型，给出后期人群描述时误差低 4–5 个百分点（逐对关联），只给机制时检测不到（3.14）。按结果公布时间分层，“机制对贝叶斯”的优势在截止后变小，与记忆相容，但截止前后配对构成不同，不能单独归因（3.13）。进一步的因子实验（3.9–3.12）显示，最能预测后期结果的是后期试验招什么人群，但这类描述本身就能让模型认出试验（遮蔽药名后仍有 49–81% 被认出药物）。不给身份、只给抽象人群时，“人群 + 早期数据”比贝叶斯准，在两种探针都阴性的配对上方向不变（配对等权 {DC_LB_SIG}/3 个模型显著，按预注册的药物等权 {DC_LB_SIG_DW}/3）；相对同等信息的透明统计模型，点估计都为正（{DC_VAR} 个百分点），但是否显著取决于统计模型的设定（3.14）；早期数据的额外价值取决于提示里已有的信息：已知身份时检测不到，最弱的模型在只给抽象人群时有增益，但它的预测重测一致性低（3.15）。回顾性公开数据因此测不出“从证据中发现”；我已为 {len(P5)} 对尚未出结果的后续试验登记了预测（其中 {M10["clean_pairs"]} 对经泄漏探针未见已发表结果），作为泄漏风险较低的前瞻检验，分析规则已预注册（<code>PREREGISTRATION.md</code>）。</p>
 <div class="kpis">
 <div class="kpi"><div class="n">{a1['n_units']}</div><div class="t">干净的可比单元（{a1['n_drugs']} 个药）；4 轮核查后残余错误：早期 {e4w}/{len(e4)}，配对 {l4w}/{len(l4)}</div></div>
 <div class="kpi"><div class="n red">≈0</div><div class="t">已知机制时加入早期数据，误差变化 {srng(eg)} 个百分点（区间含 0）</div></div>
@@ -495,7 +525,7 @@ def main() -> None:
 <h3>3.8 后续试验和早期队列是同一群人吗（M6）</h3>
 <p>两个模型（{" 与 ".join(["gpt-6.2-sol", "gpt-6.1-terra"])}）各自阅读早期队列与每项后期单药试验的标题、条件、单药臂和入组标准（药名遮蔽），判断人群是否可直接比较缓解率。{M6["pairs"]} 对中两者一致判“可比”的只有 {M6["pairs_comparable_both"]} 对（“可比”判断一致率 {M6["classifier_agreement"]:.0%}）。独立 agent 对照原始记录复核了 20 对：与分类结果一致 {M6["spotcheck"]["agree_with_both_rule"]}/20，分歧全部是分类器过严（都判不可比的配对中 {M6["spotcheck"]["both_false_comparable"]} 实际可比，至少一方判可比的 {M6["spotcheck"]["either_true_comparable"]} 都可比）。按分层外推，可比配对约占 {M6["spotcheck"]["est_comparable_share"]:.0%}（{M6["spotcheck"]["est_comparable_share_ci"][0]:.0%}–{M6["spotcheck"]["est_comparable_share_ci"][1]:.0%}）。gpt-6.2-sol 给出的关系：{"，".join(f"{k} {v}" for k, v in M6["relations"]["gpt-6.2-sol"].items())}。抽查的理由与原始记录相符，例如早期为铂类后进展、后期为一线高 PD-L1；早期为甲状腺髓样癌、后期为分化型甲状腺癌（这也暴露了癌种分类的粒度不足）。</p>
 <p>按严格规则筛出的人群匹配子集只有 {M6["matched_units"]} 个单元；即使按复核后的估计，可比配对也只有几十对、分散在更少的单元上，样本不足以单独重做拆解。含义：本研究的“证实”是“这个药之后在申办方选择的人群里表现如何”，不是“同一人群里信号是否复现”。早期数据对这种结果的预测力天然有限，模型的身份优势里可能包含“知道药后来用在哪类人群”。这不推翻“回顾性数据测不出证据利用”的结论，但改变了它的解释：问题不只是记忆，也在于公开登记几乎不提供同一人群的对照。</p>
-{m7_section()}{m8_section()}{transport_section()}{review_section()}{temporal_section()}{strong_baseline_section()}
+{m7_section()}{m8_section()}{transport_section()}{review_section()}{temporal_section()}{strong_baseline_section()}{retest_section()}
 </div></section>
 
 <section class="band" style="background:var(--soft)"><div class="wrap">
@@ -607,6 +637,7 @@ def main() -> None:
 <li>代码修正：按药等权 bootstrap 不再折叠重复抽中的药。这影响 3.12 和 3.14 的药物等权区间，点估计不变。</li>
 </ul></li>
 <li><b>一致性核查后的修正（独立 agent 通读全文）：</b>修正首页“已知机制时加入早期数据”一栏的符号；补上药物等权的显著性；把“零污染”“分清知识与记忆”等过强说法改掉。</li>
+<li><b>新增 3.15：</b>抽象人群两个条件的重测（第二次独立采样，1,194 次调用）。结论：Terra、Sol 的结果稳定；Luna 噪声大，相关说法已降级。</li>
 <li><b>预注册修订 1：</b>新增 H5（匹配身份线索）和 H6（对比已存档的透明特征基线），H1–H4 不变。</li>
 </ul>
 <p class="note">资源：约 {N_RESULTS:,} 个模型任务的结果存于 <code>runs/*/results.jsonl</code>（实际调用次数更多，含重试与修复后的补跑；Codex，ChatGPT 账号额度），约 580 次 CT.gov 请求，全部在本机完成，未用 GPU。模型：gpt-5.6-sol（仅 M1）、gpt-6-luna、gpt-6.1-terra、gpt-6.2-sol，推理强度 medium（M0 机制描述为 low，两轮审阅为 high）。Codex CLI 0.172→0.173（运行中自动更新）。</p>
