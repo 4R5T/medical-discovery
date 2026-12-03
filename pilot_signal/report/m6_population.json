@@ -79,5 +79,16 @@
         0.0269
       ]
     }
+  },
+  "spotcheck": {
+    "n_reviewed": 20,
+    "agree_with_both_rule": 16,
+    "both_false_comparable": "2/15",
+    "either_true_comparable": "5/5",
+    "est_comparable_share": 0.17,
+    "est_comparable_share_ci": [
+      0.078,
+      0.405
+    ]
   }
 }

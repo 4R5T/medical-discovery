@@ -126,6 +126,20 @@ def score() -> None:
         out["models"][mm] = {v: round(float(w[v].mean()), 4) for v in ("mech_nodata", "masked", "blind_data", "name_nodata", "named")}
         out["models"][mm]["add_data_change_given_mech"] = boot_mean(w.masked - w.mech_nodata, w.drug)
         out["models"][mm]["blind_minus_bayes"] = boot_mean(w.blind_data - (base.set_index(["nct_id", "tumor_fine"]).loc[list(zip(w.nct_id, w.tumor_fine))].shrunk_orr.values - base.set_index(["nct_id", "tumor_fine"]).loc[list(zip(w.nct_id, w.tumor_fine))].later_matched.values).__abs__(), w.drug)
+    sc = ROOT / "report/m6_spotcheck.tsv"
+    if sc.exists():  # independent 20-pair human-style review, stratified by the classifiers' both-rule call
+        S = pd.read_csv(sc, sep="\t")
+        S["stratum"] = S.pair.str.extract(r"\[(\w+)\]")[0]
+        S["comparable"] = S["your call"].str.startswith("可比")
+        n_false, n_true = int((~piv.both & ~piv[CLASSIFIERS].any(axis=1)).sum()), int(piv[CLASSIFIERS].any(axis=1).sum())
+        bf, et = S[S.stratum == "both_false"], S[S.stratum != "both_false"]
+        k, n = int(bf.comparable.sum()), len(bf)
+        z = 1.96; ph = k / n; d = 1 + z * z / n; c = (ph + z * z / (2 * n)) / d; h = z * np.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / d
+        share_true = float(et.comparable.mean())
+        est = lambda q: (n_false * q + n_true * share_true) / len(piv)
+        out["spotcheck"] = {"n_reviewed": int(len(S)), "agree_with_both_rule": int((S.agree == "yes").sum()),
+                            "both_false_comparable": f"{k}/{n}", "either_true_comparable": f"{int(et.comparable.sum())}/{len(et)}",
+                            "est_comparable_share": round(est(ph), 3), "est_comparable_share_ci": [round(est(c - h), 3), round(est(c + h), 3)]}
     piv.to_csv(ROOT / "report/m6_pairs.tsv", sep="\t", index=False)
     (ROOT / "report/m6_population.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(out, indent=1))

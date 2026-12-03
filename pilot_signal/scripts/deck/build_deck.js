@@ -105,7 +105,7 @@ s.addNotes("数据只用 CT.gov 结构化结果；单元 = 一个药在一个癌
 // ---------- 3. Finding 1: early signals regress
 pres.addSection({ title: "发现" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "发现" });
-s.addText("早期信号会回落但有信息；后续试验几乎都换了人群", { placeholder: "title" });
+s.addText("早期信号会回落但有信息；后续试验大多换了人群", { placeholder: "title" });
 const BIN = JSON.parse(fs.readFileSync(path.join(__dirname, "bins.json")));
 s.addChart(pres.charts.BAR, [
   { name: "早期原始缓解率", labels: BIN.labels, values: BIN.raw },
@@ -123,8 +123,9 @@ const a1 = A.a1, a2 = A.a2;
 stat(s, 8.3, 1.7, 4.3, a1.slope_later_on_raw[0].toFixed(2), `回归斜率（95% CI ${a1.slope_later_on_raw[1].toFixed(2)}–${a1.slope_later_on_raw[2].toFixed(2)}）：早期高的会落，低的会升`, true);
 stat(s, 8.3, 3.4, 4.3, a1.auc_confirm.p_orr_ge20.toFixed(2), `早期数据预测“后期 ≥20%”的 AUC；常数基线误差 ${pp(X.a1_slope_robustness.constant_baseline_mae * 100)}，贝叶斯 ${pp(a1.mae_shrunk[0] * 100)} 个百分点`);
 const hi = a2.high_raw_ge30_by_n;
-stat(s, 8.3, 5.1, 4.3, `${M6.pairs_comparable_both} / ${M6.pairs}`, `“早期队列→后期单药试验”中人群可比的配对（两个模型独立判读）：多数换了线数、标志物或治疗场景`, true);
-s.addNotes(`早期数据本身有信息（比常数好），回落是统计规律。后续单药试验几乎都换了人群，所以“证实”是药在新人群里的表现。申办方跟进主要看原始值和样本量：早期 ≥30% 的单元，n=5–9 跟进 ${Math.round(hi[0].followed_any * 100)}%，n≥20 跟进 ${Math.round(hi[2].followed_any * 100)}%。`);
+const sc = M6.spotcheck, pct = (v) => Math.round(v * 100);
+stat(s, 8.3, 5.1, 4.3, `约 ${100 - pct(sc.est_comparable_share)}%`, `后期单药试验换了人群（线数、标志物或场景）的配对比例；模型判读 + 20 对复核，区间 ${100 - pct(sc.est_comparable_share_ci[1])}–${100 - pct(sc.est_comparable_share_ci[0])}%`, true);
+s.addNotes(`早期数据本身有信息（比常数好），回落是统计规律。后续单药试验大多换了人群，所以“证实”主要是药在新人群里的表现。申办方跟进主要看原始值和样本量：早期 ≥30% 的单元，n=5–9 跟进 ${Math.round(hi[0].followed_any * 100)}%，n≥20 跟进 ${Math.round(hi[2].followed_any * 100)}%。`);
 
 // ---------- 4. Finding 2: decomposition
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "发现" });
@@ -166,7 +167,7 @@ s.addText("结论与下一步", { placeholder: "body" });
 const P = fs.readFileSync(R + "m5_predictions.tsv", "utf8").trim().split("\n");
 const nP = P.length - 1;
 const cols = [
-  ["结论", "答案大多已在模型里，后续试验又几乎都换了人群：基于身份的预测比早期数据准，叠加数据无增益。这套数据适合做记忆污染与元研究，不适合评估发现能力。"],
+  ["结论", "答案大多已在模型里，后续试验又大多换了人群：基于身份的预测比早期数据准，叠加数据无增益。这套数据适合做记忆污染与元研究，不适合评估发现能力。"],
   ["已经做了", `前瞻预测登记：${nP} 对“早期单元→尚未出结果的单药后续试验”（多数 2027–2028 完成），贝叶斯与 3 个模型的预测已存档并用 git 提交时间做时间戳。`],
   ["想请老师判断", "① 后期单药缓解率作“证实”标准是否站得住（线数 / 标志物）；② 是否转向院内数据：病种、年份、结构化程度、IRB；③ 愿否定期给出专家预测作人类基线。"],
 ];

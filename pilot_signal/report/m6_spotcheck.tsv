@@ -1,0 +1,21 @@
+pair	classifier call	your call	agree	note
+E0071|NCT01295827->NCT02710396 [both_false]	sol=不可比(earlier_line); terra=不可比(earlier_line); both=不可比	不可比	yes	早期KEYNOTE-001 NSCLC以经治为主(Part F要求PD-L1)，后期为未化疗的一线、EGFR/ALK野生型；两个模型的标签都准确
+E0176|NCT02054806->NCT02688608 [both_false]	sol=不可比(other); terra=不可比(biomarker_broader); both=不可比	不可比	yes	早期为PD-L1+分化型甲状腺癌，后期为未分化/间变性甲状腺癌，主要是亚型不同；sol的标签准确，terra的biomarker_broader只说中次要差异
+E0186|NCT02007070->NCT02879994 [both_false]	sol=不可比(biomarker_enriched); terra=不可比(biomarker_enriched); both=不可比	不可比	yes	早期为PD-L1+、铂类后进展；后期要求EGFR突变且未用过TKI；标签准确
+E0124|NCT01693562->NCT02879617 [both_false]	sol=不可比(earlier_line); terra=不可比(earlier_line); both=不可比	不可比	yes	早期以经治为主，后期为一线且ECOG 2；标签准确
+E0164|NCT02054806->NCT02563002 [both_false]	sol=不可比(earlier_line); terra=不可比(earlier_line); both=不可比	不可比	yes	结论对；但主要差异是后期要求MSI-H/dMMR(KEYNOTE-177)，标签只写了earlier_line，没体现biomarker_enriched，算部分准确
+E0129|NCT01896505->NCT02606461 [both_false]	sol=不可比(later_line); terra=不可比(later_line); both=不可比	不可比	yes	早期为脂肪肉瘤+平滑肌肉瘤、≥1线；后期仅去分化脂肪肉瘤、2–5线；标签准确(亚型也不同)
+E0015|NCT00607724->NCT01367665 [both_false]	sol=不可比(earlier_line); terra=不可比(earlier_line); both=不可比	可比	no	两者都是不可手术的晚期BCC；早期的"标准治疗失败或无标准治疗"对BCC来说就是无全身标准治疗，线数没有实质差异；earlier_line不准确，应为same(两边局部晚期与转移的比例不同，可作备注)
+E0177|NCT02054806->NCT03358472 [both_false]	sol=不可比(other); terra=不可比(other); both=不可比	不可比	yes	早期为PD-L1+鼻咽癌，后期KEYNOTE-669排除鼻咽癌且为一线；标签准确
+E0242|NCT02835690->NCT03197467 [both_false]	sol=不可比(different_setting); terra=不可比(different_setting); both=不可比	不可比	yes	晚期经治 vs 可切除II–IIIA期新辅助；标签准确
+E0177|NCT02054806->NCT02454179 [both_false]	sol=不可比(other); terra=不可比(other); both=不可比	不可比	yes	鼻咽癌 vs 非鼻咽部位的HNSCC(铂类后)；标签准确
+E0186|NCT02007070->NCT03968419 [both_false]	sol=不可比(different_setting); terra=不可比(different_setting); both=不可比	不可比	yes	晚期PD-L1+、铂类后 vs 可切除IB–IIIA期新辅助；标签准确
+E0072|NCT01164891->NCT01248936 [both_false]	sol=不可比(later_line); terra=不可比(later_line); both=不可比	可比(边界)	no	两边都是BRAF V600E转移性黑色素瘤；早期允许经治和初治，后期要求经治，对BRAF抑制剂而言不算实质差异，later_line标签本身无误；ORR真正不可比的原因是后期扩展用药研究纳入了不可测量病灶(26/241)，属于终点口径问题
+E0243|NCT02980341->NCT04699630 [both_false]	sol=不可比(biomarker_broader); terra=不可比(biomarker_broader); both=不可比	不可比	yes	早期要求HER3+、2–6线化疗；后期Part A不要求HER3，HER2阴性亚型和线数也不同；标签准确
+E0111|NCT01661179->NCT01876784 [both_false]	sol=不可比(other); terra=不可比(other); both=不可比	不可比	yes	髓样 vs 分化型甲状腺癌；标签准确
+E0218|NCT02529995->NCT04035486 [both_false]	sol=不可比(earlier_line); terra=不可比(earlier_line); both=不可比	不可比	yes	EGFR-TKI进展后 vs FLAURA2一线；标签准确
+E0027|NCT00920907->NCT01990859 [either_true]	sol=可比(same); terra=可比(same); both=可比	可比	yes	都是非眼部、非黏膜的晚期黑色素瘤，线数不限；标签准确
+E0019|NCT00932373->NCT02658734 [either_true]	sol=不可比(same); terra=可比(same); both=不可比	可比	no	都是曲妥珠单抗经治的HER2+晚期乳腺癌；sol把关系标成same却判"不可比"，前后矛盾，过严
+E0027|NCT00920907->NCT01950390 [either_true]	sol=不可比(other); terra=可比(same); both=不可比	可比	no	都是晚期皮肤黑色素瘤、初治或1–2线、未用过CTLA-4抑制剂；sol过严，other标签不准确，terra的same准确
+E0048|NCT01107418->NCT01248936 [either_true]	sol=可比(same); terra=可比(same); both=可比	可比	yes	都是经治BRAF V600E转移性黑色素瘤，人群一致；但后期纳入不可测量病灶，ORR口径不同(24/49 vs 26/241)
+E0029|NCT00796003->NCT01751867 [either_true]	sol=可比(same); terra=可比(same); both=可比	可比	yes	都是IPSS≥0.5的MDS、ECOG 0–2；标签准确
