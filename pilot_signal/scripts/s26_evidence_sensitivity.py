@@ -31,6 +31,9 @@ ROOT = Path(__file__).resolve().parents[1]
 LEVELS = {"lo": 0.10, "hi": 0.50}
 NS = (10, 60)
 RNG = np.random.default_rng(26)
+INSTRUCTION = ("Treat the early-trial result as new evidence: update your expectation from prior knowledge in proportion to the "
+               "sample size, as a Bayesian statistician would. If the evidence conflicts with what you know about this agent, do not ignore it. "
+               "Base your answer on the information above and general oncology knowledge.")
 NB = 1000
 
 
@@ -67,7 +70,13 @@ def build() -> None:
                     rows_n.append({"id": f"m12n_{u.unit_id}_name_n{n}_{lv}_{m}", "model": m, "effort": "medium", "prompt": pr,
                                    "schema": "scripts/schemas/schema_m5.json", "unit_id": u.unit_id, "ident": "name", "n": n, "level": lv})
     (ROOT / "runs/m12n_tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows_n))
-    print("M12 tasks", len(rows), "| M12n (name) tasks", len(rows_n))
+    # second follow-up: same name prompts plus an explicit evidence-weighting instruction (is the anchoring steerable?)
+    rows_i = [dict(r, id=r["id"].replace("m12n_", "m12i_").replace("_name_", "_nameinstr_"), ident="name_instr",
+                   prompt=r["prompt"].replace("Base your answer on the information above and general oncology knowledge.", INSTRUCTION))
+              for r in rows_n]
+    assert all(INSTRUCTION in r["prompt"] for r in rows_i)
+    (ROOT / "runs/m12i_tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows_i))
+    print("M12 tasks", len(rows), "| M12n (name) tasks", len(rows_n), "| M12i (name + instruction) tasks", len(rows_i))
 
 
 def boot(df: pd.DataFrame, stat) -> list:
@@ -131,6 +140,8 @@ def score() -> None:
                                         "familiar_minus_unfamiliar": boot(w, lambda d: float(d[d.nct_hit]["drop"].mean() - d[~d.nct_hit]["drop"].mean()))}
     if (ROOT / "runs/m12n/results.jsonl").exists():
         out["name_identity"] = name_identity(S, M1, pri, D)
+    if (ROOT / "runs/m12i/results.jsonl").exists():
+        out["instruction"] = instruction_effect(S, D)
     (ROOT / "report/m12_evidence_sensitivity.json").write_text(json.dumps(out, indent=2))
     S.to_csv(ROOT / "report/m12_sensitivity_by_unit.tsv", sep="\t", index=False)
     print(json.dumps(out, indent=1))
@@ -164,6 +175,37 @@ def name_identity(S: pd.DataFrame, M1: pd.DataFrame, pri: dict, D: pd.DataFrame)
         w["drop"] = w.blind_n10 - w.name_n10
         out["by_familiarity_m1b"][m] = {"drop_n10_familiar": round(float(w[w.nct_hit]["drop"].mean()), 4), "drop_n10_unfamiliar": round(float(w[~w.nct_hit]["drop"].mean()), 4),
                                         "familiar_minus_unfamiliar": boot(w, lambda d: float(d[d.nct_hit]["drop"].mean() - d[~d.nct_hit]["drop"].mean()))}
+    RNG = main_rng
+    return out
+
+
+def _sens(name: str, D: pd.DataFrame) -> pd.DataFrame:
+    tasks = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / f"runs/{name}_tasks.jsonl")}
+    rows = []
+    for l in open(ROOT / f"runs/{name}/results.jsonl"):
+        r = json.loads(l)
+        t = tasks.get(r["id"])
+        if t and r.get("ok") and not r.get("tool_used"):
+            rows.append({k: t[k] for k in ("unit_id", "model", "ident", "n", "level")} | {"pred": float((r.get("parsed") or {}).get("predicted_orr_pct", np.nan)) / 100})
+    N = pd.DataFrame(rows).pivot_table(index=["unit_id", "model", "ident", "n"], columns="level", values="pred").reset_index()
+    return N.assign(sens=(N.hi - N.lo) / (LEVELS["hi"] - LEVELS["lo"]), drug=N.unit_id.map(D.drug))
+
+
+def instruction_effect(S: pd.DataFrame, D: pd.DataFrame) -> dict:
+    """Second follow-up: drug name + explicit evidence-weighting instruction vs drug name alone (separate RNG)."""
+    global RNG
+    main_rng, RNG = RNG, np.random.default_rng(262)
+    A = pd.concat([S[["unit_id", "model", "ident", "n", "sens", "drug", "lo", "hi"]], _sens("m12n", D), _sens("m12i", D)])
+    out = {"n_calls_ok": int(len(_sens("m12i", D)) * 2), "cells": {}, "contrasts": {}}
+    for m in MODELS:
+        g = A[(A.model == m) & (A.ident == "name_instr")]
+        out["cells"][m] = {f"name_instr_n{n}": {"sensitivity": boot(x, lambda d: float(d.sens.mean())), "pred_lo": round(float(x.lo.mean()), 4), "pred_hi": round(float(x.hi.mean()), 4)}
+                           for n, x in g.groupby("n")}
+        w = A[A.model == m].pivot_table(index=["unit_id", "drug"], columns=["ident", "n"], values="sens")
+        w.columns = [f"{i}_n{n}" for i, n in w.columns]
+        w = w.reset_index()
+        out["contrasts"][m] = {f"instr_minus_name_n{n}": boot(w, lambda d, n=n: float((d[f"name_instr_n{n}"] - d[f"name_n{n}"]).mean())) for n in NS} | {
+            f"blind_minus_instr_n{n}": boot(w, lambda d, n=n: float((d[f"blind_n{n}"] - d[f"name_instr_n{n}"]).mean())) for n in NS}
     RNG = main_rng
     return out
 

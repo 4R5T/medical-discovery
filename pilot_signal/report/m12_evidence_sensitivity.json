@@ -437,5 +437,138 @@
         ]
       }
     }
+  },
+  "instruction": {
+    "n_calls_ok": 852,
+    "cells": {
+      "gpt-6-luna": {
+        "name_instr_n10": {
+          "sensitivity": [
+            0.1792,
+            0.111,
+            0.2426
+          ],
+          "pred_lo": 0.2065,
+          "pred_hi": 0.2782
+        },
+        "name_instr_n60": {
+          "sensitivity": [
+            0.5056,
+            0.4292,
+            0.6305
+          ],
+          "pred_lo": 0.1328,
+          "pred_hi": 0.3351
+        }
+      },
+      "gpt-6.1-terra": {
+        "name_instr_n10": {
+          "sensitivity": [
+            0.3642,
+            0.3256,
+            0.4236
+          ],
+          "pred_lo": 0.1879,
+          "pred_hi": 0.3335
+        },
+        "name_instr_n60": {
+          "sensitivity": [
+            0.5838,
+            0.5457,
+            0.6421
+          ],
+          "pred_lo": 0.1506,
+          "pred_hi": 0.3841
+        }
+      },
+      "gpt-6.2-sol": {
+        "name_instr_n10": {
+          "sensitivity": [
+            0.234,
+            0.2148,
+            0.2632
+          ],
+          "pred_lo": 0.2284,
+          "pred_hi": 0.322
+        },
+        "name_instr_n60": {
+          "sensitivity": [
+            0.4854,
+            0.4421,
+            0.5578
+          ],
+          "pred_lo": 0.1757,
+          "pred_hi": 0.3698
+        }
+      }
+    },
+    "contrasts": {
+      "gpt-6-luna": {
+        "instr_minus_name_n10": [
+          0.0004,
+          -0.134,
+          0.0745
+        ],
+        "instr_minus_name_n60": [
+          0.2261,
+          0.1607,
+          0.303
+        ],
+        "blind_minus_instr_n10": [
+          0.1658,
+          0.0937,
+          0.2688
+        ],
+        "blind_minus_instr_n60": [
+          -0.0088,
+          -0.1223,
+          0.0812
+        ]
+      },
+      "gpt-6.1-terra": {
+        "instr_minus_name_n10": [
+          0.2363,
+          0.1925,
+          0.2946
+        ],
+        "instr_minus_name_n60": [
+          0.3405,
+          0.2911,
+          0.3926
+        ],
+        "blind_minus_instr_n10": [
+          0.1327,
+          0.0842,
+          0.1712
+        ],
+        "blind_minus_instr_n60": [
+          0.062,
+          0.0181,
+          0.0926
+        ]
+      },
+      "gpt-6.2-sol": {
+        "instr_minus_name_n10": [
+          0.1341,
+          0.1082,
+          0.1588
+        ],
+        "instr_minus_name_n60": [
+          0.316,
+          0.2774,
+          0.3774
+        ],
+        "blind_minus_instr_n10": [
+          0.3167,
+          0.2932,
+          0.342
+        ],
+        "blind_minus_instr_n60": [
+          0.2625,
+          0.1981,
+          0.3015
+        ]
+      }
+    }
   }
 }
