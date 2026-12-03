@@ -452,7 +452,23 @@ def m12_instr_block() -> str:
 <blockquote>Treat the early-trial result as new evidence: update your expectation from prior knowledge in proportion to the sample size, as a Bayesian statistician would. If the evidence conflicts with what you know about this agent, do not ignore it.</blockquote>
 <p>敏感度（斜率）：</p>
 <div class="scroll"><table><thead><tr><th>模型</th><th class=n>隐藏，n=10</th><th class=n>药名，n=10</th><th class=n>药名 + 指令，n=10</th><th class=n>隐藏，n=60</th><th class=n>药名，n=60</th><th class=n>药名 + 指令，n=60</th><th class=n>指令的作用（n=10）</th><th class=n>指令的作用（n=60）</th></tr></thead><tbody>{rows}</tbody></table></div>
-<p>一句指令能把被压低的敏感度部分拉回。n=60 时三个模型都显著回升，收回了“药名”与“隐藏”之间差距的一半以上；n=10 时 Terra 收回约 2/3、Sol 约 1/3，Luna 不变。Terra、Sol 回升后仍低于隐藏身份时。这说明锚定是可以引导的默认行为，不是模型读不懂数据。对发现 agent 的设计含义是：不要依赖模型隐含的证据权重，而是让模型显式给出先验，再在外部按样本量合并证据，或者至少在提示里规定加权方式。加了指令后的预测是否更准，仍需要模型没见过的真值来判断。</p>"""
+<p>一句指令能把被压低的敏感度部分拉回。n=60 时三个模型都显著回升，收回了“药名”与“隐藏”之间差距的一半以上；n=10 时 Terra 收回约 2/3、Sol 约 1/3，Luna 不变。Terra、Sol 回升后仍低于隐藏身份时。这说明锚定是可以引导的默认行为，不是模型读不懂数据。对发现 agent 的设计含义是：不要依赖模型隐含的证据权重，而是让模型显式给出先验，再在外部按样本量合并证据，或者至少在提示里规定加权方式。加了指令后的预测是否更准，见下一段。</p>
+{m12_real_block()}"""
+
+
+def m12_real_block() -> str:
+    if M12 is None or "instruction_real_data" not in M12:
+        return ""
+    T = M12["instruction_real_data"]["models"]
+    rows = ""
+    for sub, sl in (("all", "全部配对"), ("post_cutoff", "结果在 2024-07 后公布"), ("no_m11_claim", "M11 未自称知道结果")):
+        rows += f"<tr><td>{sl}</td>" + "".join(f"<td class=n>{T[m][sub]['n']}</td><td class=n>{ci3(T[m][sub]['instr_vs_plain_avg'])}</td>" for m in MODELS) + "</tr>"
+    hdr = "".join(f"<th class=n>{m}：对数</th><th class=n>指令 比 不加</th>" for m in MODELS)
+    cor = "，".join(f"{m} {T[m]['corr_with_early_raw']['plain_1']:.2f}" for m in MODELS)
+    cor0 = "–".join(f"{v:.2f}" for v in (min(T[m]['corr_with_early_raw']['nodata'] for m in MODELS), max(T[m]['corr_with_early_raw']['nodata'] for m in MODELS)))
+    return f"""<p><b>指令在真实数据上有没有用（M12r，{M12['instruction_real_data']['n_rows']} 次调用）。</b>用 M7 的真实配对、“机制 + 真实早期数据”条件，加上同一句指令，与不加指令的两次采样平均比较误差（百分点，正值 = 指令更准，按药 bootstrap）：</p>
+<div class="scroll"><table><thead><tr><th>子集</th>{hdr}</tr></thead><tbody>{rows}</tbody></table></div>
+<p>三个子集、三个模型上，加不加指令误差都基本不变，区间都含 0。原因是真实早期数据大多与模型对这个药的印象一致：不加指令时，预测与早期原始缓解率的相关已有 {cor}；即使完全不给早期数据、只给机制，相关也有 {cor0}，也就是模型的印象本来就和真实早期结果高度一致。所以锚定在这批真实数据上没有可测代价。它的代价只会出现在“证据与印象冲突”的情形，而这正是发现需要的情形，在公开历史数据里很少见。这也是为什么回顾性准确率测不出证据利用，而反事实测量能测出来。</p>"""
 
 
 def retest_section() -> str:
@@ -778,7 +794,7 @@ def main() -> None:
 </ul></li>
 <li><b>一致性核查后的修正（独立 agent 通读全文）：</b>修正首页“已知机制时加入早期数据”一栏的符号；补上药物等权的显著性；把“零污染”“分清知识与记忆”等过强说法改掉。</li>
 <li><b>新增 3.15：</b>重测（第二次独立采样）。覆盖抽象人群两个条件和 M7 全部 8 个条件，共 5,970 次调用。结论：Terra、Sol 的结果稳定；Luna 噪声大，相关说法已降级；3.13 的结论、第 4 页柱状图和“早期数据无可测增益”在两次平均后都不变。</li>
-<li><b>新增 3.16：</b>反事实证据敏感度（M12 / M12n / M12i，3,408 次调用），只改早期数据、不需要后期真值。结论：给出机制后，Terra、Sol 对证据的反应约减半；给药名后三个模型都降到隐藏身份时的 1/5–1/2，降幅与熟悉程度无关；一句证据加权指令能把它部分拉回。</li>
+<li><b>新增 3.16：</b>反事实证据敏感度（M12 / M12n / M12i，3,408 次调用；另加真实数据上的指令检验 M12r，597 次），只改早期数据、不需要后期真值。结论：给出机制后，Terra、Sol 对证据的反应约减半；给药名后三个模型都降到隐藏身份时的 1/5–1/2，降幅与熟悉程度无关；一句证据加权指令能把它部分拉回；在真实数据上加指令不改变准确率，因为真实证据大多与印象一致。</li>
 <li><b>预注册修订 1：</b>新增 H5（匹配身份线索）和 H6（对比已存档的透明特征基线），H1–H4 不变。</li>
 </ul>
 <p class="note">资源：约 {N_RESULTS:,} 个模型任务的结果存于 <code>runs/*/results.jsonl</code>（实际调用次数更多，含重试与修复后的补跑；Codex，ChatGPT 账号额度），约 580 次 CT.gov 请求，全部在本机完成，未用 GPU。模型：gpt-5.6-sol（仅 M1）、gpt-6-luna、gpt-6.1-terra、gpt-6.2-sol，推理强度 medium（M0 机制描述为 low，两轮审阅为 high）。Codex CLI 0.172→0.173（运行中自动更新）。</p>

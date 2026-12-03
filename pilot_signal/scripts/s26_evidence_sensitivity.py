@@ -76,7 +76,15 @@ def build() -> None:
               for r in rows_n]
     assert all(INSTRUCTION in r["prompt"] for r in rows_i)
     (ROOT / "runs/m12i_tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows_i))
-    print("M12 tasks", len(rows), "| M12n (name) tasks", len(rows_n), "| M12i (name + instruction) tasks", len(rows_i))
+    # third follow-up: real early data, M7 mechanism condition (mech_data_nopop) + the same instruction -> accuracy vs M7
+    rows_r = []
+    for t in map(json.loads, open(ROOT / "runs/m7_tasks.jsonl")):
+        if t["cond"] == "mech_data_nopop":
+            pr = t["prompt"].replace("Base your answer on the information above and general oncology knowledge.", INSTRUCTION)
+            assert INSTRUCTION in pr
+            rows_r.append(dict(t, id=t["id"].replace("m7_", "m12r_", 1), cond="mech_data_nopop_instr", prompt=pr))
+    (ROOT / "runs/m12r_tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows_r))
+    print("M12 tasks", len(rows), "| M12n (name) tasks", len(rows_n), "| M12i (name + instruction) tasks", len(rows_i), "| M12r (real data + instruction)", len(rows_r))
 
 
 def boot(df: pd.DataFrame, stat) -> list:
@@ -142,6 +150,8 @@ def score() -> None:
         out["name_identity"] = name_identity(S, M1, pri, D)
     if (ROOT / "runs/m12i/results.jsonl").exists():
         out["instruction"] = instruction_effect(S, D)
+    if (ROOT / "runs/m12r/results.jsonl").exists():
+        out["instruction_real_data"] = instruction_real_data()
     (ROOT / "report/m12_evidence_sensitivity.json").write_text(json.dumps(out, indent=2))
     S.to_csv(ROOT / "report/m12_sensitivity_by_unit.tsv", sep="\t", index=False)
     print(json.dumps(out, indent=1))
@@ -206,6 +216,48 @@ def instruction_effect(S: pd.DataFrame, D: pd.DataFrame) -> dict:
         w = w.reset_index()
         out["contrasts"][m] = {f"instr_minus_name_n{n}": boot(w, lambda d, n=n: float((d[f"name_instr_n{n}"] - d[f"name_n{n}"]).mean())) for n in NS} | {
             f"blind_minus_instr_n{n}": boot(w, lambda d, n=n: float((d[f"blind_n{n}"] - d[f"name_instr_n{n}"]).mean())) for n in NS}
+    RNG = main_rng
+    return out
+
+
+def instruction_real_data() -> dict:
+    """Real early data, mechanism identity: forecast error with vs without the evidence-weighting instruction (M12r vs M7).
+    Positive = the instruction lowers the error. Subsets: all pairs, results posted after 2024-07 (less memory), no M11 claim."""
+    global RNG
+    main_rng, RNG = RNG, np.random.default_rng(263)
+    from s19_review_checks import load_pairs
+    from s22_temporal import CUT, _later
+    _, P, _, _ = load_pairs()
+    recs = _later()
+    P["post"] = [pd.to_datetime(((recs[n]["protocolSection"].get("statusModule") or {}).get("resultsFirstPostDateStruct") or {}).get("date")) >= CUT for n in P.later_nct]
+    K = pd.read_csv(ROOT / "report/m11_outcome_knowledge.tsv", sep="\t")[["later_nct", "model", "claim"]]
+
+    def preds(name, cond):
+        tasks = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / f"runs/{name}_tasks.jsonl")}
+        rows = []
+        for l in open(ROOT / f"runs/{name}/results.jsonl"):
+            r = json.loads(l)
+            t = tasks.get(r["id"])
+            if t and r.get("ok") and not r.get("tool_used") and t["cond"] == cond:
+                rows.append({"unit_id": t["unit_id"], "later_nct": t["later_nct"], "model": t["model"], "pred": max(0.0, float((r.get("parsed") or {}).get("predicted_orr_pct", np.nan)) / 100)})
+        return pd.DataFrame(rows)
+    a = preds("m7", "mech_data_nopop").rename(columns={"pred": "plain_1"})
+    b = preds("m7r2b", "mech_data_nopop").rename(columns={"pred": "plain_2"})
+    c = preds("m12r", "mech_data_nopop_instr").rename(columns={"pred": "instr"})
+    W = a.merge(b, on=["unit_id", "later_nct", "model"]).merge(c, on=["unit_id", "later_nct", "model"]).merge(P, on=["unit_id", "later_nct"]).merge(K, on=["later_nct", "model"], how="left")
+    W = W.assign(plain_avg=(W.plain_1 + W.plain_2) / 2, early=W.unit_id.map(pd.read_csv(ROOT / "data/units_analysis.tsv", sep="\t").set_index("unit_id").raw_orr))
+    W = W.merge(preds("m7", "mech_nodata_nopop").rename(columns={"pred": "nodata"}), on=["unit_id", "later_nct", "model"])
+    e = lambda d, c: (d[c] - d.later).abs()
+    out = {"n_rows": int(len(W)), "models": {}}
+    for m in MODELS:
+        g = W[W.model == m]
+        res = {"corr_with_early_raw": {k: round(float(g[k].corr(g.early)), 3) for k in ("nodata", "plain_1", "plain_2", "instr")},
+               "mae": {k: round(float(e(g, k).mean()), 4) for k in ("plain_1", "plain_2", "plain_avg", "instr")} | {"bayes": round(float((g.shr - g.later).abs().mean()), 4)}}
+        for sub, x in (("all", g), ("post_cutoff", g[g.post]), ("no_m11_claim", g[~g.claim.astype(bool)])):
+            res[sub] = {"n": int(len(x)), "instr_vs_plain_1": boot(x, lambda d: float((e(d, "plain_1") - e(d, "instr")).mean())),
+                        "instr_vs_plain_avg": boot(x, lambda d: float((e(d, "plain_avg") - e(d, "instr")).mean())),
+                        "instr_vs_bayes": boot(x, lambda d: float(((d.shr - d.later).abs() - e(d, "instr")).mean()))}
+        out["models"][m] = res
     RNG = main_rng
     return out
 

@@ -570,5 +570,217 @@
         ]
       }
     }
+  },
+  "instruction_real_data": {
+    "n_rows": 597,
+    "models": {
+      "gpt-6-luna": {
+        "corr_with_early_raw": {
+          "nodata": 0.752,
+          "plain_1": 0.955,
+          "plain_2": 0.928,
+          "instr": 0.918
+        },
+        "mae": {
+          "plain_1": 0.1339,
+          "plain_2": 0.1345,
+          "plain_avg": 0.1328,
+          "instr": 0.1278,
+          "bayes": 0.1312
+        },
+        "all": {
+          "n": 199,
+          "instr_vs_plain_1": [
+            0.006,
+            -0.0028,
+            0.0217
+          ],
+          "instr_vs_plain_avg": [
+            0.0049,
+            -0.0015,
+            0.0224
+          ],
+          "instr_vs_bayes": [
+            0.0034,
+            -0.0083,
+            0.0157
+          ]
+        },
+        "post_cutoff": {
+          "n": 56,
+          "instr_vs_plain_1": [
+            0.0106,
+            -0.0045,
+            0.0238
+          ],
+          "instr_vs_plain_avg": [
+            0.0068,
+            -0.0037,
+            0.015
+          ],
+          "instr_vs_bayes": [
+            -0.0034,
+            -0.027,
+            0.0062
+          ]
+        },
+        "no_m11_claim": {
+          "n": 68,
+          "instr_vs_plain_1": [
+            0.0023,
+            -0.0057,
+            0.0057
+          ],
+          "instr_vs_plain_avg": [
+            -0.0019,
+            -0.0107,
+            0.0042
+          ],
+          "instr_vs_bayes": [
+            0.0013,
+            -0.0131,
+            0.0078
+          ]
+        }
+      },
+      "gpt-6.1-terra": {
+        "corr_with_early_raw": {
+          "nodata": 0.828,
+          "plain_1": 0.956,
+          "plain_2": 0.948,
+          "instr": 0.972
+        },
+        "mae": {
+          "plain_1": 0.1202,
+          "plain_2": 0.121,
+          "plain_avg": 0.1203,
+          "instr": 0.1246,
+          "bayes": 0.1312
+        },
+        "all": {
+          "n": 199,
+          "instr_vs_plain_1": [
+            -0.0044,
+            -0.0084,
+            0.0023
+          ],
+          "instr_vs_plain_avg": [
+            -0.0044,
+            -0.0077,
+            0.0019
+          ],
+          "instr_vs_bayes": [
+            0.0066,
+            -0.0005,
+            0.0116
+          ]
+        },
+        "post_cutoff": {
+          "n": 56,
+          "instr_vs_plain_1": [
+            -0.0013,
+            -0.0115,
+            0.0049
+          ],
+          "instr_vs_plain_avg": [
+            -0.0006,
+            -0.0066,
+            0.0056
+          ],
+          "instr_vs_bayes": [
+            -0.0016,
+            -0.0132,
+            0.0049
+          ]
+        },
+        "no_m11_claim": {
+          "n": 132,
+          "instr_vs_plain_1": [
+            -0.0033,
+            -0.0084,
+            0.0036
+          ],
+          "instr_vs_plain_avg": [
+            -0.0029,
+            -0.0074,
+            0.0031
+          ],
+          "instr_vs_bayes": [
+            0.005,
+            -0.002,
+            0.0095
+          ]
+        }
+      },
+      "gpt-6.2-sol": {
+        "corr_with_early_raw": {
+          "nodata": 0.839,
+          "plain_1": 0.942,
+          "plain_2": 0.939,
+          "instr": 0.957
+        },
+        "mae": {
+          "plain_1": 0.1159,
+          "plain_2": 0.115,
+          "plain_avg": 0.1153,
+          "instr": 0.119,
+          "bayes": 0.1312
+        },
+        "all": {
+          "n": 199,
+          "instr_vs_plain_1": [
+            -0.0031,
+            -0.0052,
+            0.002
+          ],
+          "instr_vs_plain_avg": [
+            -0.0037,
+            -0.0065,
+            0.0015
+          ],
+          "instr_vs_bayes": [
+            0.0122,
+            0.0029,
+            0.0212
+          ]
+        },
+        "post_cutoff": {
+          "n": 56,
+          "instr_vs_plain_1": [
+            0.0011,
+            -0.0022,
+            0.0087
+          ],
+          "instr_vs_plain_avg": [
+            0.0006,
+            -0.0025,
+            0.005
+          ],
+          "instr_vs_bayes": [
+            0.0037,
+            -0.0062,
+            0.0105
+          ]
+        },
+        "no_m11_claim": {
+          "n": 89,
+          "instr_vs_plain_1": [
+            0.0003,
+            -0.0034,
+            0.0067
+          ],
+          "instr_vs_plain_avg": [
+            -0.0003,
+            -0.0053,
+            0.0051
+          ],
+          "instr_vs_bayes": [
+            0.0036,
+            -0.0056,
+            0.0132
+          ]
+        }
+      }
+    }
   }
 }

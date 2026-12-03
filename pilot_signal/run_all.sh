@@ -62,6 +62,7 @@ models() {
   $PY scripts/codex_runner.py --tasks runs/m12_tasks.jsonl --out runs/m12 --workers "$W"
   $PY scripts/codex_runner.py --tasks runs/m12n_tasks.jsonl --out runs/m12n --workers "$W"
   $PY scripts/codex_runner.py --tasks runs/m12i_tasks.jsonl --out runs/m12i --workers "$W"
+  $PY scripts/codex_runner.py --tasks runs/m12r_tasks.jsonl --out runs/m12r --workers "$W"
 }
 score() {
   $PY scripts/m1a_score.py
