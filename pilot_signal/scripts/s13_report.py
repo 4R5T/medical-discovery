@@ -32,6 +32,12 @@ RATIO14 = [M14["models"][m]["name_slope"][0] / M14["models"][m]["blind_slope"][0
 RHO71 = [M12["confidence_moderation"][m]["spearman_conf_drop_n10"][0] for m in MODELS]
 RHO14 = [M14["models"][m]["spearman_conf_drop"][0] for m in MODELS]
 CAL = [M12["confidence_moderation"][m]["spearman_conf_prior_error"] for m in MODELS]
+EXAMPLE = {  # slide-4 worked example: Sol's mean forecast at early ORR 6/60 vs 30/60, by identity cue
+    "blind": M12["cells"]["gpt-6.2-sol"]["blind_n60"],
+    "fake": M12["controls"]["cells"]["gpt-6.2-sol"]["fake_name_n60"],
+    "name": M12["name_identity"]["cells"]["gpt-6.2-sol"]["name_n60"],
+}
+EX = {k: f"{c['pred_lo']:.0%} → {c['pred_hi']:.0%}" for k, c in EXAMPLE.items()}
 FAR = {m: M13["same_format_prior"]["by_distance"][m]["name|>20pp"]["slope"] for m in MODELS}
 NEAR = {m: (M13["same_format_prior"]["by_distance"][m]["name|<10pp"]["slope"], M13["same_format_prior"]["by_distance"][m]["blind|<10pp"]["slope"]) for m in MODELS}
 INS60 = [M12["instruction"]["contrasts"][m]["instr_minus_name_n60"][0] for m in MODELS]
@@ -375,8 +381,8 @@ def main() -> None:
 <div class="script">柱图是预测后期缓解率的误差，越短越准。什么都不给最差；只给早期数据和贝叶斯差不多；给机制更好；给后期试验的人群描述最好。但这有个问题：人群描述会暴露身份，药名遮掉以后，模型仍能认出 {pct_rng(RECOG)} 的药。已知机制时再加早期数据，误差没有改善。另外，约 {1 - COMPARABLE:.0%} 的后续试验换了人群，历史数据里几乎没有同一人群的对照。所以在历史数据上，我们测不出模型会不会用证据。</div>
 <p class="note">可能被问：早期数据是不是本来就没信息？答：有。贝叶斯误差 {pp(a1['mae_shrunk'][0])}，比常数基线 {pp(X['a1_slope_robustness']['constant_baseline_mae'])} 好得多，AUC {a1['auc_confirm']['p_orr_ge20']:.2f}。</p></div>
 <div class="slide"><h3>第 4 页 · 发现二：知道是哪个药，模型就少看证据</h3>
-<p><b>讲解思路：</b>这是全场最重要的一页。先讲柱图（五种身份线索），再讲右边三条：降权幅度、和自信的关系、可以引导。</p>
-<div class="script">这一页不需要答案。我们只改早期数据，看预测跟着动多少，柱子越高说明越跟着数据走。隐藏身份时，三个模型都会跟着数据走，样本越大走得越多。告诉它真实药名，反应一下子小了很多，只剩隐藏时的 {pct_rng(RATIO71)}；换一个虚构的药名就不会，说明是因为它认识这个药。再细看两点：一是它越有把握越不看数据，但它的把握和它判断准不准看不出关系；二是数据离它的印象越远，越被忽略，差距超过 20 个百分点时，最强的模型几乎完全不动。这对“发现”是个障碍，因为发现恰恰是证据和印象不一样的时候。好消息是，提示里加一句“按样本量更新”，就能拉回一部分；加一句无关的话几乎没有作用。所以这是 agent 设计里可以控制的。</div>
+<p><b>讲解思路：</b>这是全场最重要的一页。先用左边的例子讲清楚实验怎么做，再用右边柱图说明三个模型都这样，最后讲下面三条：降权幅度、和自信的关系、可以引导。</p>
+<div class="script">这一页不需要答案。先看左边的例子：同一个问题问两次，只把早期结果从“60 人里 6 人有效”换成“30 人有效”，其他完全不变。不告诉是什么药时，Sol 的预测是 {EX["blind"]}，跟着数据走；编一个假药名也一样，{EX["fake"]}；告诉它真实药名，只有 {EX["name"]}，不管数据好坏，都停在它对这个药的印象附近。右边柱图把这个比较推广到三个模型和五种身份线索，柱子越高说明越跟着数据走。隐藏身份时，三个模型都会跟着数据走，样本越大走得越多；告诉真实药名，反应只剩隐藏时的 {pct_rng(RATIO71)}；换成虚构药名就不会，说明是因为它认识这个药。再细看两点：一是它越有把握越不看数据，但它的把握和它判断准不准看不出关系；二是数据离它的印象越远，越被忽略，差距超过 20 个百分点时，最强的模型几乎完全不动。这对“发现”是个障碍，因为发现恰恰是证据和印象不一样的时候。好消息是，提示里加一句“按样本量更新”，就能拉回一部分；加一句无关的话几乎没有作用。所以这是 agent 设计里可以控制的。</div>
 <p class="note">可能被问：知道药以后少看数据，是不是错的？答：不一定。如果它的认识可靠，少用小样本数据是合理的；在历史数据上这种降权也没有吃亏。但没有检出它的自信与判断准确度的关联，所以要用模型没见过的真值来判断，这正是前瞻登记和院内数据要回答的。</p>
 <p class="note">可能被问：冷门药也这样吗？答：在另外 {M14['drugs']} 个冷门药上复制，降权仍在但较小（约剩 {sum(RATIO14) / 3:.0%}），因为模型对这些药更没把握。</p></div>
 <div class="slide"><h3>第 5 页 · 结论与下一步</h3>
