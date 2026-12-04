@@ -66,6 +66,7 @@ models() {
   $PY scripts/codex_runner.py --tasks runs/m12c_tasks.jsonl --out runs/m12c --workers "$W"
   $PY scripts/s27_response_function.py build
   $PY scripts/codex_runner.py --tasks runs/m13_tasks.jsonl --out runs/m13 --workers "$W"
+  $PY scripts/codex_runner.py --tasks runs/m13p_tasks.jsonl --out runs/m13p --workers "$W"
 }
 score() {
   $PY scripts/m1a_score.py

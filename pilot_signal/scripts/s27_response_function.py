@@ -48,7 +48,17 @@ def build() -> None:
                     rows.append({"id": f"m13_{u.unit_id}_{ident}_{int(lv * 100):02d}_{m}", "model": m, "effort": "medium", "prompt": pr,
                                  "schema": "scripts/schemas/schema_m5.json", "unit_id": u.unit_id, "ident": ident, "level": lv})
     (ROOT / "runs/m13_tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows))
-    print("M13 tasks", len(rows))
+    # follow-up: the model's prior in the SAME prompt format (real name, early results withheld), replacing M1B as the impression
+    rows_p = []
+    for u in units().itertuples():
+        tum = TUMOR_NAME.get(u.tumor_fine, u.tumor_fine)
+        als = [a for a in str(u.aliases).split("|") if a != u.drug][:8]
+        pr = prompt(f"{u.drug} (other names: {', '.join(als)})", False, None, tum, 0, N, str(u.phases), str(u.first_post)[:4])
+        for m in MODELS:
+            rows_p.append({"id": f"m13p_{u.unit_id}_name_nodata_{m}", "model": m, "effort": "medium", "prompt": pr,
+                           "schema": "scripts/schemas/schema_m5.json", "unit_id": u.unit_id, "ident": "name_nodata", "level": None})
+    (ROOT / "runs/m13p_tasks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows_p))
+    print("M13 tasks", len(rows), "| M13p (same-format prior) tasks", len(rows_p))
 
 
 def impressions() -> pd.DataFrame:
@@ -101,8 +111,36 @@ def score() -> None:
         # gating predicts the name-blind gap is smaller (less negative) near the impression than far from it
         out["trend_name"][m] = boot(pd.concat([near.assign(f=0), far.assign(f=1)]),
                                     lambda d: float(d[d.f == 0]["diff"].mean() - d[d.f == 1]["diff"].mean()))
+    if (ROOT / "runs/m13p/results.jsonl").exists():
+        out["same_format_prior"] = same_format(pd.DataFrame(seg), D)
     (ROOT / "report/m13_response_function.json").write_text(json.dumps(out, indent=2))
     print(json.dumps({k: out[k] for k in ("overall_slope", "name_minus_blind_by_distance", "trend_name")}, indent=1))
+
+
+def same_format(seg: pd.DataFrame, D: pd.DataFrame) -> dict:
+    """Robustness: impression = the model's own no-data forecast in the same prompt format (M13p). Separate RNG."""
+    global RNG
+    main_rng, RNG = RNG, np.random.default_rng(271)
+    n_ok = validate("m13p")
+    tasks = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / "runs/m13p_tasks.jsonl")}
+    pri = pd.DataFrame([{"unit_id": tasks[r["id"]]["unit_id"], "model": tasks[r["id"]]["model"], "prior": float(r["parsed"]["predicted_orr_pct"]) / 100}
+                        for r in map(json.loads, open(ROOT / "runs/m13p/results.jsonl"))])
+    imp = impressions().merge(pri, on=["unit_id", "model"])
+    S = seg.merge(pri, on=["unit_id", "model"])
+    S["drug"] = S.unit_id.map(D.drug)
+    S["bin"] = pd.cut((S.mid - S.prior).abs(), BINS, labels=BIN_LABELS, right=False)
+    out = {"n_calls_ok": n_ok, "corr_with_m1b_impression": {m: round(float(g.impression.corr(g.prior)), 3) for m, g in imp.groupby("model")},
+           "by_distance": {}, "name_minus_blind_by_distance": {}, "trend_name": {}}
+    for m in MODELS:
+        g = S[S.model == m]
+        out["by_distance"][m] = {f"{i}|{b}": {"n_segments": int(len(x)), "slope": round(float(x.slope.mean()), 4)} for (i, b), x in g.groupby(["ident", "bin"], observed=True)}
+        w = g.pivot_table(index=["unit_id", "drug", "mid", "bin"], columns="ident", values="slope", observed=True).reset_index()
+        w["diff"] = w.name - w.blind
+        out["name_minus_blind_by_distance"][m] = {b: boot(x, lambda d: float(d["diff"].mean())) for b, x in w.groupby("bin", observed=True)}
+        near, far = w[w.bin == BIN_LABELS[0]], w[w.bin == BIN_LABELS[-1]]
+        out["trend_name"][m] = boot(pd.concat([near.assign(f=0), far.assign(f=1)]), lambda d: float(d[d.f == 0]["diff"].mean() - d[d.f == 1]["diff"].mean()))
+    RNG = main_rng
+    return out
 
 
 if __name__ == "__main__":

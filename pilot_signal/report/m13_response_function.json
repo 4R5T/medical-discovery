@@ -318,5 +318,163 @@
       0.1891,
       0.3463
     ]
+  },
+  "same_format_prior": {
+    "n_calls_ok": 213,
+    "corr_with_m1b_impression": {
+      "gpt-6-luna": 0.824,
+      "gpt-6.1-terra": 0.964,
+      "gpt-6.2-sol": 0.985
+    },
+    "by_distance": {
+      "gpt-6-luna": {
+        "blind|<10pp": {
+          "n_segments": 109,
+          "slope": 0.6541
+        },
+        "blind|10-20pp": {
+          "n_segments": 92,
+          "slope": 0.5337
+        },
+        "blind|>20pp": {
+          "n_segments": 154,
+          "slope": 0.4221
+        },
+        "name|<10pp": {
+          "n_segments": 109,
+          "slope": 0.5431
+        },
+        "name|10-20pp": {
+          "n_segments": 92,
+          "slope": 0.1967
+        },
+        "name|>20pp": {
+          "n_segments": 154,
+          "slope": 0.1136
+        }
+      },
+      "gpt-6.1-terra": {
+        "blind|<10pp": {
+          "n_segments": 123,
+          "slope": 0.6577
+        },
+        "blind|10-20pp": {
+          "n_segments": 84,
+          "slope": 0.6036
+        },
+        "blind|>20pp": {
+          "n_segments": 148,
+          "slope": 0.6122
+        },
+        "name|<10pp": {
+          "n_segments": 123,
+          "slope": 0.3602
+        },
+        "name|10-20pp": {
+          "n_segments": 84,
+          "slope": 0.2393
+        },
+        "name|>20pp": {
+          "n_segments": 148,
+          "slope": 0.0432
+        }
+      },
+      "gpt-6.2-sol": {
+        "blind|<10pp": {
+          "n_segments": 117,
+          "slope": 0.7274
+        },
+        "blind|10-20pp": {
+          "n_segments": 87,
+          "slope": 0.6977
+        },
+        "blind|>20pp": {
+          "n_segments": 151,
+          "slope": 0.7311
+        },
+        "name|<10pp": {
+          "n_segments": 117,
+          "slope": 0.2938
+        },
+        "name|10-20pp": {
+          "n_segments": 87,
+          "slope": 0.1401
+        },
+        "name|>20pp": {
+          "n_segments": 151,
+          "slope": 0.0109
+        }
+      }
+    },
+    "name_minus_blind_by_distance": {
+      "gpt-6-luna": {
+        "<10pp": [
+          -0.111,
+          -0.2036,
+          0.0282
+        ],
+        "10-20pp": [
+          -0.337,
+          -0.508,
+          -0.1176
+        ],
+        ">20pp": [
+          -0.3084,
+          -0.4591,
+          -0.1338
+        ]
+      },
+      "gpt-6.1-terra": {
+        "<10pp": [
+          -0.2976,
+          -0.3815,
+          -0.175
+        ],
+        "10-20pp": [
+          -0.3643,
+          -0.4448,
+          -0.2433
+        ],
+        ">20pp": [
+          -0.5689,
+          -0.6728,
+          -0.4876
+        ]
+      },
+      "gpt-6.2-sol": {
+        "<10pp": [
+          -0.4336,
+          -0.4905,
+          -0.3537
+        ],
+        "10-20pp": [
+          -0.5576,
+          -0.6256,
+          -0.4994
+        ],
+        ">20pp": [
+          -0.7203,
+          -0.7691,
+          -0.6726
+        ]
+      }
+    },
+    "trend_name": {
+      "gpt-6-luna": [
+        0.1974,
+        0.0307,
+        0.4079
+      ],
+      "gpt-6.1-terra": [
+        0.2714,
+        0.1306,
+        0.4914
+      ],
+      "gpt-6.2-sol": [
+        0.2867,
+        0.2191,
+        0.3871
+      ]
+    }
   }
 }
