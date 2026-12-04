@@ -1,5 +1,5 @@
 // Build the 5-slide teacher deck (no template). Usage: NODE_PATH=<dir with pptxgenjs> APPLY_THEME_JS=<apply_theme.js> node build_deck.js ../../report/teacher_deck.pptx
-// bins.json is written by a small pandas snippet (see report: early-ORR bins of the 71 comparable units). Numbers come from pilot_signal/report/*.json (v4 pipeline).
+// Numbers come from pilot_signal/report/*.json (v4 pipeline).
 const pptxgen = require("pptxgenjs");
 const path = require("path");
 // apply_theme.js ships with the Claude pptx skill (not vendored here): export APPLY_THEME_JS=/path/to/pptx/scripts/apply_theme.js
@@ -9,12 +9,9 @@ const fs = require("fs");
 const R = path.join(__dirname, "../../report/");
 const A = JSON.parse(fs.readFileSync(R + "a_summary.json"));
 const M = JSON.parse(fs.readFileSync(R + "m_summary.json"));
-const X = JSON.parse(fs.readFileSync(R + "s11_extra.json"));
 const M6 = JSON.parse(fs.readFileSync(R + "m6_population.json"));
 const M7 = JSON.parse(fs.readFileSync(R + "m7_population_forecast.json"));
 const M8 = JSON.parse(fs.readFileSync(R + "m8_recognition.json"));
-const M10 = JSON.parse(fs.readFileSync(R + "m10_leak_summary.json"));
-const S22 = JSON.parse(fs.readFileSync(R + "s22_temporal.json"));
 const OUT = process.argv[2] || "deck.pptx";
 
 const THEME = {
@@ -64,7 +61,6 @@ let s = pres.addSlide({ masterName: "DARK", sectionTitle: "问题" });
 s.addText("AI 判断早期肿瘤信号，靠的是证据还是“认识这个药”？", { placeholder: "title" });
 s.addText("可行性试点 · ClinicalTrials.gov 公开数据 · Codex 上的 GPT-6 系列模型", { placeholder: "body" });
 T(s, "如果 AI 要做医学发现，它必须能从新的人体数据里学到东西。我们检验：模型预测“早期试验里某癌种的疗效信号，后来会不会在专门的单药试验中站住”时，有多少本事来自早期数据本身。", { x: 0.7, y: 3.75, w: 11.9, h: 1.1, fontSize: 16, color: C.background1, valign: "top" });
-const r1 = M.m1b.per_model.map((r) => r.nct_recall);
 stat(s, 0.7, 5.1, 3.6, `${A.a1.n_units}`, `个干净的“早期信号→后期结果”单元（${A.a1.n_drugs} 个药）`, false, true);
 // error change when early data is ADDED to the mechanism-only prompt = MAE(mech+data) - MAE(mech only) = -contrast
 const eg = MODELS.map((m) => -M.m4.contrasts[m].evidence_given_mechanism[0] * 100);
@@ -73,7 +69,7 @@ stat(s, 4.8, 5.1, 3.6, "≈0", `已知机制时早期数据的增益：加入后
 const M12s = JSON.parse(fs.readFileSync(R + "m12_evidence_sensitivity.json"));
 const rr = MODELS.map((m) => M12s.name_identity.cells[m].name_n10.sensitivity[0] / M12s.cells[m].blind_n10.sensitivity[0]);
 stat(s, 8.9, 5.1, 3.7, `${Math.round(Math.min(...rr) * 100)}–${Math.round(Math.max(...rr) * 100)}%`, "知道真药名后，预测对早期数据的反应只剩隐藏身份时的这一比例（反事实实验，知名药物；冷门药物约 60%）", false, true);
-s.addNotes("一句话：被测模型对早期信号能否被证实的判断，几乎全部来自它对药物的已有认识；早期人体数据在此之上没有可测的增益。反事实实验显示，知道真药名后它对早期数据的反应只剩隐藏身份时的 18–52%。");
+s.addNotes("一句话：历史试验上，模型的准来自认识药物，早期数据没有可测增益；只改早期数据的反事实实验显示，知道真药名后模型对证据的反应只剩隐藏身份时的 18–52%（知名药物）。");
 
 // ---------- 2. Data and method
 pres.addSection({ title: "方法" });
@@ -97,9 +93,9 @@ steps.forEach(([n, lab], i) => {
 const methods = [
   ["参照", "经验贝叶斯收缩：把小样本缓解率按实体瘤 / 血液肿瘤分别往平均拉"],
   ["模型", "GPT-6 Luna、6.1 Terra、6.2 Sol（Codex，关闭联网与工具，逐次审计）"],
-  ["因子拆解", "身份（药名 / 只给机制 / 完全隐藏）× 证据（给 / 不给早期数据）"],
-  ["对照实验", "记忆探针；只改样本量或对调癌种的扰动；与申办方实际选择比较"],
-  ["数据质量", "独立 agent 4 轮逐条核对原始记录；最终残余错误：早期单元 13%，后续配对 5%"],
+  ["信息拆解", "身份（药名 / 机制 / 隐藏）× 早期数据（给 / 不给）× 后期人群描述（给 / 不给）"],
+  ["反事实实验", "只改早期数据（缓解率 10% vs 50%）；比较隐藏、虚构药名、机制、真药名；不需要后期真值"],
+  ["数据质量", "独立 agent 逐条核对原始记录；残余错误：早期单元 13%，后续配对 5%"],
 ];
 methods.forEach(([k, v], i) => {
   const y = 3.6 + i * 0.62;
@@ -108,34 +104,10 @@ methods.forEach(([k, v], i) => {
 });
 s.addNotes("数据只用 CT.gov 结构化结果；单元 = 一个药在一个癌种上的早期缓解人数/可评价人数。后期结果只取经臂级核对的单药组。");
 
-// ---------- 3. Finding 1: early signals regress
+// ---------- 3. Finding 1: retrospective accuracy comes from recognition
 pres.addSection({ title: "发现" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "发现" });
-s.addText("早期信号会回落但有信息；后续试验大多换了人群", { placeholder: "title" });
-const BIN = JSON.parse(fs.readFileSync(path.join(__dirname, "bins.json")));
-s.addChart(pres.charts.BAR, [
-  { name: "早期原始缓解率", labels: BIN.labels, values: BIN.raw },
-  { name: "后期单药缓解率", labels: BIN.labels, values: BIN.later },
-], {
-  x: 0.6, y: 1.55, w: 7.2, h: 5.1, barDir: "col", barGrouping: "clustered", chartColors: [HEX.accent3, HEX.accent1],
-  showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0%", dataLabelFontSize: 12, dataLabelColor: HEX.dk1, dataLabelFontFace: "+mn-lt",
-  valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, valAxisMaxVal: 0.75, valAxisMinVal: 0,
-  catAxisLabelColor: HEX.accent2, catAxisLabelFontSize: 13, catAxisLabelFontFace: "+mn-lt",
-  showLegend: true, legendPos: "t", legendFontSize: 12, legendFontFace: "+mn-lt", legendColor: HEX.accent2,
-  showTitle: true, title: "按早期原始缓解率分组（单元数见横轴）", titleFontSize: 13, titleColor: HEX.accent2, titleFontFace: "+mn-lt",
-  objectName: "regression chart",
-});
-const a1 = A.a1, a2 = A.a2;
-stat(s, 8.3, 1.7, 4.3, a1.slope_later_on_raw[0].toFixed(2), `回归斜率（95% CI ${a1.slope_later_on_raw[1].toFixed(2)}–${a1.slope_later_on_raw[2].toFixed(2)}）：早期高的会落，低的会升`, true);
-stat(s, 8.3, 3.4, 4.3, a1.auc_confirm.p_orr_ge20.toFixed(2), `早期数据预测“后期 ≥20%”的 AUC；常数基线误差 ${pp(X.a1_slope_robustness.constant_baseline_mae * 100)}，贝叶斯 ${pp(a1.mae_shrunk[0] * 100)} 个百分点`);
-const hi = a2.high_raw_ge30_by_n;
-const sc = M6.spotcheck, pct = (v) => Math.round(v * 100);
-stat(s, 8.3, 5.1, 4.3, `约 ${100 - pct(sc.est_comparable_share)}%`, `后期单药试验换了人群（线数、标志物或场景）的配对比例；模型判读 + 20 对复核，区间 ${100 - pct(sc.est_comparable_share_ci[1])}–${100 - pct(sc.est_comparable_share_ci[0])}%`, true);
-s.addNotes(`早期数据本身有信息（比常数好），回落是统计规律。后续单药试验大多换了人群，所以“证实”主要是药在新人群里的表现。申办方跟进主要看原始值和样本量：早期 ≥30% 的单元，n=5–9 跟进 ${Math.round(hi[0].followed_any * 100)}%，n≥20 跟进 ${Math.round(hi[2].followed_any * 100)}%。`);
-
-// ---------- 4. Finding 2: decomposition
-s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "发现" });
-s.addText("模型的准主要来自认出药和试验；知道药后对新证据反应小得多", { placeholder: "title" });
+s.addText("历史数据里，模型的准来自认出药和试验，测不出它用不用证据", { placeholder: "title" });
 const c7 = (c) => avg(MODELS.map((m) => (c === "abspop" ? M8.cells[m].blind_nodata_abspop : M7.cells[m][c]) * 100));
 const conds = [
   ["什么都不给", c7("blind_nodata_nopop")],
@@ -150,55 +122,78 @@ s.addChart(pres.charts.BAR, [{ name: "平均绝对误差（百分点）", labels
   catAxisOrientation: "maxMin", showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0", dataLabelFontSize: 12, dataLabelColor: HEX.dk1, dataLabelFontFace: "+mn-lt",
   valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, valAxisMinVal: 0, valAxisMaxVal: 22,
   catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 12, catAxisLabelFontFace: "+mn-lt", showLegend: false,
-  showTitle: true, title: `预测具体后期试验单药缓解率的平均绝对误差（越短越准；3 个模型平均，${M7.pairs} 对）`, titleFontSize: 12, titleColor: HEX.accent2, titleFontFace: "+mn-lt",
+  showTitle: true, title: `预测后期试验单药缓解率的平均绝对误差（越短越准；3 个模型平均，${M7.pairs} 对）`, titleFontSize: 12, titleColor: HEX.accent2, titleFontFace: "+mn-lt",
   objectName: "information chart",
 });
-const rf = MODELS.map((m) => M8.recognition[m].drug_named), ra = MODELS.map((m) => M8.recognition_from_abstract[m].drug_named);
-const un = MODELS.map((m) => M8.by_abstract_recognition[`${m}|recognised=False`].abs_pop_plus_data_vs_bayes[0] * 100);
-const ug = MODELS.map((m) => M8.by_abstract_recognition[`${m}|recognised=False`].evidence_gain_given_abs_pop[0] * 100);
+const rf = MODELS.map((m) => M8.recognition[m].drug_named);
 const pr = (xs) => `${Math.round(Math.min(...xs) * 100)}–${Math.round(Math.max(...xs) * 100)}%`;
-T(s, "会被认出；记得结果时更准", { x: 8.7, y: 1.65, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
-const KF = JSON.parse(fs.readFileSync(R + "s23_strong_baseline.json")).knowledge_within_pair_fe;
-const kf = ["mech_nodata_pop", "blind_nodata_pop", "blind_data_pop", "mech_data_pop"].map((c) => KF[c][0] * 100);
-T(s, `药名遮蔽后仍能认出 ${pr(rf)} 的药物。同一配对上，记得该试验结果的模型在给出后期人群描述时准 ${pp(Math.min(...kf))}–${pp(Math.max(...kf))} 个百分点；只给机制时检测不到。`, { x: 8.7, y: 2.05, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
-T(s, "已知身份时", { x: 8.7, y: 3.45, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
+const sc = M6.spotcheck, pct = (v) => Math.round(v * 100);
+T(s, "认得药和试验", { x: 8.7, y: 1.65, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
+T(s, `药名遮蔽后，模型仍能从试验描述里认出 ${pr(rf)} 的药物；信息越接近“这是哪项试验”，误差越低。`, { x: 8.7, y: 2.05, w: 4, h: 1.2, fontSize: 13, color: C.text1, valign: "top" });
+T(s, "早期数据没有增益", { x: 8.7, y: 3.4, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
+T(s, `已知机制时加入早期数据，误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点，置信区间都含 0。`, { x: 8.7, y: 3.8, w: 4, h: 1.0, fontSize: 13, color: C.text1, valign: "top" });
+T(s, "没有同一人群的对照", { x: 8.7, y: 4.95, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
+T(s, `约 ${100 - pct(sc.est_comparable_share)}% 的后续单药试验换了线数、标志物或场景，历史数据里几乎找不到“同一人群复现”的检验。`, { x: 8.7, y: 5.35, w: 4, h: 1.2, fontSize: 13, color: C.text1, valign: "top" });
+s.addNotes("历史试验上，模型的准主要来自认出药和试验；已知身份时早期数据测不出增益；后续试验大多换了人群。所以回顾性准确率回答不了“模型会不会利用新证据”。");
+
+// ---------- 4. Finding 2: counterfactual evidence sensitivity
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "发现" });
+s.addText("反事实实验：知道是哪个药，模型就少看证据", { placeholder: "title" });
 const M12 = JSON.parse(fs.readFileSync(R + "m12_evidence_sensitivity.json"));
-const sb10 = ["gpt-6.1-terra", "gpt-6.2-sol"].map((m) => M12.cells[m].blind_n10.sensitivity[0]), sm10 = ["gpt-6.1-terra", "gpt-6.2-sol"].map((m) => M12.cells[m].mech_n10.sensitivity[0]);
-const sn10 = ["gpt-6.1-terra", "gpt-6.2-sol"].map((m) => M12.name_identity.cells[m].name_n10.sensitivity[0]);
+const M13 = JSON.parse(fs.readFileSync(R + "m13_response_function.json"));
+const M14 = JSON.parse(fs.readFileSync(R + "m14_replication.json"));
+const sens = {
+  "隐藏身份": (m) => M12.cells[m].blind_n10.sensitivity[0],
+  "虚构药名": (m) => M12.controls.cells[m].fake_name_n10.sensitivity[0],
+  "机制描述": (m) => M12.cells[m].mech_n10.sensitivity[0],
+  "真药名": (m) => M12.name_identity.cells[m].name_n10.sensitivity[0],
+  "真药名 + 加权指令": (m) => M12.instruction.cells[m].name_instr_n10.sensitivity[0],
+};
+const labs = Object.keys(sens);
+const SHORT = { "gpt-6-luna": "Luna", "gpt-6.1-terra": "Terra", "gpt-6.2-sol": "Sol" };
+s.addChart(pres.charts.BAR, MODELS.map((m) => ({ name: SHORT[m], labels: labs, values: labs.map((k) => +sens[k](m).toFixed(2)) })), {
+  x: 0.6, y: 1.55, w: 7.6, h: 5.2, barDir: "col", barGrouping: "clustered", chartColors: [HEX.accent3, HEX.accent2, HEX.accent1],
+  showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.00", dataLabelFontSize: 10, dataLabelColor: HEX.dk1, dataLabelFontFace: "+mn-lt",
+  valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, valAxisMinVal: 0, valAxisMaxVal: 0.7,
+  catAxisLabelColor: HEX.dk1, catAxisLabelFontSize: 12, catAxisLabelFontFace: "+mn-lt",
+  showLegend: true, legendPos: "t", legendFontSize: 12, legendFontFace: "+mn-lt", legendColor: HEX.accent2,
+  showTitle: true, title: "只改早期数据时预测跟着动多少（斜率；早期缓解率 10% vs 50%，n=10，71 个单元）", titleFontSize: 12, titleColor: HEX.accent2, titleFontFace: "+mn-lt",
+  objectName: "evidence sensitivity chart",
+});
+const rr10 = MODELS.map((m) => sens["真药名"](m) / sens["隐藏身份"](m));
+const rr14 = MODELS.map((m) => M14.models[m].name_slope[0] / M14.models[m].blind_slope[0]);
+const rho = MODELS.map((m) => M12.confidence_moderation[m].spearman_conf_drop_n10[0]).concat(MODELS.map((m) => M14.models[m].spearman_conf_drop[0]));
+const far = ["gpt-6.1-terra", "gpt-6.2-sol"].map((m) => M13.by_distance[m]["name|>20pp"].slope[0]);
+const ins = MODELS.map((m) => M12.instruction.contrasts[m].instr_minus_name_n60[0]);
 const f2 = (x) => x.toFixed(2);
-T(s, `给机制时加入早期数据，误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点，区间都含 0。反事实实验只改早期数据：Terra、Sol 对数据的反应在隐藏身份时为 ${f2(Math.min(...sb10))}–${f2(Math.max(...sb10))}，给机制 ${f2(Math.min(...sm10))}–${f2(Math.max(...sm10))}，给药名 ${f2(Math.min(...sn10))}–${f2(Math.max(...sn10))}。`, { x: 8.7, y: 3.85, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
-const S23 = JSON.parse(fs.readFileSync(R + "s23_strong_baseline.json"));
-const dc = MODELS.map((m) => S23.llm_vs_feature[m].doubly_clean);
-const lb = dc.map((d) => d.llm_better_than_bayes[0] * 100);
-const lf = MODELS.flatMap((m) => Object.values(S23.llm_minus_each_variant[m].doubly_clean).map((v) => v[0] * 100));
-const lbSig = dc.filter((d) => d.llm_better_than_bayes[1] > 0).length;
-const lbSigDw = dc.filter((d) => d.llm_better_than_bayes_drug_weighted[1] > 0).length;
-const S25 = JSON.parse(fs.readFileSync(R + "s25_retest.json"));
-const lbSigDwAvg = MODELS.filter((m) => S25.results[m].pred_avg.double_negative.llm_vs_bayes_drug_weighted[1] > 0).length;
-T(s, "不给身份时", { x: 8.7, y: 5.25, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
-T(s, `在两种探针都阴性的配对上，“抽象人群 + 早期数据”比贝叶斯准 ${pp(Math.min(...lb))}–${pp(Math.max(...lb))} 个百分点（配对等权 ${lbSig}/3 显著，药物等权 ${lbSigDw}/3，重测平均 ${lbSigDwAvg}/3）；相对同等信息的透明统计模型多 ${Math.round(Math.min(...lf))}–${Math.round(Math.max(...lf))} 个百分点，显著与否取决于统计模型的设定。`, { x: 8.7, y: 5.65, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
-s.addNotes("全场最重要的一页。信息越接近“这是哪项试验”，误差越低；但认出试验不是推理。早期数据单独有信息，已知身份时检测不到增益；“认不出时证据更有用”经直接交互检验不成立，已撤回。记得具体结果与更准的预测相关（逐对关联，非因果）。");
+T(s, "知道真药名，反应大幅变小", { x: 8.7, y: 1.65, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
+T(s, `只剩隐藏身份时的 ${pr(rr10)}（知名药物）、约 ${Math.round(avg(rr14) * 100)}%（另 ${M14.drugs} 个冷门药）。虚构药名不会这样。`, { x: 8.7, y: 2.05, w: 4, h: 1.0, fontSize: 13, color: C.text1, valign: "top" });
+T(s, "越有把握越不看，把握未检出校准", { x: 8.7, y: 3.2, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
+T(s, `降权与自报置信度的相关为 ${f2(Math.min(...rho))}–${f2(Math.max(...rho))}；但置信度与先验准不准未检出关联。离印象超过 20 个百分点的数据，斜率只剩 ${f2(Math.min(...far))}–${f2(Math.max(...far))}。`, { x: 8.7, y: 3.6, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
+T(s, "可以引导", { x: 8.7, y: 5.05, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
+T(s, `一句“按样本量更新”的指令让 n=60 时的斜率回升 ${f2(Math.min(...ins))}–${f2(Math.max(...ins))}；加一句无关的话几乎没有作用。`, { x: 8.7, y: 5.45, w: 4, h: 1.1, fontSize: 13, color: C.text1, valign: "top" });
+s.addNotes("这一页不需要后期真值，所以不受答案泄漏影响。隐藏身份时模型按证据和样本量更新；给出真药名后反应大幅变小，虚构药名不会，说明来自对真实药物的知识。降权跟着模型的自信走，但未检出自信与准确度的关联；与印象冲突越大的证据越被忽略，这正是发现需要的证据。降权是否恰当，要用模型没见过的真值判断。");
 
 // ---------- 5. Conclusion
 pres.addSection({ title: "结论" });
 s = pres.addSlide({ masterName: "DARK", sectionTitle: "结论" });
-s.addText("公开历史试验测不出“AI 从证据中发现”；需要模型没见过答案的测试场", { placeholder: "title" });
+s.addText("历史试验测不出 AI 的发现能力；反事实实验能测，并发现它“知道药就少看证据”", { placeholder: "title" });
 const P = fs.readFileSync(R + "m5_predictions.tsv", "utf8").trim().split("\n");
 const nP = P.length - 1;
 const cols = [
-  ["结论", "公开历史试验里，模型的准主要来自认出药和试验，后续试验又大多换了人群；已知身份时早期证据测不出增益；反事实实验显示，知道药名后模型越自信越不看新证据。这套数据测不出发现能力，但指向了下一个问题：跨人群迁移。"],
-  ["已经做了", `前瞻预测登记：${nP} 对“早期单元→尚未出结果的单药后续试验”（多数 2027–2028 完成），其中 ${M10.clean_pairs} 对经探针未见已发表结果；贝叶斯、透明统计基线与 3 个模型的预测（含因子条件）已存档，分析规则已预注册。`],
-  ["想请老师判断", "① 用院内数据检验“跨人群迁移”：在模型没见过的本院亚人群上预测疗效，可行吗（病种、年份、IRB）；② 后期缓解率作“证实”标准是否站得住；③ 愿否定期给出专家预测作人类基线。"],
+  ["结论", "历史试验上的准确率来自认出药和试验，测不出证据利用。反事实实验能测：知道药名后模型对证据的反应大幅降低，越自信降得越多，而这份自信未检出校准；与印象冲突的证据最容易被忽略。"],
+  ["已经做了", `${nP} 对“早期单元 → 尚未出结果的后续试验”的预测已存档并预注册（多数 2027–2028 揭晓）；反事实证据敏感度可作为不受答案泄漏影响的评估指标。`],
+  ["想请老师判断", "① 能否用院内数据检验“跨人群迁移”（病种、年份、IRB）；② 后期缓解率作“证实”标准是否站得住；③ 是否愿意给出专家预测作人类基线。"],
 ];
-const big = [[`${pr(rf)}`, "药名遮蔽后仍能认出药物的试验比例"], [`${nP}`, "对已登记的前瞻预测"], ["3", "件事想请老师判断"]];
+const big = [[pr(rr10), "知道药名后对证据的反应，相对隐藏身份"], [`${nP}`, "对已登记的前瞻预测"], ["3", "件事想请老师判断"]];
 cols.forEach(([k, v], i) => {
   const x = 0.7 + i * 4.05;
   T(s, big[i][0], { x, y: 2.95, w: 3.75, h: 0.85, fontSize: 44, bold: true, color: i === 0 ? C.accent1 : C.background1, objectName: "closing stat " + i });
   T(s, big[i][1], { x, y: 3.8, w: 3.75, h: 0.4, fontSize: 13, color: C.accent3 });
   T(s, k, { x, y: 4.35, w: 3.75, h: 0.45, fontSize: 17, bold: true, color: i === 0 ? C.accent1 : C.background1 });
-  T(s, v, { x, y: 4.85, w: 3.75, h: 2.2, fontSize: 16, color: C.background1, valign: "top" });
+  T(s, v, { x, y: 4.85, w: 3.75, h: 2.2, fontSize: 15, color: C.background1, valign: "top" });
 });
-s.addNotes("结论先说：公开历史数据测不出模型对证据的利用，因为答案和人群信息已在模型里。已做的是有泄漏标记的前瞻登记；下一步是在院内数据上检验跨人群迁移。");
+s.addNotes("结论：公开历史数据测不出发现能力；反事实证据敏感度能测，并显示被测模型知道药名后对证据大幅降权。下一步是用模型没见过的真值（前瞻登记、院内数据）判断这种降权是否恰当。");
 
 (async () => {
   await pres.writeFile({ fileName: OUT });
