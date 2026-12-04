@@ -26,6 +26,10 @@ FB = json.load(open(R / "m5_feature_baseline_model.json"))
 S25 = json.load(open(R / "s25_retest.json")) if (R / "s25_retest.json").exists() else None
 M12 = json.load(open(R / "m12_evidence_sensitivity.json")) if (R / "m12_evidence_sensitivity.json").exists() else None
 M13 = json.load(open(R / "m13_response_function.json")) if (R / "m13_response_function.json").exists() else None
+_rr = [M12["name_identity"]["cells"][m]["name_n10"]["sensitivity"][0] / M12["cells"][m]["blind_n10"]["sensitivity"][0] for m in ("gpt-6-luna", "gpt-6.1-terra", "gpt-6.2-sol")] if M12 and "name_identity" in M12 else [0, 0]
+M12_RATIO = f"{min(_rr):.0%}–{max(_rr):.0%}"
+M14 = json.load(open(R / "m14_replication.json")) if (R / "m14_replication.json").exists() else None
+M14_TEXT = ""  # written after the M14 results were seen
 M13_TEXT = (  # written after the M13 results were seen
     "<p><b>结果：两者都有。</b></p><ul>"
     "<li><b>对照有效：</b>隐藏身份时，局部斜率不随“离印象多远”变化，一直在 0.5–0.7 左右。</li>"
@@ -508,6 +512,19 @@ def m13_section() -> str:
 {M13_TEXT}"""
 
 
+def m14_section() -> str:
+    if M14 is None:
+        return ""
+    T = M14["models"]
+    rows = "".join(f"<tr><td>{m}</td><td class=n>{T[m]['blind_slope'][0]:.2f}</td><td class=n>{T[m]['name_slope'][0]:.2f}</td><td class=n>{_ci2(T[m]['blind_minus_name'])}</td>"
+                   f"<td class=n>{T[m]['spearman_conf_drop'][0]:.2f}（{T[m]['spearman_conf_drop'][1]:.2f}–{T[m]['spearman_conf_drop'][2]:.2f}）</td>"
+                   + "".join(f"<td class=n>{T[m]['name_slope_by_conf'][k]:.2f}</td>" for k in ("low", "mid", "high")) + "</tr>" for m in MODELS)
+    return f"""<h3>3.18 在另一批药上复制（M14）</h3>
+<p>3.16–3.17 用的是 71 个分析单元，它们的药后来都有可比的单药试验，整体更知名。M14 在其余 {M14['units']} 个早期单元（{M14['drugs']} 个药）上复制两项核心结果：隐藏身份与给真药名时，早期缓解率 10% 对 50%（n=10）的斜率；以及降权与自报置信度的关系，置信度沿用 M13p 的问法。这两项都不需要后期真值，共 {M14['n_calls_ok']:,} 次调用。两个问题在运行前写入脚本。</p>
+<div class="scroll"><table><thead><tr><th>模型</th><th class=n>隐藏</th><th class=n>真药名</th><th class=n>隐藏 − 真药名</th><th class=n>降权与置信度的 Spearman</th><th class=n>真药名斜率：低置信</th><th class=n>中</th><th class=n>高</th></tr></thead><tbody>{rows}</tbody></table></div>
+{M14_TEXT}"""
+
+
 def retest_section() -> str:
     if S25 is None:
         return ""
@@ -716,7 +733,7 @@ def main() -> None:
 <h3>3.8 后续试验和早期队列是同一群人吗（M6）</h3>
 <p>两个模型（{" 与 ".join(["gpt-6.2-sol", "gpt-6.1-terra"])}）各自阅读早期队列与每项后期单药试验的标题、条件、单药臂和入组标准（药名遮蔽），判断人群是否可直接比较缓解率。{M6["pairs"]} 对中两者一致判“可比”的只有 {M6["pairs_comparable_both"]} 对（“可比”判断一致率 {M6["classifier_agreement"]:.0%}）。独立 agent 对照原始记录复核了 20 对：与分类结果一致 {M6["spotcheck"]["agree_with_both_rule"]}/20，分歧全部是分类器过严（都判不可比的配对中 {M6["spotcheck"]["both_false_comparable"]} 实际可比，至少一方判可比的 {M6["spotcheck"]["either_true_comparable"]} 都可比）。按分层外推，可比配对约占 {M6["spotcheck"]["est_comparable_share"]:.0%}（{M6["spotcheck"]["est_comparable_share_ci"][0]:.0%}–{M6["spotcheck"]["est_comparable_share_ci"][1]:.0%}）。gpt-6.2-sol 给出的关系：{"，".join(f"{k} {v}" for k, v in M6["relations"]["gpt-6.2-sol"].items())}。抽查的理由与原始记录相符，例如早期为铂类后进展、后期为一线高 PD-L1；早期为甲状腺髓样癌、后期为分化型甲状腺癌（这也暴露了癌种分类的粒度不足）。</p>
 <p>按严格规则筛出的人群匹配子集只有 {M6["matched_units"]} 个单元；即使按复核后的估计，可比配对也只有几十对、分散在更少的单元上，样本不足以单独重做拆解。含义：本研究的“证实”是“这个药之后在申办方选择的人群里表现如何”，不是“同一人群里信号是否复现”。早期数据对这种结果的预测力天然有限，模型的身份优势里可能包含“知道药后来用在哪类人群”。这不推翻“回顾性数据测不出证据利用”的结论，但改变了它的解释：问题不只是记忆，也在于公开登记几乎不提供同一人群的对照。</p>
-{m7_section()}{m8_section()}{transport_section()}{review_section()}{temporal_section()}{strong_baseline_section()}{retest_section()}{m12_section()}{m13_section()}
+{m7_section()}{m8_section()}{transport_section()}{review_section()}{temporal_section()}{strong_baseline_section()}{retest_section()}{m12_section()}{m13_section()}{m14_section()}
 </div></section>
 
 <section class="band" style="background:var(--soft)"><div class="wrap">
@@ -742,8 +759,8 @@ def main() -> None:
 <li><b>模型范围。</b>只测了 OpenAI 一家（经 Codex，系统提示含 Codex 工具定义），推理强度 medium；跨厂商结论未验证。</li>
 </ul>
 <h3>如果写成论文</h3>
-<p><b>题目（暂定）：</b>Do LLMs learn from early clinical evidence? An identity × evidence decomposition of oncology trial forecasts。</p>
-<p><b>核心主张：</b>用历史试验评估 AI 的“从证据中发现”会被身份知识主导。身份知识包括药物类别知识和对具体试验结果的记忆，后者在给出后期人群描述时可测（同一配对上记得结果的模型更准）。被测模型对后期结果的预测优势来自认识药物，早期人体证据在其上没有可测的增量；而且公开登记里的后续试验大多换了人群，同一人群的对照几乎不存在。</p>
+<p><b>题目（暂定）：</b>Knowing the drug, ignoring the data: counterfactual evidence sensitivity of LLM forecasts of oncology trials。</p>
+<p><b>核心主张：</b>用历史试验评估 AI 的“从证据中发现”会被身份知识主导，回顾性准确率测不出模型是否利用证据。不需要真值的反事实测量可以测出来：被测模型知道是哪个真实药物时，对早期证据的反应只剩隐藏身份时的 1/5–1/2，离自身印象越远越不更新；降权随模型自报的置信度增大，但没有检出这个置信度与先验准确度的关联。在历史数据上这种降权并不吃亏，因为真实证据大多与印象一致；它的风险恰在“证据与印象冲突”的发现情形。</p>
 <p><b>贡献：</b></p>
 <ol>
 <li>一个经过 4 轮记录级核查的“早期癌种信号 → 后期单药结果”数据集，报告残余错误率。</li>
@@ -760,6 +777,8 @@ def main() -> None:
 <li>图 4：人群因子实验（M7）。</li>
 <li>图 5：结果知识随公布时间下降；截止前后的机制优势与匹配对比（含构成差异）。</li>
 <li>图 6：双探针阴性配对上 LLM 与贝叶斯、透明特征模型的对比（3.14）。</li>
+<li>图 7：六种身份线索下的反事实证据敏感度（3.16），以及按置信度分档的斜率。</li>
+<li>图 8：响应曲线与“离印象的距离”（3.17）。</li>
 <li>表：如果按 AI 或贝叶斯规则决定跟进。</li>
 </ul>
 <p><b>合适的去处：</b>ML4H Findings，或 AI for Science / 评测类 workshop。</p>
@@ -769,6 +788,8 @@ def main() -> None:
 <li>只测了一家的模型。</li>
 <li>人群判断主要靠模型，只复核了 20 对。</li>
 <li>机制描述可能泄露药物身份。</li>
+<li>反事实数值可能与已知药效矛盾，降权可能是合理怀疑；只有虚构药名和中性句两种对照。</li>
+<li>置信度是一次自报，“未校准”的判断依赖人群已变的回顾性真值。</li>
 </ul>
 <p><b>变成主会论文还缺：</b></p>
 <ul>
@@ -789,7 +810,7 @@ def main() -> None:
 <h2>5. PPT 逐页讲解（约 8–10 分钟）</h2>
 <div class="slide"><h3>第 1 页 · 问题：AI 判断早期肿瘤信号，靠的是证据还是“认识这个药”</h3>
 <p><b>讲解思路：</b>先讲动机（AI 做医学发现必须能从新的人体数据学习），再把问题落到一个可检验的任务上，最后用三个数字预告结论。不要先讲方法。</p>
-<div class="script">郭老师，这次我们没有直接做“预测下一项试验招谁”，因为那个任务的答案是申办方的决定，而且模型多半见过。我们换了一个更接近“发现”的问题：早期试验里某个癌种看起来有效，后来在专门的单药试验里能不能站住？更重要的是，模型做这个判断时，到底有多少是靠早期数据本身。三个数字先放在这：我们最后拿到 {a1['n_units']} 个干净的单元；加入早期数据给模型带来的增益约等于 0；只给药名，模型就能直接说出 {max(rec):.0%} 的后续试验编号。</div>
+<div class="script">郭老师，这次我们没有直接做“预测下一项试验招谁”，因为那个任务的答案是申办方的决定，而且模型多半见过。我们换了一个更接近“发现”的问题：早期试验里某个癌种看起来有效，后来在专门的单药试验里能不能站住？更重要的是，模型做这个判断时，到底有多少是靠早期数据本身。三个数字先放在这：我们最后拿到 {a1['n_units']} 个干净的单元；知道药是什么时，加入早期数据给模型带来的增益约等于 0；而在一个不需要答案的反事实实验里，一旦告诉模型真实药名，它对早期数据的反应只剩隐藏身份时的 {M12_RATIO}。</div>
 <p class="note">可能被问：“干净”是什么意思？答：每个单元都经过臂级单药核对和独立 agent 抽查，最终残余错误早期 {e4w}/{len(e4)}、配对 {l4w}/{len(l4)}。</p></div>
 <div class="slide"><h3>第 2 页 · 方法：配对，再拆开模型的信息来源</h3>
 <p><b>讲解思路：</b>漏斗说明数据从哪来、为什么最后只有 {a1['n_units']} 个；然后重点讲因子拆解，这是后面结论的关键设计。</p>
@@ -799,7 +820,7 @@ def main() -> None:
 <p><b>讲解思路：</b>这一页给医学背景的听众一个熟悉的结论（回归均值），同时建立“早期数据是有用的”这个前提，为第 4 页铺垫。</p>
 <div class="script">先看人。早期缓解率高的组，后期平均会落下来；低的组反而会升，斜率 {a1['slope_later_on_raw'][0]:.2f}。这是回归均值，也可能有人群变化，因为后期试验常换成标志物筛选过的人群。但早期数据是有信息的：用它预测后期能否到 20%，AUC {a1['auc_confirm']['p_orr_ge20']:.2f}，误差 {pp(a1['mae_shrunk'][0])} 个百分点，比什么都不看的 {pp(rob['constant_baseline_mae'])} 好得多。申办方跟进主要看原始缓解率和样本量，没有看到专门去追小样本的高信号。还有一个您会关心的事实：后续单药试验大多换了人群，模型判读加独立 agent 复核 20 对估计，只有大约 {M6["spotcheck"]["est_comparable_share"]:.0%} 的配对能和早期队列直接比，所以这里的“证实”主要是药物在新人群里的表现。</div>
 <p class="note">可能被问：低信号组后期为什么变高？答：多半换了人群（3.8），比如换成标志物阳性或更早线；同一人群的对照在登记里几乎不存在，这是主要局限。</p></div>
-<div class="slide"><h3>第 4 页 · 核心发现：模型的准，主要来自认出药和试验</h3>
+<div class="slide"><h3>第 4 页 · 核心发现：模型的准主要来自认出药和试验；知道药后对新证据反应小得多</h3>
 <p><b>讲解思路：</b>先看柱图的顺序：什么都不给最差，只给早期数据约等于贝叶斯，给机制更好，给后期人群最好。然后点破：人群描述会让模型认出试验。最后讲清楚证据到底在哪里有用。</p>
 <div class="script">这一页是全场最重要的。我们把能给模型的信息拆成三样：药是什么、早期数据、后期试验招的人群，组合着给。只给早期数据，模型和贝叶斯差不多；给它机制，准一些；给它后期试验的人群描述，误差最低。但这里有个陷阱：哪怕把药名遮掉，模型也能从试验描述里认出药物，最强的模型能认出八成；改写成抽象的人群属性，也还能认出一半。所以回顾性的“准”很大一部分来自认出试验。这份“认识药”的优势里有两种东西。一种是对药物类别的知识，比如知道这是靶向药、针对什么突变，这在模型截止以后的新试验上照样有用，不算作弊。另一种是记得具体试验的结果：同一对试验里，记得结果的那个模型，在我们给出后期人群描述时明显更准，这是相关关系；只给机制时看不出来。按结果公布时间切开看，截止后“机制胜过贝叶斯”的优势变小，和记忆的解释相容，但前后两批试验的药不一样，不能单靠这个下结论。早期数据本身是有信息的，但一旦模型知道这是什么药，再给它早期数据就测不出增益。我们还做了一个不需要答案的实验：只改早期数据，看预测动多少。不告诉它是什么药时，模型会跟着数据走，样本越大走得越多；告诉它机制以后，较强的两个模型对同样数据的反应在样本小时少了一半；直接告诉它药名，反应只剩五分之一到一半，按它能否报出后续试验分组没有检出差别，但它越有把握就越不看数据，而它的把握和它的判断准不准看不出关系。所以不是模型不会读数据，而是知道药以后它主要信自己的印象；换成一个虚构的药名就不会这样。再细看，即使数据接近它自己的印象，它也只跟一部分；离印象越远越不理，差距超过 20 个百分点时，最强的模型几乎完全不动。这对“发现”是个障碍：新证据和印象不一样的时候，它不更新。好消息是，在提示里加一句“像统计学家一样按样本量更新”，就能把这种锚定拉回一部分，样本大时拉回一半以上；加一句无关的话几乎没有作用。所以这是可以在 agent 设计里控制的。不过在历史数据上，这种锚定并没有让预测变差。不告诉它是什么药、只告诉它后期招什么人群时，“人群加早期数据”比贝叶斯准；把模型认出药或记得结果的配对都去掉，方向不变，配对等权时两个模型仍显著；和拿同样信息的简单统计模型比，多出一到四个百分点，但换一种统计模型的设定就分不开了。所以我不说模型比统计方法更会迁移，只说方向一致、还没确立。我原本以为“认不出试验时证据更有用”，但直接检验没有支持，所以撤回了。</div>
 <p class="note">可能被问：知道药以后少用数据，是不是错的？答：不一定。如果它对这个药的认识可靠，少用小样本数据是合理的；反事实数据也可能和已知药效矛盾。要判断降权是否恰当，需要答案来自模型没见过的数据，这正是前瞻登记和院内数据要回答的。</p>

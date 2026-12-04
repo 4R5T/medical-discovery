@@ -70,8 +70,10 @@ stat(s, 0.7, 5.1, 3.6, `${A.a1.n_units}`, `个干净的“早期信号→后期�
 const eg = MODELS.map((m) => -M.m4.contrasts[m].evidence_given_mechanism[0] * 100);
 const sgn = (x) => (x > 0 ? "+" : "") + pp(x);
 stat(s, 4.8, 5.1, 3.6, "≈0", `已知机制时早期数据的增益：加入后误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点`, true, true);
-stat(s, 8.9, 5.1, 3.7, `${Math.round(Math.max(...r1) * 100)}%`, "只给药名，记忆最强的模型能报出后续单药试验编号的比例", false, true);
-s.addNotes("一句话：被测模型对早期信号能否被证实的判断，几乎全部来自它对药物的已有认识；早期人体数据在此之上没有可测的增益。");
+const M12s = JSON.parse(fs.readFileSync(R + "m12_evidence_sensitivity.json"));
+const rr = MODELS.map((m) => M12s.name_identity.cells[m].name_n10.sensitivity[0] / M12s.cells[m].blind_n10.sensitivity[0]);
+stat(s, 8.9, 5.1, 3.7, `${Math.round(Math.min(...rr) * 100)}–${Math.round(Math.max(...rr) * 100)}%`, "知道真药名后，预测对早期数据的反应只剩隐藏身份时的这一比例（反事实实验）", false, true);
+s.addNotes("一句话：被测模型对早期信号能否被证实的判断，几乎全部来自它对药物的已有认识；早期人体数据在此之上没有可测的增益。反事实实验显示，知道真药名后它对早期数据的反应只剩隐藏身份时的 18–52%。");
 
 // ---------- 2. Data and method
 pres.addSection({ title: "方法" });
