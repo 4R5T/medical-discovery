@@ -190,6 +190,8 @@ def score() -> None:
         out["conflict_analysis"] = conflict_analysis()
     if (ROOT / "runs/m12c/results.jsonl").exists():
         out["controls"] = controls(S, D)
+    if (ROOT / "runs/m13p/results.jsonl").exists():
+        out["confidence_moderation"] = confidence_moderation(S, D)
     (ROOT / "report/m12_evidence_sensitivity.json").write_text(json.dumps(out, indent=2))
     S.to_csv(ROOT / "report/m12_sensitivity_by_unit.tsv", sep="\t", index=False)
     print(json.dumps(out, indent=1))
@@ -317,6 +319,37 @@ def controls(S: pd.DataFrame, D: pd.DataFrame) -> dict:
         w.columns = [f"{i}_n{n}" for i, n in w.columns]
         w = w.reset_index()
         out["contrasts"][m] = {f"{k}_n{n}": boot(w, lambda d, a=a, b=b, n=n: float((d[f"{a}_n{n}"] - d[f"{b}_n{n}"]).mean())) for k, (a, b) in pairs.items() for n in NS}
+    RNG = main_rng
+    return out
+
+
+def confidence_moderation(S: pd.DataFrame, D: pd.DataFrame) -> dict:
+    """Exploratory, added after M13p. Moderator = the model's self-reported confidence when forecasting from the real name
+    with early results withheld (M13p, same prompt format). (1) Does the name-condition down-weighting grow with confidence?
+    (2) Is that confidence calibrated, i.e. is the no-data prior closer to the pooled later ORR when confidence is high?
+    Spearman correlations with drug bootstrap; confidence terciles within model (separate RNG)."""
+    global RNG
+    main_rng, RNG = RNG, np.random.default_rng(266)
+    t13 = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / "runs/m13p_tasks.jsonl")}
+    C = pd.DataFrame([{"unit_id": t13[r["id"]]["unit_id"], "model": t13[r["id"]]["model"], "conf": float(r["parsed"]["confidence"]),
+                       "prior": float(r["parsed"]["predicted_orr_pct"]) / 100} for r in map(json.loads, open(ROOT / "runs/m13p/results.jsonl"))])
+    A = pd.concat([S[["unit_id", "model", "ident", "n", "sens", "drug"]], _sens("m12n", D)[["unit_id", "model", "ident", "n", "sens", "drug"]]])
+    w = A.pivot_table(index=["unit_id", "model", "drug"], columns=["ident", "n"], values="sens")
+    w.columns = [f"{i}_n{n}" for i, n in w.columns]
+    w = w.reset_index().merge(C, on=["unit_id", "model"])
+    w["truth"] = w.unit_id.map(D.later_mono_responders / D.later_mono_evaluable)
+    w["prior_err"] = (w.prior - w.truth).abs()
+    sp = lambda a, b: (lambda d: float(d[a].corr(d[b], method="spearman")))
+    out = {}
+    for m in MODELS:
+        g = w[w.model == m].assign(drop10=lambda d: d.blind_n10 - d.name_n10, drop60=lambda d: d.blind_n60 - d.name_n60)
+        g["tercile"] = pd.qcut(g.conf.rank(method="first"), 3, labels=["low", "mid", "high"])
+        out[m] = {"conf_mean": round(float(g.conf.mean()), 3),
+                  "spearman_conf_drop_n10": boot(g, sp("conf", "drop10")), "spearman_conf_drop_n60": boot(g, sp("conf", "drop60")),
+                  "name_slope_n10_by_conf": {str(k): round(float(x.name_n10.mean()), 4) for k, x in g.groupby("tercile", observed=True)},
+                  "blind_slope_n10_by_conf": {str(k): round(float(x.blind_n10.mean()), 4) for k, x in g.groupby("tercile", observed=True)},
+                  "spearman_conf_prior_error": boot(g, sp("conf", "prior_err")),
+                  "prior_error_by_conf": {str(k): round(float(x.prior_err.mean()), 4) for k, x in g.groupby("tercile", observed=True)}}
     RNG = main_rng
     return out
 

@@ -1142,5 +1142,106 @@
         ]
       }
     }
+  },
+  "confidence_moderation": {
+    "gpt-6-luna": {
+      "conf_mean": 0.567,
+      "spearman_conf_drop_n10": [
+        0.2929,
+        0.0334,
+        0.5274
+      ],
+      "spearman_conf_drop_n60": [
+        0.2733,
+        0.0683,
+        0.4791
+      ],
+      "name_slope_n10_by_conf": {
+        "low": 0.2615,
+        "mid": 0.1065,
+        "high": 0.1656
+      },
+      "blind_slope_n10_by_conf": {
+        "low": 0.3396,
+        "mid": 0.338,
+        "high": 0.3573
+      },
+      "spearman_conf_prior_error": [
+        0.0153,
+        -0.2812,
+        0.213
+      ],
+      "prior_error_by_conf": {
+        "low": 0.101,
+        "mid": 0.1237,
+        "high": 0.115
+      }
+    },
+    "gpt-6.1-terra": {
+      "conf_mean": 0.476,
+      "spearman_conf_drop_n10": [
+        0.4508,
+        0.2311,
+        0.6613
+      ],
+      "spearman_conf_drop_n60": [
+        0.5564,
+        0.3485,
+        0.7833
+      ],
+      "name_slope_n10_by_conf": {
+        "low": 0.1927,
+        "mid": 0.112,
+        "high": 0.0781
+      },
+      "blind_slope_n10_by_conf": {
+        "low": 0.4854,
+        "mid": 0.4652,
+        "high": 0.5385
+      },
+      "spearman_conf_prior_error": [
+        -0.1188,
+        -0.4088,
+        0.21
+      ],
+      "prior_error_by_conf": {
+        "low": 0.1304,
+        "mid": 0.0512,
+        "high": 0.0962
+      }
+    },
+    "gpt-6.2-sol": {
+      "conf_mean": 0.676,
+      "spearman_conf_drop_n10": [
+        0.6773,
+        0.4967,
+        0.8031
+      ],
+      "spearman_conf_drop_n60": [
+        0.7064,
+        0.5563,
+        0.8433
+      ],
+      "name_slope_n10_by_conf": {
+        "low": 0.1885,
+        "mid": 0.0718,
+        "high": 0.0382
+      },
+      "blind_slope_n10_by_conf": {
+        "low": 0.5375,
+        "mid": 0.5435,
+        "high": 0.5708
+      },
+      "spearman_conf_prior_error": [
+        -0.1482,
+        -0.4143,
+        0.1359
+      ],
+      "prior_error_by_conf": {
+        "low": 0.0821,
+        "mid": 0.0849,
+        "high": 0.0898
+      }
+    }
   }
 }
