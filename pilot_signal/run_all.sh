@@ -64,6 +64,8 @@ models() {
   $PY scripts/codex_runner.py --tasks runs/m12i_tasks.jsonl --out runs/m12i --workers "$W"
   $PY scripts/codex_runner.py --tasks runs/m12r_tasks.jsonl --out runs/m12r --workers "$W"
   $PY scripts/codex_runner.py --tasks runs/m12c_tasks.jsonl --out runs/m12c --workers "$W"
+  $PY scripts/s27_response_function.py build
+  $PY scripts/codex_runner.py --tasks runs/m13_tasks.jsonl --out runs/m13 --workers "$W"
 }
 score() {
   $PY scripts/m1a_score.py
@@ -82,6 +84,7 @@ score() {
   [ -f runs/m11/results.jsonl ] && $PY scripts/s23_strong_baseline.py > /dev/null
   [ -f runs/m8f2/results.jsonl ] && $PY scripts/s25_retest.py score > /dev/null
   [ -f runs/m12/results.jsonl ] && $PY scripts/s26_evidence_sensitivity.py score > /dev/null
+  [ -f runs/m13/results.jsonl ] && $PY scripts/s27_response_function.py score > /dev/null
   $PY scripts/s13_report.py
 }
 case "$stage" in
