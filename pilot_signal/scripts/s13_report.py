@@ -10,6 +10,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
 from s15_population_forecast import pairs  # noqa: E402
+from s21_score_prospective import AMENDMENT2_EXCLUDE  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 R = ROOT / "report"
@@ -187,9 +188,12 @@ def prospective_pubmed() -> str:
     pr = S29["prospective"]
     hit = pr["clean_with_results_article"]
     assert [h["nct"] for h in hit] == ["NCT04822337"], "the sentence below describes NCT04822337; rewrite it if the PubMed check changes"
+    assert set(AMENDMENT2_EXCLUDE) == {h["nct"] for h in hit}
+    prim = P5[P5.clean_prospective & ~P5.later_nct.isin(AMENDMENT2_EXCLUDE)]
     which = "；".join(f"{h['nct']}（{h['pairs']} 对），{h['first_public'][:7]} 发表" for h in hit)
     return (f"PubMed 复核：主集合 {pr['clean_trials']} 项试验中，{len(hit)} 项已有报告缓解结果的论文：{which}，而且它是 belantamab 与 KRd 的联合用药试验，登记表把它的分组误当成单药组；"
-            f"泄漏探针标记的 {pr['flagged_by_leak_probe']} 项中，{pr['flagged_with_results_like_article']} 项在 PubMed 有结果类文章。这一对是否作为记录在案的偏离排除，需要在打分前决定。")
+            f"按预注册修订 2（2026-12-04，任何一对可打分之前）把它移出主集合，主集合现为 {len(prim)} 对 / {prim.later_nct.nunique()} 项试验 / {prim.drug.nunique()} 个药，放回后的结果作为敏感性分析单独报告。"
+            f"泄漏探针标记的 {pr['flagged_by_leak_probe']} 项中，{pr['flagged_with_results_like_article']} 项在 PubMed 有结果类文章。")
 
 
 SLIDE_PLAN = [

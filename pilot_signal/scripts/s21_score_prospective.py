@@ -3,6 +3,7 @@
 Fetches the registry's later trials from the CT.gov current API, extracts monotherapy ORR with the frozen v4 parser,
 and computes the pre-registered contrasts H1-H4 (drug-weighted MAE, drug bootstrap) when enough pairs are scorable,
 plus the secondary contrasts H5-H6 of amendment 1 (matched identity cue; LLM vs registered feature baseline).
+Amendment 2 removes one mislabelled combination trial from the primary set.
 Interim runs only report counts. `--dry-run-retrospective` scores the same pipeline on retrospective M7/M8 pairs
 (known outcomes) to check the code path.
 Usage: python scripts/s21_score_prospective.py [--final] [--dry-run-retrospective]
@@ -28,6 +29,9 @@ HYP = {"H1": ("bayes", "mech_nodata_nopop"), "H2": ("mech_nodata_nopop", "m5_mas
        "H3": ("bayes", "blind_data_abspop"), "H4": ("blind_nodata_abspop", "blind_data_abspop")}
 # amendment 1 (2026-12-03, after the retrospective second review, before any prospective outcome): secondary contrasts
 HYP2 = {"H5": ("blind_nodata_nopop", "mech_nodata_nopop"), "H6": ("feature", "blind_data_abspop")}
+# amendment 2 (2026-12-04, before any primary pair was scorable): drop a combination trial mislabelled as single-agent whose
+# response results were already published (PubMed check, s29_pubmed.py); the original 46-pair set is a sensitivity analysis
+AMENDMENT2_EXCLUDE = {"NCT04822337": "belantamab + KRd combination, not single-agent; results published 2026-02-20 (PMID 41719502)"}
 
 
 def later_orr(rec: dict, aliases: set, tumor: tuple) -> tuple[int, int] | None:
@@ -105,12 +109,13 @@ def main() -> None:
         truth.append(rn[0] / rn[1] if rn else np.nan)
     T["truth"] = truth
     T = T.rename(columns={"bayes_pred": "shrunk_orr"})
-    primary = T[T.clean_prospective]
+    primary = T[T.clean_prospective & ~T.later_nct.isin(AMENDMENT2_EXCLUDE)]
     out = {"run_date": str(dt.date.today()), "scorable_primary": int(primary.truth.notna().sum()), "scorable_all": int(T.truth.notna().sum()),
-           "primary_pairs": int(len(primary))}
+           "primary_pairs": int(len(primary)), "excluded_amendment2": AMENDMENT2_EXCLUDE}
     if args.final or out["scorable_primary"] >= MIN_PAIRS:
         out["primary"] = analyse(primary)
         out["sensitivity_all_pairs"] = analyse(T)
+        out["sensitivity_amendment2_pair_included"] = analyse(T[T.clean_prospective])
         out["secondary_amendment1"] = analyse(primary, HYP2)
     else:
         out["note"] = f"interim: fewer than {MIN_PAIRS} scorable primary pairs; effects not reported (see PREREGISTRATION.md)"
