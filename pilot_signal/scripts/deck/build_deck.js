@@ -69,7 +69,7 @@ stat(s, 0.7, 5.1, 3.6, `${A.a1.n_units}`, `个干净的“早期信号→后期�
 // error change when early data is ADDED to the mechanism-only prompt = MAE(mech+data) - MAE(mech only) = -contrast
 const eg = MODELS.map((m) => -M.m4.contrasts[m].evidence_given_mechanism[0] * 100);
 const sgn = (x) => (x > 0 ? "+" : "") + pp(x);
-stat(s, 4.8, 5.1, 3.6, "≈0", `已知身份时早期数据的增益：加入后误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点`, true, true);
+stat(s, 4.8, 5.1, 3.6, "≈0", `已知机制时早期数据的增益：加入后误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点`, true, true);
 stat(s, 8.9, 5.1, 3.7, `${Math.round(Math.max(...r1) * 100)}%`, "只给药名，记忆最强的模型能报出后续单药试验编号的比例", false, true);
 s.addNotes("一句话：被测模型对早期信号能否被证实的判断，几乎全部来自它对药物的已有认识；早期人体数据在此之上没有可测的增益。");
 
@@ -157,22 +157,24 @@ const ug = MODELS.map((m) => M8.by_abstract_recognition[`${m}|recognised=False`]
 const pr = (xs) => `${Math.round(Math.min(...xs) * 100)}–${Math.round(Math.max(...xs) * 100)}%`;
 T(s, "会被认出；记得结果时更准", { x: 8.7, y: 1.65, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
 const KF = JSON.parse(fs.readFileSync(R + "s23_strong_baseline.json")).knowledge_within_pair_fe;
-const kf = ["mech_nodata_pop", "blind_nodata_pop"].map((c) => KF[c][0] * 100);
+const kf = ["mech_nodata_pop", "blind_nodata_pop", "blind_data_pop", "mech_data_pop"].map((c) => KF[c][0] * 100);
 T(s, `药名遮蔽后仍能认出 ${pr(rf)} 的药物。同一配对上，记得该试验结果的模型在给出后期人群描述时准 ${pp(Math.min(...kf))}–${pp(Math.max(...kf))} 个百分点；只给机制时检测不到。`, { x: 8.7, y: 2.05, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
 T(s, "已知身份时", { x: 8.7, y: 3.45, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
 const M12 = JSON.parse(fs.readFileSync(R + "m12_evidence_sensitivity.json"));
 const sb10 = ["gpt-6.1-terra", "gpt-6.2-sol"].map((m) => M12.cells[m].blind_n10.sensitivity[0]), sm10 = ["gpt-6.1-terra", "gpt-6.2-sol"].map((m) => M12.cells[m].mech_n10.sensitivity[0]);
 const sn10 = ["gpt-6.1-terra", "gpt-6.2-sol"].map((m) => M12.name_identity.cells[m].name_n10.sensitivity[0]);
 const f2 = (x) => x.toFixed(2);
-T(s, `加入早期数据，误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点，区间都含 0。反事实实验只改早期数据：Terra、Sol 对数据的反应在隐藏身份时为 ${f2(Math.min(...sb10))}–${f2(Math.max(...sb10))}，给机制 ${f2(Math.min(...sm10))}–${f2(Math.max(...sm10))}，给药名 ${f2(Math.min(...sn10))}–${f2(Math.max(...sn10))}。`, { x: 8.7, y: 3.85, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
+T(s, `给机制时加入早期数据，误差变化 ${sgn(Math.min(...eg))} 到 ${sgn(Math.max(...eg))} 个百分点，区间都含 0。反事实实验只改早期数据：Terra、Sol 对数据的反应在隐藏身份时为 ${f2(Math.min(...sb10))}–${f2(Math.max(...sb10))}，给机制 ${f2(Math.min(...sm10))}–${f2(Math.max(...sm10))}，给药名 ${f2(Math.min(...sn10))}–${f2(Math.max(...sn10))}。`, { x: 8.7, y: 3.85, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
 const S23 = JSON.parse(fs.readFileSync(R + "s23_strong_baseline.json"));
 const dc = MODELS.map((m) => S23.llm_vs_feature[m].doubly_clean);
 const lb = dc.map((d) => d.llm_better_than_bayes[0] * 100);
 const lf = MODELS.flatMap((m) => Object.values(S23.llm_minus_each_variant[m].doubly_clean).map((v) => v[0] * 100));
 const lbSig = dc.filter((d) => d.llm_better_than_bayes[1] > 0).length;
 const lbSigDw = dc.filter((d) => d.llm_better_than_bayes_drug_weighted[1] > 0).length;
+const S25 = JSON.parse(fs.readFileSync(R + "s25_retest.json"));
+const lbSigDwAvg = MODELS.filter((m) => S25.results[m].pred_avg.double_negative.llm_vs_bayes_drug_weighted[1] > 0).length;
 T(s, "不给身份时", { x: 8.7, y: 5.25, w: 4, h: 0.4, fontSize: 15, bold: true, color: C.accent1 });
-T(s, `在两种探针都阴性的配对上，“抽象人群 + 早期数据”比贝叶斯准 ${pp(Math.min(...lb))}–${pp(Math.max(...lb))} 个百分点（配对等权 ${lbSig}/3 显著，药物等权 ${lbSigDw}/3）；相对同等信息的透明统计模型多 ${Math.round(Math.min(...lf))}–${Math.round(Math.max(...lf))} 个百分点，显著与否取决于统计模型的设定。`, { x: 8.7, y: 5.65, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
+T(s, `在两种探针都阴性的配对上，“抽象人群 + 早期数据”比贝叶斯准 ${pp(Math.min(...lb))}–${pp(Math.max(...lb))} 个百分点（配对等权 ${lbSig}/3 显著，药物等权 ${lbSigDw}/3，重测平均 ${lbSigDwAvg}/3）；相对同等信息的透明统计模型多 ${Math.round(Math.min(...lf))}–${Math.round(Math.max(...lf))} 个百分点，显著与否取决于统计模型的设定。`, { x: 8.7, y: 5.65, w: 4, h: 1.3, fontSize: 13, color: C.text1, valign: "top" });
 s.addNotes("全场最重要的一页。信息越接近“这是哪项试验”，误差越低；但认出试验不是推理。早期数据单独有信息，已知身份时检测不到增益；“认不出时证据更有用”经直接交互检验不成立，已撤回。记得具体结果与更准的预测相关（逐对关联，非因果）。");
 
 // ---------- 5. Conclusion
