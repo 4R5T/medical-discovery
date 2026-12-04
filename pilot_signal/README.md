@@ -23,7 +23,7 @@
 
 稳健性检查（重测、按结果公布时间分层、更强的统计基线、记忆探针、独立审阅）的结论见报告附录 A。
 
-完整说明与每页 PPT 的讲稿：`report/final_report.html`。汇报用 PPT：`report/teacher_deck_en.pptx`（英文）、`report/teacher_deck.pptx`（中文），由 `scripts/deck/build_deck.js en|zh` 生成。
+完整说明与每页 PPT 的讲稿：`report/final_report.html`。汇报用 PPT：`report/teacher_deck_en.pptx`（英文）、`report/teacher_deck.pptx`（中文），由 `scripts/deck/build_deck.js en|zh` 生成；页面文字和讲稿都在 `scripts/deck/deck_text.js`，构建时同时写出 `report/*.notes.json`，HTML 的逐页讲解从这里读取，所以改讲稿后先重建 PPT，再运行 `s13_report.py`。
 
 ## 复现
 

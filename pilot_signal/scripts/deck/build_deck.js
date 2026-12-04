@@ -212,10 +212,15 @@ S.s5.cols.forEach(([k, v], i) => {
 });
 s.addNotes(S.s5.notes);
 
+// Slide titles and talk scripts, read by s13_report.py so the HTML walkthrough matches the deck.
+const SIDECAR = OUT.replace(/\.pptx$/, "") + ".notes.json";
+const sidecar = { lang: LANG, slides: ["s1", "s2", "s3", "s4", "s5"].map((k) => ({ title: S[k].title, notes: S[k].notes })) };
+
 (async () => {
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
-  console.log("wrote", OUT);
+  fs.writeFileSync(SIDECAR, JSON.stringify(sidecar, null, 1) + "\n");
+  console.log("wrote", OUT, "and", SIDECAR);
 })().catch((e) => {
   console.error("deck build failed:", e);
   process.exit(1);

@@ -1,0 +1,25 @@
+{
+ "lang": "en",
+ "slides": [
+  {
+   "title": "Does AI judge early cancer-trial signals by the evidence, or by recognizing the drug?",
+   "notes": "This pilot asks a precondition for discovery: can an AI learn from new human data? The task: an early trial shows a response signal in one tumor type; does it hold up in a later single-agent trial? We care less about accuracy than about how much of the forecast comes from the early data. Three numbers preview the answer: 71 checked units; once the model knows the mechanism, adding the early data gives no measurable gain; and in a counterfactual test that needs no answer key, telling the model the real drug name cuts its response to the early data to 18–52% of the hidden-identity response."
+  },
+  {
+   "title": "Pair early signals with later results, then separate the model's information sources",
+   "notes": "Data come from ClinicalTrials.gov structured results. 1,341 early oncology trials with response results are split into drug × tumor units; 71 units have a comparable later single-agent response rate. The statistical reference is empirical-Bayes shrinkage. Two kinds of experiment: first, an information split that gives or withholds the drug name, mechanism, early data and later-trial population and watches the error; second, a counterfactual test that changes only the early response rate (10% vs 50%) and watches how far the forecast moves. The second needs no later ground truth, so a memorized answer cannot help."
+  },
+  {
+   "title": "On historical data, accuracy comes from recognizing the drug and trial, so evidence use cannot be measured",
+   "notes": "The bars are forecast errors, shorter is better. Giving nothing is worst; early data alone is about as good as Bayes shrinkage; the mechanism helps more; the later trial's population description helps most. But that description reveals identity: with names masked, the models still recognize 49–81% of drugs. Once the mechanism is known, adding early data does not reduce error. And about 83% of later trials enrolled a different population. So historical accuracy cannot tell us whether the model uses evidence."
+  },
+  {
+   "title": "Counterfactual test: once the model knows the drug, it weighs the evidence much less",
+   "notes": "This slide needs no answer key. Start with the example on the left: we ask the same question twice and change only the early result, 6 of 60 versus 30 of 60 responders. With the identity hidden, Sol's forecast goes 11% → 41%, following the data; with a made-up name it moves the same way, 10% → 42%. With the real drug name it goes only 24% → 30%: whatever the data say, it stays near its impression of the drug. The chart generalizes this to three models and five identity cues; taller bars mean the forecast follows the data more. With the identity hidden, all three models follow the data, and more so with more patients. With the real name the slope falls to 18–52% of that; a made-up name does not do this, so the cause is knowing the actual drug. Two further points: the more confident the model is, the less it moves, yet its confidence showed no detectable link to how accurate it is; and data far from its impression are ignored most: beyond 20 points from its prior, the strongest models barely move. That is an obstacle for discovery, because discovery is exactly when evidence and impression disagree. The good news: one instruction to update by sample size restores part of the response, while a neutral extra sentence does almost nothing, so this is controllable in agent design."
+  },
+  {
+   "title": "Historical accuracy cannot show evidence use; a counterfactual test can, and finds models discount evidence for drugs they know",
+   "notes": "Conclusion: public historical trials cannot measure an AI's discovery ability, because its accuracy comes from recognizing drugs and trials. A counterfactual test that needs no answer key can, and it found a concrete problem: with the real drug name, models respond much less to evidence, more so when more confident, and that confidence showed no detectable link to accuracy. We have archived forecasts for 61 later trials without results yet, under pre-registered rules; most report in 2027–2028. Three questions: could hospital data test transfer across patient populations; is the later single-agent response rate a sound confirmation standard; and would you give expert forecasts as a human baseline?"
+  }
+ ]
+}

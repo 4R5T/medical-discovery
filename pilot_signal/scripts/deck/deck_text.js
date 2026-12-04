@@ -13,7 +13,7 @@ const zh = (N) => ({
       ["≈0", `已知机制时早期数据的增益：加入后误差变化 ${N.egLo} 到 ${N.egHi} 个百分点`],
       [N.rr, `知道真药名后，预测对早期数据的反应只剩隐藏身份时的这一比例（反事实实验，知名药物；冷门药物约 ${N.rr14}）`],
     ],
-    notes: `一句话：历史试验上，模型的准来自认识药物，早期数据没有可测增益；只改早期数据的反事实实验显示，知道真药名后模型对证据的反应只剩隐藏身份时的 ${N.rr}（知名药物）。`,
+    notes: `郭老师，这次我们问的是一个“发现”的前提：AI 能不能从新的人体数据里学到东西。具体任务是，早期试验里某个癌种看起来有效，后来在专门的单药试验里能不能站住。我们关心的不只是模型准不准，而是它的判断有多少来自早期数据本身。三个数字先放在这：我们拿到 ${N.units} 个核查过的单元；知道药是什么时，加入早期数据的增益约等于 0；在一个不需要答案的反事实实验里，告诉模型真实药名后，它对早期数据的反应只剩隐藏身份时的 ${N.rr}。`,
   },
   s2: {
     title: "把早期信号与后来结果配对，再拆开模型的信息来源",
@@ -25,7 +25,7 @@ const zh = (N) => ({
       ["反事实实验", "只改早期数据（缓解率 10% vs 50%）；比较隐藏、虚构药名、机制、真药名；不需要后期真值"],
       ["数据质量", "独立 agent 逐条核对原始记录；残余错误：早期单元 13%，后续配对 5%"],
     ],
-    notes: "数据只用 CT.gov 结构化结果；单元 = 一个药在一个癌种上的早期缓解人数/可评价人数。后期结果只取经臂级核对的单药组。",
+    notes: `数据来自 ClinicalTrials.gov 的结构化结果。${N.funnel[0].toLocaleString("en-US")} 项有缓解类结果的早期试验，按单药和癌种拆成单元，最后有可比后期单药缓解率的是 ${N.units} 个。参照是贝叶斯收缩。我们做了两类实验。第一类是信息拆解：分别给或不给药名、机制、早期数据、后期人群描述，看误差怎么变。第二类是反事实实验：其他都不变，只把早期缓解率换成 10% 或 50%，看预测跟着动多少。第二类不需要后期真值，所以模型记得答案也没用。`,
   },
   s3: {
     title: "历史数据里，模型的准来自认出药和试验，测不出它用不用证据",
@@ -36,7 +36,7 @@ const zh = (N) => ({
       ["早期数据没有增益", `已知机制时加入早期数据，误差变化 ${N.egLo} 到 ${N.egHi} 个百分点，置信区间都含 0。`],
       ["没有同一人群的对照", `约 ${N.changed}% 的后续单药试验换了线数、标志物或场景，历史数据里几乎找不到“同一人群复现”的检验。`],
     ],
-    notes: "历史试验上，模型的准主要来自认出药和试验；已知身份时早期数据测不出增益；后续试验大多换了人群。所以回顾性准确率回答不了“模型会不会利用新证据”。",
+    notes: `柱图是预测后期缓解率的误差，越短越准。什么都不给最差；只给早期数据和贝叶斯差不多；给机制更好；给后期试验的人群描述最好。但这有个问题：人群描述会暴露身份，药名遮掉以后，模型仍能认出 ${N.recog} 的药。已知机制时再加早期数据，误差没有改善。另外，约 ${N.changed}% 的后续试验换了人群，历史数据里几乎没有同一人群的对照。所以在历史数据上，我们测不出模型会不会用证据。`,
   },
   s4: {
     title: "反事实实验：知道是哪个药，模型就少看证据",
@@ -57,7 +57,7 @@ const zh = (N) => ({
       ["越有把握越不看，把握未检出校准", `降权与自报置信度的相关为 ${N.rho}；置信度与先验准不准未检出关联。离印象超过 20 个百分点的数据，斜率只剩 ${N.far}。`],
       ["可以引导", `一句“按样本量更新”的指令让 n=60 时的斜率回升 ${N.ins}；加一句无关的话几乎没有作用。`],
     ],
-    notes: `先讲左边的例子：同一个问题问两次，只把早期结果从 6/60 换成 30/60。不告诉药名时，Sol 的预测是 ${N.ex.blind.n60}；编一个假药名也一样（${N.ex.fake.n60}）；告诉真药名后只有 ${N.ex.name.n60}，基本停在它对这个药的印象上。右边柱图把这个比较推广到三个模型、五种身份线索。这一页不需要后期真值，所以不受答案泄漏影响。降权跟着模型的自信走，但未检出自信与准确度的关联；与印象冲突越大的证据越被忽略，这正是发现需要的证据。降权是否恰当，要用模型没见过的真值判断。`,
+    notes: `这一页不需要答案。先看左边的例子：同一个问题问两次，只把早期结果从“60 人里 6 人有效”换成“30 人有效”，其他完全不变。不告诉是什么药时，Sol 的预测是 ${N.ex.blind.n60}，跟着数据走；编一个假药名也一样，${N.ex.fake.n60}；告诉它真实药名，只有 ${N.ex.name.n60}，不管数据好坏，都停在它对这个药的印象附近。右边柱图把这个比较推广到三个模型和五种身份线索，柱子越高说明越跟着数据走。隐藏身份时，三个模型都会跟着数据走，样本越大走得越多；告诉真实药名，反应只剩隐藏时的 ${N.rr}；换成虚构药名就不会，说明是因为它认识这个药。再细看两点：一是它越有把握越不看数据，但它的把握和它判断准不准看不出关系；二是数据离它的印象越远，越被忽略，差距超过 20 个百分点时，最强的模型几乎完全不动。这对“发现”是个障碍，因为发现恰恰是证据和印象不一样的时候。好消息是，提示里加一句“按样本量更新”，就能拉回一部分；加一句无关的话几乎没有作用。所以这是 agent 设计里可以控制的。`,
   },
   s5: {
     title: "历史试验测不出 AI 的发现能力；反事实实验能测，并发现它“知道药就少看证据”",
@@ -67,7 +67,7 @@ const zh = (N) => ({
       ["已经做了", `${N.nP} 对“早期单元 → 尚未出结果的后续试验”的预测已存档并预注册（多数 2027–2028 揭晓）；反事实证据敏感度可作为不受答案泄漏影响的评估指标。`],
       ["想请老师判断", "① 能否用院内数据检验“跨人群迁移”（病种、年份、IRB）\n② 后期缓解率作“证实”标准是否站得住\n③ 是否愿意给出专家预测作人类基线"],
     ],
-    notes: "结论：公开历史数据测不出发现能力；反事实证据敏感度能测，并显示被测模型知道药名后对证据大幅降权。下一步是用模型没见过的真值（前瞻登记、院内数据）判断这种降权是否恰当。",
+    notes: `结论是：用公开的历史试验，测不出 AI 的发现能力，因为模型的准来自认出药和试验。但不需要答案的反事实实验能测，而且测出了一个具体问题：知道药名后，模型对证据的反应大幅降低，越自信降得越多，而这份自信和判断准不准看不出关系。我们已经为 ${N.nP} 对还没出结果的后续试验存档了预测，规则已预注册，大多 2027 到 2028 年揭晓。想请您判断三件事：第一，能不能用院内数据检验“跨人群迁移”，需要知道病种、年份和 IRB；第二，用后期单药缓解率作为“证实”标准站不站得住；第三，您是否愿意给出专家预测，作为人类基线。`,
   },
 });
 
@@ -95,7 +95,7 @@ const en = (N) => ({
       ["Counterfactual test", "Change only the early data (10% vs 50% response); compare hidden, made-up name, mechanism, real name; no answer key"],
       ["Data quality", "Independent agents re-checked every record against the source; residual error 13% (early units), 5% (later pairs)"],
     ],
-    notes: `Data come from ClinicalTrials.gov structured results. Early trials with response results are split into drug × tumor units; ${N.units} units have a comparable later single-agent response rate. The statistical reference is empirical-Bayes shrinkage. Two kinds of experiment: first, an information split that gives or withholds the drug name, mechanism, early data and later-trial population and watches the error; second, a counterfactual test that changes only the early response rate (10% vs 50%) and watches how far the forecast moves. The second needs no later ground truth, so a memorized answer cannot help.`,
+    notes: `Data come from ClinicalTrials.gov structured results. ${N.funnel[0].toLocaleString("en-US")} early oncology trials with response results are split into drug × tumor units; ${N.units} units have a comparable later single-agent response rate. The statistical reference is empirical-Bayes shrinkage. Two kinds of experiment: first, an information split that gives or withholds the drug name, mechanism, early data and later-trial population and watches the error; second, a counterfactual test that changes only the early response rate (10% vs 50%) and watches how far the forecast moves. The second needs no later ground truth, so a memorized answer cannot help.`,
   },
   s3: {
     title: "On historical data, accuracy comes from recognizing the drug and trial, so evidence use cannot be measured",
@@ -127,7 +127,7 @@ const en = (N) => ({
       ["More confident, less weight on data", `Down-weighting rises with confidence (Spearman ${N.rho}); confidence showed no detectable link to accuracy. Data >20 pp from its prior: slope ${N.far}.`],
       ["Steerable", `An instruction to update by sample size raises n=60 slopes by ${N.ins}; an extra neutral sentence has almost no effect.`],
     ],
-    notes: `Start with the example on the left. We ask the same question twice and change only the early result, 6 of 60 versus 30 of 60 responders. With the identity hidden, Sol's forecast goes ${N.ex.blind.n60}; with a made-up name it moves the same way (${N.ex.fake.n60}). With the real drug name it goes only ${N.ex.name.n60}: it stays near its impression of the drug whatever the data say. The chart generalizes this to three models and five identity cues. This test needs no answer key, so memorized results cannot help. Two further points: the more confident the model is, the less it moves, yet its confidence showed no detectable link to how accurate it is; and data far from its impression are ignored most, which is exactly the evidence a discovery would need. An instruction to update by sample size restores part of the response, so this is controllable in agent design. Whether the down-weighting is justified must be judged on outcomes the model has not seen.`,
+    notes: `This slide needs no answer key. Start with the example on the left: we ask the same question twice and change only the early result, 6 of 60 versus 30 of 60 responders. With the identity hidden, Sol's forecast goes ${N.ex.blind.n60}, following the data; with a made-up name it moves the same way, ${N.ex.fake.n60}. With the real drug name it goes only ${N.ex.name.n60}: whatever the data say, it stays near its impression of the drug. The chart generalizes this to three models and five identity cues; taller bars mean the forecast follows the data more. With the identity hidden, all three models follow the data, and more so with more patients. With the real name the slope falls to ${N.rr} of that; a made-up name does not do this, so the cause is knowing the actual drug. Two further points: the more confident the model is, the less it moves, yet its confidence showed no detectable link to how accurate it is; and data far from its impression are ignored most: beyond 20 points from its prior, the strongest models barely move. That is an obstacle for discovery, because discovery is exactly when evidence and impression disagree. The good news: one instruction to update by sample size restores part of the response, while a neutral extra sentence does almost nothing, so this is controllable in agent design.`,
   },
   s5: {
     title: "Historical accuracy cannot show evidence use; a counterfactual test can, and finds models discount evidence for drugs they know",
