@@ -1,0 +1,106 @@
+{
+  "n_calls_ok": 3795,
+  "units": 253,
+  "drugs": 132,
+  "models": {
+    "gpt-6-luna": {
+      "blind_slope": [
+        0.3701,
+        0.3425,
+        0.3992
+      ],
+      "name_slope": [
+        0.2372,
+        0.1963,
+        0.279
+      ],
+      "blind_minus_name": [
+        0.1329,
+        0.0984,
+        0.1693
+      ],
+      "conf_mean": 0.522,
+      "spearman_conf_drop": [
+        0.3583,
+        0.2351,
+        0.4677
+      ],
+      "name_slope_by_conf": {
+        "low": 0.4208,
+        "mid": 0.1899,
+        "high": 0.1024
+      },
+      "blind_slope_by_conf": {
+        "low": 0.4342,
+        "mid": 0.3527,
+        "high": 0.3238
+      }
+    },
+    "gpt-6.1-terra": {
+      "blind_slope": [
+        0.4901,
+        0.4764,
+        0.5064
+      ],
+      "name_slope": [
+        0.3068,
+        0.2703,
+        0.3469
+      ],
+      "blind_minus_name": [
+        0.1833,
+        0.1514,
+        0.2129
+      ],
+      "conf_mean": 0.382,
+      "spearman_conf_drop": [
+        0.6368,
+        0.5543,
+        0.7098
+      ],
+      "name_slope_by_conf": {
+        "low": 0.4429,
+        "mid": 0.325,
+        "high": 0.1544
+      },
+      "blind_slope_by_conf": {
+        "low": 0.4985,
+        "mid": 0.494,
+        "high": 0.4779
+      }
+    },
+    "gpt-6.2-sol": {
+      "blind_slope": [
+        0.5597,
+        0.5483,
+        0.5715
+      ],
+      "name_slope": [
+        0.3402,
+        0.3024,
+        0.3781
+      ],
+      "blind_minus_name": [
+        0.2195,
+        0.1835,
+        0.2524
+      ],
+      "conf_mean": 0.56,
+      "spearman_conf_drop": [
+        0.5698,
+        0.4588,
+        0.6621
+      ],
+      "name_slope_by_conf": {
+        "low": 0.4756,
+        "mid": 0.3473,
+        "high": 0.1995
+      },
+      "blind_slope_by_conf": {
+        "low": 0.5701,
+        "mid": 0.5604,
+        "high": 0.5488
+      }
+    }
+  }
+}
