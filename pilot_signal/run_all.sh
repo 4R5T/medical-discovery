@@ -17,6 +17,7 @@ fetch() {
   $PY scripts/s1_build_early.py
   $PY scripts/s2_fetch_later.py
   $PY scripts/s0_trim_records.py
+  $PY scripts/s29_pubmed.py fetch   # PubMed links for the trials (NCBI E-utilities; needs the full records)
 }
 data() {
   $PY scripts/s1_build_early.py
@@ -89,6 +90,7 @@ score() {
   [ -f runs/m12/results.jsonl ] && $PY scripts/s26_evidence_sensitivity.py score > /dev/null
   [ -f runs/m13/results.jsonl ] && $PY scripts/s27_response_function.py score > /dev/null
   [ -f runs/m14/results.jsonl ] && $PY scripts/s28_replication.py score > /dev/null
+  [ -f data/pubmed_articles.tsv ] && $PY scripts/s29_pubmed.py score > /dev/null
   $PY scripts/s13_report.py
 }
 case "$stage" in

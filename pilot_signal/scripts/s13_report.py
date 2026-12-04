@@ -17,6 +17,7 @@ J = lambda name: json.load(open(R / name))
 A, M, X, M6, M7, M8 = J("a_summary.json"), J("m_summary.json"), J("s11_extra.json"), J("m6_population.json"), J("m7_population_forecast.json"), J("m8_recognition.json")
 S19, S22, S23, S25 = J("s19_review_checks.json"), J("s22_temporal.json"), J("s23_strong_baseline.json"), J("s25_retest.json")
 M10, M12, M13, M14, FB = J("m10_leak_summary.json"), J("m12_evidence_sensitivity.json"), J("m13_response_function.json"), J("m14_replication.json"), J("m5_feature_baseline_model.json")
+S29 = J("s29_pubmed.json")
 P5 = pd.read_csv(R / "m5_predictions.tsv", sep="\t")
 INTERIM = [json.load(open(f)) for f in sorted(R.glob("prospective_scores_*.json"))]
 DECK = {"en": J("teacher_deck_en.notes.json")["slides"], "zh": J("teacher_deck.notes.json")["slides"]}  # written by scripts/deck/build_deck.js
@@ -157,6 +158,38 @@ def plain_table() -> str:
                    f"<td class=n>{lohi(k)[1] - lohi(k)[0]} 个百分点</td></tr>" for k, lab in labs)
     return ("<div class='scroll'><table><thead><tr><th>告诉 AI 的身份</th><th class=n>早期 6/60（10%）时预测</th><th class=n>早期 30/60（50%）时预测</th>"
             f"<th class=n>两次相差</th></tr></thead><tbody>{rows}</tbody></table></div>")
+
+
+def pubmed_html() -> str:
+    c, r = S29["coverage"], S29["later_rule_based"]
+    f = lambda k: f"{c[k]['with_any_pmid']}/{c[k]['trials']}"
+    g = lambda k: c[k]["with_results_like"]
+    return (f"<p><b>和 PubMed 的关联。</b>每项试验的 CT.gov 记录里有登记方引用的文章和按 NCT 号自动挂上的文章；后期和前瞻试验再按 NCT 号在 PubMed 检索一遍。"
+            f"共 {c['n_links']} 条“试验 → 文章”关联、{c['n_articles']} 篇文章，只保存题目、期刊、发表日期、文章类型等元数据。</p><ul>"
+            f"<li>有关联文章的试验：71 个分析单元对应的早期试验 {f('early_71_units')}，后期试验 {f('later_199_pairs')}，前瞻试验 {f('prospective_61_pairs')}。</li>"
+            f"<li>其中有“结果类”文章（不是综述、评论或方案，并且题目或摘要讲到缓解）的：早期 {g('early_71_units')}、后期 {g('later_199_pairs')}、前瞻 {g('prospective_61_pairs')}。这是规则判定；影响结论的那部分已逐篇人工核对（见附录 A 和第 6 节）。</li>"
+            f"<li>后期试验的论文往往比 CT.gov 结果早：有结果类文章的 {r['with_results_like']} 项里，{r['article_before_ctgov_posting']} 项的文章更早，中位早 {r['median_lead_days_when_earlier'] / 365:.1f} 年。所以只看 CT.gov 日期，会把一些早已公开的结果当成新结果。</li></ul>"
+            "<p class='note'>只覆盖 PubMed：会议摘要和新闻稿不在其中；文章要写了 NCT 号或被登记方引用才能关联上。</p>")
+
+
+def temporal_pubmed_item() -> str:
+    sp, T, K = S29["split"], S29["temporal_identity_advantage"], S29["outcome_knowledge_post_ctgov"]["gpt-6.2-sol"]
+    post = lambda m: T[m]["ctgov_or_pubmed"]["post"][0] * 100
+    pre = lambda m: T[m]["ctgov_or_pubmed"]["pre"][0] * 100
+    return (f"<b>用 PubMed 复核公布时间：</b>{sp['post_trials_ctgov']} 项“2024-07 之后才在 CT.gov 公布结果”的后期试验里，{sp['trials_moved_to_pre']} 项此前已有论文报告同一试验、同一组的疗效（逐篇人工判定，"
+            f"<code>data/pubmed_adjudication.tsv</code>）。把公布日期改为 CT.gov 与论文中较早的一个后，截止后剩 {sp['post_pairs_strict']} 对、{sp['post_drugs_strict']} 个药，结论不变："
+            f"只给机制的优势截止前 Terra {pre('gpt-6.1-terra'):+.1f}、Sol {pre('gpt-6.2-sol'):+.1f} 个百分点，截止后 Terra {post('gpt-6.1-terra'):+.1f}、Sol {post('gpt-6.2-sol'):+.1f}；"
+            f"证据加权指令在截止后的效果仍未检出。知识探针也对得上：这 {sp['trials_moved_to_pre']} 项里 Sol 报对缓解率（误差 ≤5 个百分点）的比例为 {K['paper_before_cut']['correct_within_5pp']:.0%}，"
+            f"其余 {K['no_paper_before_cut']['trials']} 项为 {K['no_paper_before_cut']['correct_within_5pp']:.0%}（<code>s29_pubmed.py</code>）。")
+
+
+def prospective_pubmed() -> str:
+    pr = S29["prospective"]
+    hit = pr["clean_with_results_article"]
+    assert [h["nct"] for h in hit] == ["NCT04822337"], "the sentence below describes NCT04822337; rewrite it if the PubMed check changes"
+    which = "；".join(f"{h['nct']}（{h['pairs']} 对），{h['first_public'][:7]} 发表" for h in hit)
+    return (f"PubMed 复核：主集合 {pr['clean_trials']} 项试验中，{len(hit)} 项已有报告缓解结果的论文：{which}，而且它是 belantamab 与 KRd 的联合用药试验，登记表把它的分组误当成单药组；"
+            f"泄漏探针标记的 {pr['flagged_by_leak_probe']} 项中，{pr['flagged_with_results_like_article']} 项在 PubMed 有结果类文章。这一对是否作为记录在案的偏离排除，需要在打分前决定。")
 
 
 SLIDE_PLAN = [
@@ -320,6 +353,7 @@ def robustness_list() -> str:
         f"<b>重测：</b>M7 全部 8 个条件和抽象人群两个条件各独立重采一次（<code>s25_retest.py</code>）。两次预测的相关：Terra {rng(r7['gpt-6.1-terra'])}，Sol {rng(r7['gpt-6.2-sol'])}，Luna {rng(r7['gpt-6-luna'])}。Terra、Sol 的结论都重现；Luna 噪声较大，只依赖 Luna 的结论不作为主结论。",
         f"<b>记忆：</b>只给药名、癌种和年份，模型能报出 {pct_rng(RECALL)} 的后续单药试验编号；同一对试验上，在探针里报对结果的模型在给出后期人群描述时误差低 {rng(KFE, pp)} 个百分点（配对 × 模型固定效应，关联而非因果；<code>s23_strong_baseline.py</code>）。",
         "<b>按结果公布时间分层：</b>“只给机制胜过贝叶斯”的优势在 2024-07 之后公布结果的试验上消失，但截止前后的药物构成不同，同模型的匹配对比没有变小，所以只能说与“部分来自记忆”相容（<code>s22_temporal.py</code>）。",
+        temporal_pubmed_item(),
         f"<b>更强的统计基线：</b>用同样的人群信息训练的透明特征模型（留一个药岭回归）不比贝叶斯好；在模型既没认出药、也没自称知道结果的配对上，LLM（抽象人群 + 早期数据）比它好 {rng([x * 100 for x in dcv], lambda v: f'{v:.0f}')} 个百分点，是否显著取决于统计模型的设定，所以“LLM 比统计方法更会做跨人群迁移”没有确立（<code>s23_strong_baseline.py</code>）。",
         f"<b>识别 × 证据交互：</b>没有检出“模型认不出试验时，早期数据更有用”（{sum(c[1] <= 0 <= c[2] for c in inter)}/3 个模型的差值区间含 0；<code>s19_review_checks.py</code>）。",
         "<b>按药等权：</b>pembrolizumab 占配对近一半；先在药内平均再在药间平均，主要排序不变，个别 Luna 的结论会变。",
@@ -423,7 +457,7 @@ def main() -> None:
 
 <section class="band soft"><div class="wrap">
 <h2>2. 数据现在是什么样子</h2>
-<p><b>来源。</b>全部数据来自 ClinicalTrials.gov（美国的临床试验登记库）公开的结构化结果，通过官方 API v2 下载，快照日期 2026-12-02；不用论文全文或付费数据库。快照之后没有新增数据{interim_txt}。</p>
+<p><b>来源。</b>全部数据来自 ClinicalTrials.gov（美国的临床试验登记库）公开的结构化结果，通过官方 API v2 下载，快照日期 2026-12-02；缓解人数全部取自这里，不用论文全文或付费数据库。PubMed 只用来给试验挂上已发表的文章，确定结果最早什么时候公开（见下文）。快照之后没有新增数据{interim_txt}。</p>
 <p><b>一条数据是什么。</b>一个<b>单元</b>是一个药在一个癌种上的早期单药结果：多少病人可评价，其中多少人缓解。每个单元再连上之后同药、同癌种的单药试验（可能有好几项），记下每项的缓解人数和可评价人数。几个真实单元：</p>
 {example_units_table(C)}
 <p class="note">早期试验为 I 期或 I/II 期，年份为首次登记年。“后期合并”是全部后续单药试验的合计；单元层面的分析用它，配对层面的分析用每项试验自己的结果。</p>
@@ -438,7 +472,8 @@ def main() -> None:
 </ul>
 <p><b>另外两批数据。</b>其余 {M14['units']} 个早期单元（{M14['drugs']} 个药）之后没有可比的单药试验，只用在不需要后期结果的反事实实验里，做样本外复制。前瞻登记有 {len(P5)} 对“早期单元 → 尚未公布结果的后续单药试验”（{P5.drug.nunique()} 个药），预测已存档。</p>
 <p><b>质量。</b>独立 agent 对照原始记录逐条核查，残余错误为：早期单元 {e4w}/{len(e4)}，后续配对 {l4w}/{len(l4)}；核查判例已写成回归测试。约 {1 - COMPARABLE:.0%} 的配对后期换了人群（见 4.3 节）。</p>
-<p class="note">文件：<code>data/units_analysis.tsv</code> 是主表（全部 {n_all} 个早期单元，一行一个，含后期结果列）；<code>report/m5_predictions.tsv</code> 是前瞻登记。</p>
+{pubmed_html()}
+<p class="note">文件：<code>data/units_analysis.tsv</code> 是主表（全部 {n_all} 个早期单元，一行一个，含后期结果列）；<code>report/m5_predictions.tsv</code> 是前瞻登记；<code>data/pubmed_*.tsv</code> 是试验与 PubMed 文章的关联，<code>report/pubmed_trial_dates.tsv</code> 是每项试验的结果最早公开日期。</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -502,7 +537,7 @@ def main() -> None:
 <div class="box"><p><b>小结。</b>被测模型知道是哪个真实药物时，会大幅降低对早期证据的权重；降权跟着它的自信走，而这份自信未检出校准；与印象冲突的证据最容易被忽略。这种行为可以被一句指令部分改变。它在历史数据上不吃亏，风险恰在“证据与印象冲突”的发现情形。</p></div>
 
 <h2>6. 前瞻检验</h2>
-<p>为 {len(P5)} 对“早期单元 → 尚未在 CT.gov 公布结果的同药同癌种单药后续试验”存档了预测（{P5.later_nct.nunique()} 项试验，{(yrs.isin(['2027', '2028'])).mean():.0%} 预计 2027–2028 年完成），其中 {M10['clean_pairs']} 对经泄漏探针未见别处已发表的结果。存档内容为贝叶斯、3 个模型的各信息条件预测，以及一个透明统计基线（回顾性误差 {pp(FB['retrospective_lodo_mae_drug_weighted'])}，贝叶斯 {pp(FB['retrospective_bayes_mae_drug_weighted'])}）。分析规则见 <code>PREREGISTRATION.md</code>：主假设 H1–H4，次要假设 H5–H6；药物等权误差为主指标；可打分 ≥25 对或到 2028 年底时做主分析。{f"最近一次中期运行（{interim['run_date']}）：主集合 {interim['primary_pairs']} 对中可打分 {interim['scorable_primary']} 对，按规则不报告效应。" if interim else ""}</p>
+<p>为 {len(P5)} 对“早期单元 → 尚未在 CT.gov 公布结果的同药同癌种单药后续试验”存档了预测（{P5.later_nct.nunique()} 项试验，{(yrs.isin(['2027', '2028'])).mean():.0%} 预计 2027–2028 年完成），其中 {M10['clean_pairs']} 对经泄漏探针未见别处已发表的结果。存档内容为贝叶斯、3 个模型的各信息条件预测，以及一个透明统计基线（回顾性误差 {pp(FB['retrospective_lodo_mae_drug_weighted'])}，贝叶斯 {pp(FB['retrospective_bayes_mae_drug_weighted'])}）。分析规则见 <code>PREREGISTRATION.md</code>：主假设 H1–H4，次要假设 H5–H6；药物等权误差为主指标；可打分 ≥25 对或到 2028 年底时做主分析。{f"最近一次中期运行（{interim['run_date']}）：主集合 {interim['primary_pairs']} 对中可打分 {interim['scorable_primary']} 对，按规则不报告效应。" if interim else ""}{prospective_pubmed()}</p>
 
 <h2>7. 这些结果意味着什么</h2>
 <div class="box"><p><b>研究价值。</b>作为“AI 做医学发现”的评估，公开历史试验走不通：准确率被身份知识主导，同一人群的对照又几乎不存在。真正有价值的是两样东西：一是“身份 × 证据”拆解加反事实证据敏感度这套诊断，它不受答案泄漏影响，适用于任何“给证据、做预测”的任务；二是它测出的具体现象：知道药就少看证据，越自信越少看，而自信未检出校准。这两点适合写成 AI 评估方向的论文。暂定题目：Knowing the drug, ignoring the data: counterfactual evidence sensitivity of LLM forecasts of oncology trials。</p></div>

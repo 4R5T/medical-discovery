@@ -19,9 +19,10 @@
    - 在真实配对上，降权没有让预测变差，但这不能说明它在新证据上恰当。
 3. **前瞻检验。**
    - 已为 61 对尚未出结果的后续试验存档预测（46 对经泄漏探针未见已发表结果），含 3 个模型的各信息条件预测和一个透明统计基线。
+   - PubMed 复核：这 46 对里有 1 对（NCT04822337）的试验已于 2026-02 发表缓解结果，而且它是联合用药试验，不是单药（`scripts/s29_pubmed.py`）。
    - 规则见 [`PREREGISTRATION.md`](PREREGISTRATION.md)，打分脚本为 `scripts/s21_score_prospective.py`。
 
-稳健性检查（重测、按结果公布时间分层、更强的统计基线、记忆探针、独立审阅）的结论见报告附录 A。
+稳健性检查（重测、按结果公布时间分层并用 PubMed 发表日期复核、更强的统计基线、记忆探针、独立审阅）的结论见报告附录 A。
 
 完整说明与每页 PPT 的讲稿：`report/final_report.html`。汇报用 PPT：`report/teacher_deck_en.pptx`（英文）、`report/teacher_deck.pptx`（中文），由 `scripts/deck/build_deck.js en|zh` 生成；页面文字和讲稿都在 `scripts/deck/deck_text.js`，构建时同时写出 `report/*.notes.json`，HTML 的逐页讲解从这里读取，所以改讲稿后先重建 PPT，再运行 `s13_report.py`。
 
@@ -32,7 +33,7 @@ pip install -r requirements.txt            # Python 3.11
 OFFLINE=1 ./run_all.sh all                 # 从 raw/*.min.json.gz 离线重建所有表格并重算全部指标（不调模型）
 ./run_all.sh test                          # 4 轮核查提炼的回归测试 + 离线重建一致性检查（pytest）
 ./run_all.sh models                        # 重新调用模型：需要 Codex CLI 且 `codex login`（ChatGPT 账号）；可断点续跑
-./run_all.sh fetch                         # 联网刷新 CT.gov 记录（约 1 请求/秒），会改变快照
+./run_all.sh fetch                         # 联网刷新 CT.gov 记录（约 1 请求/秒），会改变快照；再抓 PubMed 关联（NCBI E-utilities，≤3 请求/秒，不发送联系方式）
 ```
 
 - 离线重建结果与原始完整缓存的结果已逐行比对，完全一致。
@@ -47,10 +48,11 @@ OFFLINE=1 ./run_all.sh all                 # 从 raw/*.min.json.gz 离线重建�
 | `scripts/response.py`, `units.py`, `taxonomy.py` | 缓解数抽取、臂级单药判定、癌种分类（4 轮核查后的 v4） |
 | `scripts/s5_*`, `s10_*`, `prompts.py`, `codex_runner.py`, `sysprompt.txt`, `schemas/` | 模型任务、提示词与调度。调度器关闭联网、换掉系统提示，并逐次审计工具调用 |
 | `scripts/s6_*`, `s8_*`, `s11_*`, `s12_*`, `m1a_*` | 评分：M1–M5、选择性分析、分层与混合、前瞻登记表 |
-| `scripts/s14_*`–`s28_*` | 后续实验与评分：人群可比性、因子实验、识别探针、前瞻登记、时间分层、更强基线、重测、反事实证据敏感度（s26）、响应曲线（s27）、样本外复制（s28） |
+| `scripts/s14_*`–`s29_*` | 后续实验与评分：人群可比性、因子实验、识别探针、前瞻登记、时间分层、更强基线、重测、反事实证据敏感度（s26）、响应曲线（s27）、样本外复制（s28）、PubMed 关联与发表时间（s29，不调模型） |
 | `scripts/s13_report.py`, `scripts/deck/` | 从结果文件生成 HTML 报告与 PPT |
 | `data/units_analysis.tsv` | 主表：每行一个早期单元，含后续跟进、后期单药缓解与收缩估计 |
 | `data/prospective_targets.tsv` | 前瞻目标（`tier=prospective` 为主要完成日期 ≥2027 或仍在招募） |
+| `data/pubmed_links.tsv`, `pubmed_articles.tsv`, `pubmed_adjudication.tsv` | 试验 ↔ PubMed 文章（CT.gov 引用 + 按 NCT 号检索）、文章元数据与发表日期（不含摘要原文）、影响时间分层与前瞻主集合的候选文章的人工判定 |
 | `raw/*.min.json.gz` | 裁剪后的 CT.gov 记录快照：只保留管线读取的字段 |
 | `runs/<exp>_tasks.jsonl`, `runs/<exp>/results.jsonl` | 每次模型调用的提示词、模型、原始回答、解析结果、审计标记 |
 | `report/` | 各实验汇总、4 轮核查记录 `qa*_audit.tsv`、案例卡、最终报告与 PPT |

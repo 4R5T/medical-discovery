@@ -260,16 +260,18 @@ def instruction_effect(S: pd.DataFrame, D: pd.DataFrame) -> dict:
     return out
 
 
-def instruction_real_data() -> dict:
+def instruction_real_data(post: "dict | None" = None) -> dict:
     """Real early data, mechanism identity: forecast error with vs without the evidence-weighting instruction (M12r vs M7).
-    Positive = the instruction lowers the error. Subsets: all pairs, results posted after 2024-07 (less memory), no M11 claim."""
+    Positive = the instruction lowers the error. Subsets: all pairs, results posted after 2024-07 (less memory), no M11 claim.
+    `post` (later_nct -> bool) replaces the CT.gov results-posting split; s29_pubmed passes the PubMed-aware split."""
     global RNG
     main_rng, RNG = RNG, np.random.default_rng(263)
     from s19_review_checks import load_pairs
     from s22_temporal import CUT, _later
     _, P, _, _ = load_pairs()
     recs = _later()
-    P["post"] = [pd.to_datetime(((recs[n]["protocolSection"].get("statusModule") or {}).get("resultsFirstPostDateStruct") or {}).get("date")) >= CUT for n in P.later_nct]
+    P["post"] = ([pd.to_datetime(((recs[n]["protocolSection"].get("statusModule") or {}).get("resultsFirstPostDateStruct") or {}).get("date")) >= CUT for n in P.later_nct]
+                 if post is None else [bool(post[n]) for n in P.later_nct])
     K = pd.read_csv(ROOT / "report/m11_outcome_knowledge.tsv", sep="\t")[["later_nct", "model", "claim"]]
 
     def preds(name, cond):

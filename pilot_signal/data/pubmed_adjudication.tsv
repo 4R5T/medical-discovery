@@ -1,0 +1,22 @@
+nct	pmid	verdict	note
+NCT02131597	40454402	orr_reported	single-centre phase 2 results; IWG-2006 CR 25% of 100 patients, the value used here (25/100)
+NCT02733159	32199466	efficacy_reported	PePS2 primary results paper (registrant-cited result); durable clinical benefit in the abstract
+NCT02841579	34763195	orr_reported	AZENT results; ORR 17/22, the value used here
+NCT02856893	38324744	efficacy_reported	APPLE overall-survival update; response not in the abstract
+NCT02858921	38907159	efficacy_reported	NeoTrio results; pembrolizumab-alone arm pathological response 11/20; radiographic response not in the abstract
+NCT02860000	36892847	orr_reported	TBCRC041 results; alisertib-alone arm ORR 19.6%, the value used here (9/46)
+NCT03197467	31046714	not_results	NEOMUN protocol description (enrolment scheduled for June 2018)
+NCT03197467	33529989	efficacy_reported	NEOMUN first 15 patients; major pathological response 4/15 and radiological response analysed
+NCT03197467	34761878	not_results	case report of neoadjuvant chemo-immunotherapy, not this trial's results
+NCT03390504	36601039	not_results	retrospective observational study, not this trial
+NCT03390504	37870920	not_results	THOR cohort 1 (erdafitinib vs chemotherapy); the pembrolizumab arm used here is not reported
+NCT03519412	35522273	not_results	ARETHUSA translational report; disease stabilisation only, no response result for the arm
+NCT04035486	33610453	not_results	retrospective chart review, not this trial
+NCT04035486	34543864	not_results	FLAURA2 safety run-in of the combination arm only
+NCT04035486	37937763	orr_reported	FLAURA2 primary results; osimertinib-alone arm ORR 76% (value used here 214/278 = 77%)
+NCT04035486	38042525	efficacy_reported	FLAURA2 CNS efficacy analysis; CNS ORR by arm
+NCT04822337	41719502	efficacy_reported	phase 1 part, ORR 89.5% in 19 patients; the trial is a belantamab + carfilzomib-lenalidomide-dexamethasone combination, so its registry arm is not single-agent
+NCT05600127	37312054	not_results	CHASIT protocol description
+NCT07300514	29072976	not_results	background paper on PTCL outcomes cited by the registrant
+NCT07300514	30694529	not_results	background cohort study cited by the registrant
+NCT07300514	31123029	not_results	background laboratory study cited by the registrant
