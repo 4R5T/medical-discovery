@@ -42,3 +42,7 @@ shasum -a 256 -c SHA256SUMS
 ```
 
 These checks validate the release files and table relationships. They do not perform new source reviews.
+
+## Drug repurposing cases
+
+- [`repurposing_cases/`](repurposing_cases/README.md): 118 cases in which an existing drug gained, or was tested for, a new indication (103 successful or ongoing, 15 failures), with ChEMBL identifiers, structures and indication records, and Drugs@FDA new-indication counts. Status as of December 4, 2026. It has its own validator.

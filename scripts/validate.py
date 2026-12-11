@@ -17,6 +17,8 @@ TABLES = {
     "verified_history": "8d0e8029f784aff76d1b46e113024ae7aa4bc9fb4ae73dd5ee66d002bbe845f5",
 }
 SIMPLE_FILES = {"README.md", "DATA_DICTIONARY.md", ".gitignore", "scripts/validate.py"}
+# Self-contained datasets with their own README, checksums and validator.
+SUBPROJECTS = {"repurposing_cases"}
 TRIAL = re.compile(r"NCT[0-9]{8}\Z")
 PRIVATE = re.compile(
     r"(?:/Users/|/private/(?:tmp|var)/|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|"
@@ -56,7 +58,7 @@ def manifest():
     actual = set()
     for p in ROOT.rglob("*"):
         rel = p.relative_to(ROOT)
-        if ".git" in rel.parts:
+        if ".git" in rel.parts or rel.parts[0] in SUBPROJECTS:
             continue
         assert not p.is_symlink(), rel
         if p.is_dir():

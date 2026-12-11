@@ -1,0 +1,91 @@
+case_id	drug	new_indication	year	repurposing_type	reformulation	in_supplement_index
+A01	sildenafil	erectile dysfunction	1998	RESCUE	False	False
+A02	minoxidil	androgenetic alopecia (topical solution, Rogaine)	1988	REFORM+REPURPOSE	True	False
+A03	bimatoprost	hypotrichosis of the eyelashes	2008	REFORM+REPURPOSE	True	False
+A04	finasteride	male androgenetic alopecia (male pattern hair loss, 1 mg)	1997	EXPAND+REFORM	True	True
+A05	propranolol	proliferating infantile hemangioma requiring systemic therapy	2014	REFORM+REPURPOSE	True	False
+A06	bupropion	aid to smoking cessation (sustained-release, Zyban)	1997	REPURPOSE	False	False
+A07	amantadine	Parkinson's disease	1973	REPURPOSE	False	False
+A08	thalidomide	erythema nodosum leprosum (acute cutaneous manifestations and maintenance)	1998	RESCUE	False	False
+A09	thalidomide	newly diagnosed multiple myeloma (with dexamethasone)	2006	REPURPOSE	False	False
+A10	acetylsalicylic acid	prevention of cardiovascular events (antiplatelet: vascular, suspected acute MI, recurrent MI, unstable and stable angina, revascularization)	1998	REPURPOSE	False	False
+A11	plerixafor	mobilization of hematopoietic stem cells with filgrastim for autologous transplantation in NHL and multiple myeloma	2008	RESCUE	False	False
+A12	dimethyl fumarate	relapsing forms of multiple sclerosis	2013	REPURPOSE	False	True
+A13	glycopyrronium	chronic severe drooling in patients aged 3-16 with neurologic conditions (e.g., cerebral palsy)	2010	REFORM+REPURPOSE	True	False
+A14	brimonidine	persistent (nontransient) facial erythema of rosacea (topical gel)	2013	REFORM+REPURPOSE	True	False
+A15	oxymetazoline	acquired blepharoptosis in adults	2020	REFORM+REPURPOSE	True	False
+A16	pilocarpine	presbyopia in adults (1.25% ophthalmic solution, Vuity)	2021	REFORM+REPURPOSE	True	False
+A17	onabotulinumtoxinA	prophylaxis of headaches in adults with chronic migraine	2010	REPURPOSE	False	False
+A18	esketamine	treatment-resistant depression (nasal spray)	2019	REFORM+REPURPOSE	True	True
+A19	dexmedetomidine	acute treatment of agitation associated with schizophrenia or bipolar I/II disorder in adults (sublingual film)	2022	REFORM+REPURPOSE	True	False
+A20	varenicline	signs and symptoms of dry eye disease (nasal spray)	2021	REFORM+REPURPOSE	True	False
+A21	fenfluramine	seizures associated with Dravet syndrome (≥2 y)	2020	REFORM+RESCUE	True	False
+A22	bromocriptine	glycemic control in adults with type 2 diabetes (quick-release, morning dosing, Cycloset)	2009	REFORM+REPURPOSE	True	False
+A23	colesevelam	glycemic control in adults with type 2 diabetes (adjunct to diet and exercise)	2008	REPURPOSE	False	True
+A24	doxycycline	adjunct to scaling and root planing in adult periodontitis (20 mg sub-antimicrobial dose, Periostat)	1998	REFORM+REPURPOSE	True	False
+A25	rifaximin	reduction in risk of overt hepatic encephalopathy recurrence in adults	2010	EXPAND	False	False
+A26	alprostadil	erectile dysfunction (intracavernosal injection, Caverject)	1995	REFORM+REPURPOSE	True	False
+A27	guanfacine	ADHD in children and adolescents 6-17 (extended release, Intuniv)	2009	REFORM+REPURPOSE	True	False
+A28	atomoxetine	ADHD in adults and pediatric patients ≥6 y	2002	RESCUE	False	False
+B01	duloxetine	diabetic peripheral neuropathic pain	2004	EXPAND	False	False
+B02	milnacipran	management of fibromyalgia	2009	REPURPOSE	False	False
+B03	topiramate	migraine prophylaxis (preventive treatment of migraine)	2004	EXPAND	False	True
+B04	gabapentin	postherpetic neuralgia	2002	REPURPOSE	False	False
+B05	divalproex sodium (valproate semisodium)	manic episodes associated with bipolar disorder (acute mania)	1995	REPURPOSE	False	True
+B06	lamotrigine	maintenance treatment of bipolar I disorder	2003	REPURPOSE	False	True
+B07	ropinirole	moderate-to-severe primary restless legs syndrome	2005	EXPAND	False	True
+B08	lisdexamfetamine	moderate to severe binge eating disorder in adults	2015	REPURPOSE	False	True
+B09	fluoxetine	bulimia nervosa (binge-eating and vomiting behaviors)	1996	EXPAND	False	True
+B10	paroxetine (mesylate, 7.5 mg)	moderate to severe vasomotor symptoms associated with menopause	2013	REFORM+REPURPOSE	True	True
+B11	doxepin (3 mg / 6 mg)	insomnia characterized by difficulty with sleep maintenance	2010	REFORM+REPURPOSE	True	False
+B12	dextromethorphan/quinidine	pseudobulbar affect	2010	REFORM+REPURPOSE	True	False
+B13	memantine	moderate to severe dementia of the Alzheimer's type	2003	RESCUE	False	False
+B14	edaravone	amyotrophic lateral sclerosis	2015	EXPAND	False	False
+B15	fampridine (dalfampridine; 4-aminopyridine)	improvement of walking in multiple sclerosis	2010	REFORM+REPURPOSE	True	False
+B16	semaglutide	chronic weight management (obesity or overweight with comorbidity)	2021	EXPAND+REFORM	True	True
+B17	liraglutide	chronic weight management (obesity or overweight with comorbidity)	2014	EXPAND+REFORM	True	False
+B18	tirzepatide	moderate to severe obstructive sleep apnea in adults with obesity	2024	EXPAND	False	True
+B19	dapagliflozin	heart failure with reduced ejection fraction (reduce CV death and HF hospitalization, NYHA II–IV)	2020	REPURPOSE	False	True
+B20	empagliflozin	heart failure (reduce CV death and HF hospitalization; HFrEF first, then all ejection fractions)	2021	REPURPOSE	False	True
+B21	mifepristone	hyperglycemia secondary to hypercortisolism in adults with endogenous Cushing's syndrome who have T2D or glucose intolerance and failed or are not candidates for surgery	2012	REPURPOSE	False	False
+B22	levoketoconazole	endogenous hypercortisolemia in adults with Cushing's syndrome for whom surgery is not an option or has not been curative	2021	REFORM+REPURPOSE	True	False
+B23	colchicine (0.5 mg)	reduce risk of MI, stroke, coronary revascularization and CV death in adults with established atherosclerotic disease or multiple CV risk factors	2023	REFORM+REPURPOSE	True	False
+B24	spironolactone	severe heart failure (NYHA III–IV) to increase survival and reduce HF hospitalization; relabeled 2018 as NYHA III–IV HF with reduced ejection fraction	2008	EXPAND	False	False
+B25	ursodiol (ursodeoxycholic acid)	primary biliary cholangitis (formerly primary biliary cirrhosis)	1997	EXPAND	False	True
+B26	tranexamic acid (oral)	cyclic heavy menstrual bleeding	2009	EXPAND+REFORM	True	True
+B27	naltrexone	alcohol dependence	1994	REPURPOSE	False	True
+C01	imatinib	Kit (CD117)-positive unresectable and/or metastatic malignant gastrointestinal stromal tumor (GIST)	2002	EXPAND	False	True
+C02	crizotinib	ALK-positive metastatic non-small cell lung cancer	2011	EXPAND	False	False
+C03	pembrolizumab	unresectable or metastatic MSI-H or dMMR solid tumors progressing after prior treatment with no satisfactory alternatives (adult and pediatric), plus MSI-H/dMMR colorectal cancer after fluoropyrimidine, oxaliplatin and irinotecan	2017	EXPAND	False	True
+C04	trastuzumab	HER2-overexpressing metastatic gastric or gastroesophageal junction adenocarcinoma, no prior treatment for metastatic disease (with chemotherapy)	2010	EXPAND	False	False
+C05	olaparib	deleterious or suspected deleterious germline or somatic HRR gene-mutated metastatic castration-resistant prostate cancer progressing after enzalutamide or abiraterone	2020	EXPAND	False	True
+C06	raloxifene	reduction in risk of invasive breast cancer in postmenopausal women with osteoporosis and in postmenopausal women at high risk of invasive breast cancer	2007	REPURPOSE+RESCUE	False	False
+C07	tamoxifen	breast cancer (treatment of metastatic breast cancer; later adjuvant use)	1977	RESCUE	False	False
+C08	zidovudine	HIV-1 infection (AIDS and AIDS-related complex at first approval)	1987	RESCUE	False	False
+C09	arsenic trioxide	acute promyelocytic leukemia (relapsed/refractory after retinoid and anthracycline; t(15;17) or PML-RARA positive)	2000	REPURPOSE	False	False
+C10	tretinoin	induction of remission in acute promyelocytic leukemia with t(15;17) or PML-RARA (oral)	1995	REFORM+REPURPOSE	True	False
+C11	hydroxyurea	sickle cell anemia with recurrent moderate-to-severe painful crises (reduce frequency of painful crises and need for blood transfusions)	1998	REPURPOSE	False	True
+C12	eflornithine	Trypanosoma brucei gambiense human African trypanosomiasis (sleeping sickness), including late-stage disease	1990	RESCUE	False	False
+C13	miltefosine	visceral leishmaniasis (L. donovani), cutaneous leishmaniasis (L. braziliensis, L. guyanensis, L. panamensis) and mucosal leishmaniasis (L. braziliensis), oral	2014	REFORM+REPURPOSE	True	False
+C14	lonafarnib	reduce risk of mortality in HGPS; processing-deficient progeroid laminopathies (heterozygous LMNA mutation with progerin-like protein accumulation, or homozygous/compound heterozygous ZMPSTE24 mutations), age >=12 months and BSA >=0.39 m2	2020	RESCUE	False	False
+C15	nitisinone	hereditary tyrosinemia type 1, adjunct to dietary restriction of tyrosine and phenylalanine	2002	RESCUE	False	False
+C16	miglustat	mild-to-moderate type 1 Gaucher disease in adults for whom enzyme replacement therapy is not a therapeutic option (oral substrate reduction)	2003	RESCUE	False	False
+C17	sirolimus	lymphangioleiomyomatosis (LAM)	2015	REPURPOSE	False	True
+C18	everolimus	subependymal giant cell astrocytoma (SEGA) associated with tuberous sclerosis requiring intervention but not candidates for curative resection	2010	EXPAND	False	True
+C19	nintedanib	idiopathic pulmonary fibrosis	2014	REPURPOSE	False	False
+C20	daratumumab (SC, with hyaluronidase-fihj)	newly diagnosed light-chain (AL) amyloidosis, in combination with bortezomib, cyclophosphamide and dexamethasone	2021	EXPAND	False	True
+C21	pomalidomide	AIDS-related Kaposi sarcoma after failure of HAART, and Kaposi sarcoma in HIV-negative adults	2020	EXPAND	False	True
+C22	ruxolitinib	steroid-refractory acute graft-versus-host disease in adult and pediatric patients >=12 years	2019	REPURPOSE	False	True
+C23	bevacizumab	neovascular (wet) age-related macular degeneration, intravitreal (off-label repackaged Avastin; ophthalmic bevacizumab-vikg approved)	2026	REFORM+REPURPOSE	True	False
+C24	paclitaxel	prevention of coronary restenosis: paclitaxel-eluting stent for de novo native coronary lesions (<28 mm, 2.5-3.75 mm vessels)	2004	REFORM+REPURPOSE	True	False
+C25	methotrexate	severe psoriasis; rheumatoid arthritis (low-dose weekly)	1988	REFORM+REPURPOSE	True	True
+C26	rituximab	moderately-to-severely active rheumatoid arthritis with inadequate response to >=1 TNF antagonist, in combination with methotrexate	2006	REPURPOSE	False	False
+C28	hydroxychloroquine	systemic lupus erythematosus; chronic discoid lupus erythematosus; rheumatoid arthritis (adults)	1955	REPURPOSE	False	False
+D01	baricitinib	COVID-19 in hospitalized adults requiring supplemental oxygen, non-invasive or invasive mechanical ventilation, or ECMO	2022	REPURPOSE	False	True
+D02	tocilizumab	giant cell arteritis	2017	EXPAND	False	True
+D03	anakinra	neonatal-onset multisystem inflammatory disease (NOMID/CINCA, severe CAPS)	2012	EXPAND	False	False
+D04	dupilumab	add-on maintenance for moderate-to-severe asthma with an eosinophilic phenotype or oral corticosteroid-dependent asthma	2018	EXPAND	False	True
+D05	omalizumab	chronic spontaneous urticaria (approved as chronic idiopathic urticaria)	2014	EXPAND	False	False
+D06	mepolizumab	eosinophilic granulomatosis with polyangiitis	2017	EXPAND	False	False
+D07	remdesivir	COVID-19	2020	RESCUE	False	False
+D09	ivermectin	onchocerciasis (human)	1987	REPURPOSE	False	False
