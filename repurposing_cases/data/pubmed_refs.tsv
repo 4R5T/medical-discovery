@@ -1,0 +1,458 @@
+case_id	pmid	exists	year	title	drug_in_title
+A01	16883306	True	2006	Sildenafil: from angina to erectile dysfunction to pulmonary hypertension and beyond.	True
+A01	8858389	True	1996	Sildenafil: an orally active type 5 cyclic GMP-specific phosphodiesterase inhibitor for the treatment of penile erectile dysfunction.	True
+A01	9580646	True	1998	Oral sildenafil in the treatment of erectile dysfunction. Sildenafil Study Group.	True
+A02	7432414	True	1980	Reversal of baldness in patient receiving minoxidil for hypertension.	True
+A02	14996087	True	2004	Minoxidil: mechanisms of action on hair growth.	True
+A03	9323945	True	1997	Hypertrichosis and increased pigmentation of eyelashes and adjacent hair in the region of the ipsilateral eyelids of patients treated with unilateral topical latanoprost.	False
+A03	20463804	True	2010	Bimatoprost in the treatment of eyelash hypotrichosis.	True
+A03	21899919	True	2012	Eyelash growth in subjects treated with bimatoprost: a multicenter, randomized, double-masked, vehicle-controlled, parallel-group study.	True
+A04	4432067	True	1974	Steroid 5alpha-reductase deficiency in man: an inherited form of male pseudohermaphroditism.	False
+A04	31981690	True	2020	Consequences of steroid-5α-reductase deficiency and inhibition in vertebrates.	False
+A04	9777765	True	1998	Finasteride in the treatment of men with androgenetic alopecia. Finasteride Male Pattern Hair Loss Study Group.	True
+A05	18550886	True	2008	Propranolol for severe hemangiomas of infancy.	True
+A05	25693013	True	2015	A randomized, controlled trial of oral propranolol in infantile hemangioma.	True
+A06	9337378	True	1997	A comparison of sustained-release bupropion and placebo for smoking cessation.	True
+A06	10053177	True	1999	A controlled trial of sustained-release bupropion, a nicotine patch, or both for smoking cessation.	True
+A07	5818715	True	1969	Amantadine in the treatment of Parkinson's disease.	True
+A07	33624170	True	2021	Amantadine: reappraisal of the timeless diamond-target updates and novel therapeutic potentials.	True
+A07	22474298	True	2012	Amantadine: the journey from fighting flu to treating Parkinson disease.	True
+A08	14296027	True	1965	THALIDOMIDE IN THE TREATMENT OF LEPRA REACTIONS.	True
+A08	5871249	True	1965	Further observation with thalidomide in lepra reactions.	True
+A08	26043938	True	2015	Thalidomide-induced teratogenesis: history and mechanisms.	True
+A09	7513432	True	1994	Thalidomide is an inhibitor of angiogenesis.	True
+A09	10564685	True	1999	Antitumor activity of thalidomide in refractory multiple myeloma.	True
+A09	20223979	True	2010	Identification of a primary target of thalidomide teratogenicity.	True
+A10	17622365	True	2007	The discovery of aspirin's antithrombotic effects.	False
+A10	13013156	True	1953	Experiences with aspirin (Acetylsalicylic acid) in the nonspecific prophylaxis of coronary thrombosis.	True
+A10	2899772	True	1988	Randomised trial of intravenous streptokinase, oral aspirin, both, or neither among 17,187 cases of suspected acute myocardial infarction: ISIS-2. ISIS-2 (Second International Study of Infarct Survival) Collaborative Group.	False
+A11	10817726	True	2000	Pharmacokinetics and safety of AMD-3100, a novel antagonist of the CXCR-4 chemokine receptor, in human volunteers.	False
+A11	15385732	True	2004	Safety, pharmacokinetics, and antiviral activity of AMD3100, a selective CXCR4 receptor inhibitor, in HIV-1 infection.	False
+A11	19720922	True	2009	Phase III prospective randomized double-blind placebo-controlled trial of plerixafor plus granulocyte colony-stimulating factor compared with placebo plus granulocyte colony-stimulating factor for autologous stem-cell mobilization and transplantation for patients with non-Hodgkin's lymphoma.	True
+A12	29387578	True	2015	Fumaric acid esters in the management of psoriasis.	False
+A12	16796584	True	2006	Oral fumaric acid esters for the treatment of active multiple sclerosis: an open-label, baseline-controlled pilot study.	False
+A12	22992073	True	2012	Placebo-controlled phase 3 study of oral BG-12 for relapsing multiple sclerosis.	False
+A13	8790123	True	1996	Glycopyrrolate treatment of chronic drooling.	False
+A13	11115305	True	2000	Treatment of sialorrhea with glycopyrrolate: A double-blind, dose-ranging study.	False
+A13	22298950	True	2012	Randomized Phase III evaluation of the efficacy and safety of a novel glycopyrrolate oral solution for the management of chronic severe drooling in children with cerebral palsy or other neurologic conditions.	False
+A14	22050040	True	2012	Once-daily topical brimonidine tartrate gel 0·5% is a novel treatment for moderate to severe facial erythema of rosacea: results of two multicentre, randomized and vehicle-controlled studies.	True
+A14	23839181	True	2013	Efficacy and safety of once-daily topical brimonidine tartrate gel 0.5% for the treatment of moderate to severe facial erythema of rosacea: results of two randomized, double-blind, and vehicle-controlled pivotal studies.	True
+A15	33001144	True	2020	Association of Oxymetazoline Hydrochloride, 0.1%, Solution Administration With Visual Field in Acquired Ptosis: A Pooled Analysis of 2 Randomized Clinical Trials.	True
+A15	34211263	True	2021	Rapid and Sustained Eyelid Elevation in Acquired Blepharoptosis with Oxymetazoline 0.1%: Randomized Phase 3 Trial Results.	True
+A16	35238902	True	2022	Safety and Efficacy of AGN-190584 in Individuals With Presbyopia: The GEMINI 1 Phase 3 Randomized Clinical Trial.	False
+A16	794570	True	1976	[One hundred years pilocarpine in ophthalmology (author's transl)].	True
+A17	11112955	True	2000	Botulinum toxin type A (BOTOX) for treatment of migraine headaches: an open-label study.	False
+A17	20487038	True	2010	OnabotulinumtoxinA for treatment of chronic migraine: pooled results from the double-blind, randomized, placebo-controlled phases of the PREEMPT clinical program.	True
+A18	10686270	True	2000	Antidepressant effects of ketamine in depressed patients.	False
+A18	16894061	True	2006	A randomized trial of an N-methyl-D-aspartate antagonist in treatment-resistant major depression.	False
+A18	31109201	True	2019	Efficacy and Safety of Flexibly Dosed Esketamine Nasal Spray Combined With a Newly Initiated Oral Antidepressant in Treatment-Resistant Depression: A Randomized Double-Blind Active-Controlled Study.	True
+A19	35191924	True	2022	Effect of Sublingual Dexmedetomidine vs Placebo on Acute Agitation Associated With Bipolar Disorder: A Randomized Clinical Trial.	True
+A19	35511098	True	2022	How an Understanding of the Function of the Locus Coeruleus Led to Use of Dexmedetomidine to Treat Agitation in Bipolar Disorder: Example of Rational Development of Psychiatric Medications.	True
+A20	34767866	True	2022	Efficacy and Safety of OC-01 (Varenicline Solution) Nasal Spray on Signs and Symptoms of Dry Eye Disease: The ONSET-2 Phase 3 Randomized Trial.	True
+A20	36197638	True	2022	Varenicline Solution Nasal Spray: A Review in Dry Eye Disease.	True
+A20	27217719	True	2016	A nonrandomized, open-label study to evaluate the effect of nasal stimulation on tear production in subjects with dry eye disease.	False
+A21	8892363	True	1996	Add-on therapy of fenfluramine in intractable self-induced epilepsy.	True
+A21	22554283	True	2012	Successful use of fenfluramine as an add-on treatment for Dravet syndrome.	True
+A21	31862249	True	2019	Fenfluramine hydrochloride for the treatment of seizures in Dravet syndrome: a randomised, double-blind, placebo-controlled trial.	True
+A22	7476296	True	1995	Bromocriptine inhibits in vivo free fatty acid oxidation and hepatic glucose output in seasonally obese hamsters (Mesocricetus auratus).	True
+A22	10937514	True	2000	Bromocriptine: a novel approach to the treatment of type 2 diabetes.	True
+A22	21447659	True	2011	Bromocriptine: a sympatholytic, d2-dopamine agonist for the treatment of type 2 diabetes.	True
+A23	8053615	True	1994	Cholestyramine therapy for dyslipidemia in non-insulin-dependent diabetes mellitus. A short-term, double-blind, crossover trial.	False
+A23	17379048	True	2007	Results of the glucose-lowering effect of WelChol study (GLOWS): a randomized, double-blind, placebo-controlled pilot study evaluating the effect of colesevelam hydrochloride on glycemic control in subjects with type 2 diabetes.	True
+A23	18852398	True	2008	Colesevelam hydrochloride therapy in patients with type 2 diabetes mellitus treated with metformin: glucose and lipid effects.	True
+A24	6315909	True	1983	Minocycline reduces gingival collagenolytic activity during diabetes. Preliminary observations and a proposed new mechanism of action.	False
+A24	9972117	True	1998	Tetracyclines inhibit connective tissue breakdown by multiple non-antimicrobial mechanisms.	False
+A24	17367893	True	2007	Two randomized phase III clinical trials evaluating anti-inflammatory dose doxycycline (40-mg doxycycline, USP capsules) administered once daily for treatment of rosacea.	True
+A25	20335583	True	2010	Rifaximin treatment in hepatic encephalopathy.	True
+A25	25095806	True	2014	Rifaximin: beyond the traditional antibiotic activity.	True
+A25	8325041	True	1993	Double-blind, double-dummy comparison between treatment with rifaximin and lactulose in patients with medium to severe degree hepatic encephalopathy.	True
+A26	3773397	True	1986	[Studies on male sexual impotence. Report 18. Therapeutic trial with prostaglandin E1 for organic impotence].	False
+A26	2913354	True	1989	Intracavernous injection of prostaglandin E1 for the treatment of erectile impotence.	False
+A26	8596569	True	1996	Efficacy and safety of intracavernosal alprostadil in men with erectile dysfunction. The Alprostadil Study Group.	True
+A27	2903226	True	1988	The alpha-2 adrenergic agonist guanfacine improves memory in aged monkeys without sedative or hypotensive side effects: evidence for alpha-2 receptor subtypes.	True
+A27	7860456	True	1995	An open trial of guanfacine in the treatment of attention-deficit hyperactivity disorder.	True
+A27	22461743	True	2012	Guanfacine for the treatment of cognitive disorders: a century of discoveries at Yale.	True
+A28	6429697	True	1984	An early phase II clinical trial of tomoxetine (LY139603) in the treatment of newly admitted depressed patients.	False
+A28	9585725	True	1998	Effectiveness and tolerability of tomoxetine in adults with attention deficit hyperactivity disorder.	False
+A28	11694667	True	2001	Atomoxetine in the treatment of children and adolescents with attention-deficit/hyperactivity disorder: a randomized, placebo-controlled, dose-response study.	True
+B01	15254142	True	2004	Efficacy of duloxetine, a potent and balanced serotonin-norepinephrine reuptake inhibitor in persistent pain models in rats.	True
+B01	15927394	True	2005	Duloxetine vs. placebo in patients with painful diabetic neuropathy.	True
+B01	16266355	True	2005	A double-blind, randomized multicenter trial comparing duloxetine with placebo in the management of diabetic peripheral neuropathic pain.	True
+B02	15378666	True	2004	A double-blind placebo-controlled trial of milnacipran in the treatment of fibromyalgia.	True
+B02	19108787	True	2008	Milnacipran for the treatment of fibromyalgia in adults: a 15-week, multicenter, randomized, double-blind, placebo-controlled, multiple-dose clinical trial.	True
+B02	19132781	True	2009	The efficacy and safety of milnacipran for treatment of fibromyalgia. a randomized, double-blind, placebo-controlled trial.	True
+B02	20520784	True	2010	Role and rationale for the use of milnacipran in the management of fibromyalgia.	True
+B03	11903524	True	2001	Topiramate in migraine prevention: a double-blind, placebo-controlled study.	True
+B03	15096395	True	2004	Topiramate in migraine prevention: results of a large controlled trial.	True
+B03	14982912	True	2004	Topiramate for migraine prevention: a randomized controlled trial.	True
+B03	18482025	True	2008	Molecular pharmacodynamics, clinical therapeutics, and pharmacokinetics of topiramate.	True
+B03	27437073	True	2016	Phenotypic Assessment and the Discovery of Topiramate.	True
+B04	7602177	True	1995	Gabapentin in the management of reflex sympathetic dystrophy.	True
+B04	8621444	True	1996	The novel anticonvulsant drug, gabapentin (Neurontin), binds to the alpha2delta subunit of a calcium channel.	True
+B04	9846778	True	1998	Gabapentin for the treatment of postherpetic neuralgia: a randomized controlled trial.	True
+B04	11690735	True	2001	Gabapentin in postherpetic neuralgia: a randomised, double blind, placebo controlled study.	True
+B04	9846777	True	1998	Gabapentin for the symptomatic treatment of painful neuropathy in patients with diabetes mellitus: a randomized controlled trial.	True
+B05	5941463	True	1966	[Neuropsychotropic action of a new anti-epileptic agent: depamide].	False
+B05	11686059	True	2001	[Brief history of the development of valproate in bipolar disorders].	True
+B05	30041458	True	2018	A History of the Pharmacological Treatment of Bipolar Disorder.	False
+B05	1984763	True	1991	Valproate in the treatment of acute mania. A placebo-controlled study.	True
+B05	8120960	True	1994	Efficacy of divalproex vs lithium and placebo in the treatment of mania. The Depakote Mania Study Group.	True
+B05	7872882	True	1995	Migraine prophylaxis with divalproex.	True
+B06	8453943	True	1993	Outcomes of add-on treatment with lamotrigine in partial epilepsy.	True
+B06	9169963	True	1997	The anticonvulsant lamotrigine in treatment-resistant manic-depressive illness.	True
+B06	10084633	True	1999	A double-blind placebo-controlled study of lamotrigine monotherapy in outpatients with bipolar I depression. Lamictal 602 Study Group.	True
+B06	12695317	True	2003	A placebo-controlled 18-month trial of lamotrigine and lithium maintenance treatment in recently manic or hypomanic patients with bipolar I disorder.	True
+B06	14628976	True	2003	A placebo-controlled 18-month trial of lamotrigine and lithium maintenance treatment in recently depressed patients with bipolar I disorder.	True
+B07	7126008	True	1982	Treatment of restless legs syndrome with levodopa plus benserazide.	False
+B07	9918357	True	1999	Ropinirole for restless legs syndrome.	True
+B07	14707315	True	2004	Ropinirole in the treatment of restless legs syndrome: results from the TREAT RLS 1 study, a 12 week, randomised, placebo controlled study in 10 European countries.	True
+B07	15390050	True	2004	Ropinirole is effective in the treatment of restless legs syndrome. TREAT RLS 2: a 12-week, double-blind, randomized, parallel-group, placebo-controlled study.	True
+B08	25587645	True	2015	Efficacy and safety of lisdexamfetamine for treatment of adults with moderate to severe binge-eating disorder: a randomized clinical trial.	True
+B08	26346638	True	2016	Lisdexamfetamine Dimesylate for Adults with Moderate to Severe Binge Eating Disorder: Results of Two Pivotal Phase 3 Randomized Controlled Trials.	True
+B08	28700805	True	2017	Efficacy of Lisdexamfetamine in Adults With Moderate to Severe Binge-Eating Disorder: A Randomized Clinical Trial.	True
+B09	1550466	True	1992	Fluoxetine in the treatment of bulimia nervosa. A multicenter, placebo-controlled, double-blind trial. Fluoxetine Bulimia Nervosa Collaborative Study Group.	True
+B09	7620754	True	1995	Long-term fluoxetine treatment of bulimia nervosa. Fluoxetine Bulimia Nervosa Research Group.	True
+B09	9924649	True	1999	Effectiveness of fluoxetine therapy in bulimia nervosa regardless of comorbid depression.	True
+B09	16121130	True	2005	Case history: the discovery of fluoxetine hydrochloride (Prozac).	True
+B09	7739706	True	1995	Fluoxetine in the treatment of premenstrual dysphoria. Canadian Fluoxetine/Premenstrual Dysphoria Collaborative Study Group.	True
+B10	10690382	True	2000	A pilot trial assessing the efficacy of paroxetine hydrochloride (Paxil) in controlling hot flashes in breast cancer survivors.	True
+B10	11145492	True	2000	Venlafaxine in management of hot flashes in survivors of breast cancer: a randomised controlled trial.	False
+B10	12783913	True	2003	Paroxetine controlled release in the treatment of menopausal hot flashes: a randomized controlled trial.	True
+B10	24045678	True	2013	Low-dose paroxetine 7.5 mg for menopausal vasomotor symptoms: two randomized controlled trials.	True
+B11	11465523	True	2001	Doxepin in the treatment of primary insomnia: a placebo-controlled, double-blind, polysomnographic study.	True
+B11	18041488	True	2007	Efficacy and safety of doxepin 1 mg, 3 mg, and 6 mg in adults with primary insomnia.	True
+B11	19192438	True	2008	Efficacy and safety of doxepin 1 mg, 3 mg, and 6 mg in elderly patients with primary insomnia: a randomized, double-blind, placebo-controlled crossover study.	True
+B11	21102997	True	2010	Efficacy and Safety of Doxepin 1 mg and 3 mg in a 12-week Sleep Laboratory and Outpatient Trial of Elderly Subjects with Chronic Primary Insomnia.	True
+B11	20658801	True	2010	Low-dose doxepin: in the treatment of insomnia.	True
+B12	17150011	True	2006	Dextromethorphan/quinidine: a novel dextromethorphan product for the treatment of emotional lability.	True
+B12	15505150	True	2004	Treatment of pseudobulbar affect in ALS with dextromethorphan/quinidine: a randomized trial.	True
+B12	16634036	True	2006	Randomized, controlled trial of dextromethorphan/quinidine for pseudobulbar affect in multiple sclerosis.	True
+B12	20839238	True	2010	Dextromethorphan plus ultra low-dose quinidine reduces pseudobulbar affect.	True
+B12	26000221	True	2014	Review of Dextromethorphan 20 mg/Quinidine 10 mg (NUEDEXTA(®)) for Pseudobulbar Affect.	True
+B13	2553441	True	1989	Memantine is a potent blocker of N-methyl-D-aspartate (NMDA) receptor channels.	True
+B13	10465680	True	1999	Memantine is a clinically well tolerated N-methyl-D-aspartate (NMDA) receptor antagonist--a review of preclinical data.	True
+B13	10885864	True	1999	Memantine in severe dementia: results of the 9M-Best Study (Benefit and efficacy in severely demented patients during treatment with memantine).	True
+B13	12672860	True	2003	Memantine in moderate-to-severe Alzheimer's disease.	True
+B13	14734594	True	2004	Memantine treatment in patients with moderate to severe Alzheimer disease already receiving donepezil: a randomized controlled trial.	True
+B13	37786758	True	2023	Basic information about memantine and its treatment of Alzheimer's disease and other clinical applications.	True
+B13	14184942	True	1963	THE ADAMANTYL GROUP IN MEDICINAL AGENTS. I. HYPOGLYCEMIC N-ARYLSULFONYL-N' -ADAMANTYLUREAS.	False
+B14	28872907	True	2017	Edaravone and its clinical development for amyotrophic lateral sclerosis.	True
+B14	17127563	True	2006	Investigation of the therapeutic effects of edaravone, a free radical scavenger, on amyotrophic lateral sclerosis (Phase II study).	True
+B14	25286015	True	2014	Confirmatory double-blind, parallel-group, placebo-controlled study of efficacy and safety of edaravone (MCI-186) in amyotrophic lateral sclerosis patients.	True
+B14	28522181	True	2017	Safety and efficacy of edaravone in well defined patients with amyotrophic lateral sclerosis: a randomised, double-blind, placebo-controlled trial.	True
+B14	20491547	True	2010	A critical assessment of edaravone acute ischemic stroke efficacy trials: is edaravone an effective neuroprotective therapy?	True
+B15	7354839	True	1980	Effects of 4-aminopyridine on normal and demyelinated mammalian nerve fibres.	True
+B15	6631441	True	1983	Effects of 4-aminopyridine in patients with multiple sclerosis.	True
+B15	2435223	True	1987	4-Aminopyridine improves clinical signs in multiple sclerosis.	True
+B15	19249634	True	2009	Sustained-release oral fampridine in multiple sclerosis: a randomised, double-blind, controlled trial.	True
+B15	20976768	True	2010	A phase 3 trial of extended release oral dalfampridine in multiple sclerosis.	True
+B15	16472864	True	2006	Potassium channel blockers in multiple sclerosis: neuronal Kv channels and effects of symptomatic treatment.	False
+B15	202680	True	1977	4-aminopyridine--a new drug tested in the treatment of Eaton-Lambert syndrome.	True
+B16	33567185	True	2021	Once-Weekly Semaglutide in Adults with Overweight or Obesity.	True
+B16	37952131	True	2023	Semaglutide and Cardiovascular Outcomes in Obesity without Diabetes.	True
+B16	38785209	True	2024	Effects of Semaglutide on Chronic Kidney Disease in Patients with Type 2 Diabetes.	True
+B16	40305708	True	2025	Phase 3 Trial of Semaglutide in Metabolic Dysfunction-Associated Steatohepatitis.	True
+B16	27633186	True	2016	Semaglutide and Cardiovascular Outcomes in Patients with Type 2 Diabetes.	True
+B16	31031702	True	2019	The Discovery and Development of Liraglutide and Semaglutide.	True
+B16	42785112	True	2026	Evoke (+) trials of semaglutide for early alzheimer's disease: Innovations, lessons, and implications.	True
+B16	8538742	True	1996	A role for glucagon-like peptide-1 in the central regulation of feeding.	False
+B16	9449682	True	1998	Glucagon-like peptide 1 promotes satiety and suppresses energy intake in humans.	False
+B17	8538742	True	1996	A role for glucagon-like peptide-1 in the central regulation of feeding.	False
+B17	9449682	True	1998	Glucagon-like peptide 1 promotes satiety and suppresses energy intake in humans.	False
+B17	19853906	True	2009	Effects of liraglutide in the treatment of obesity: a randomised, double-blind, placebo-controlled study.	True
+B17	26132939	True	2015	A Randomized, Controlled Trial of 3.0 mg of Liraglutide in Weight Management.	True
+B17	31031702	True	2019	The Discovery and Development of Liraglutide and Semaglutide.	True
+B18	38912654	True	2024	Tirzepatide for the Treatment of Obstructive Sleep Apnea and Obesity.	True
+B18	35658024	True	2022	Tirzepatide Once Weekly for the Treatment of Obesity.	True
+B18	39555826	True	2025	Tirzepatide for Heart Failure with Preserved Ejection Fraction and Obesity.	True
+B18	41406444	True	2025	Cardiovascular Outcomes with Tirzepatide versus Dulaglutide in Type 2 Diabetes.	True
+B19	15624123	True	2005	Phlorizin: a review.	False
+B19	26378978	True	2015	Empagliflozin, Cardiovascular Outcomes, and Mortality in Type 2 Diabetes.	False
+B19	30415602	True	2019	Dapagliflozin and Cardiovascular Outcomes in Type 2 Diabetes.	True
+B19	31535829	True	2019	Dapagliflozin in Patients with Heart Failure and Reduced Ejection Fraction.	True
+B19	32970396	True	2020	Dapagliflozin in Patients with Chronic Kidney Disease.	True
+B19	36027570	True	2022	Dapagliflozin in Heart Failure with Mildly Reduced or Preserved Ejection Fraction.	True
+B20	26378978	True	2015	Empagliflozin, Cardiovascular Outcomes, and Mortality in Type 2 Diabetes.	True
+B20	26819227	True	2016	Heart failure outcomes with empagliflozin in patients with type 2 diabetes at high cardiovascular risk: results of the EMPA-REG OUTCOME® trial.	True
+B20	32865377	True	2020	Cardiovascular and Renal Outcomes with Empagliflozin in Heart Failure.	True
+B20	34449189	True	2021	Empagliflozin in Heart Failure with a Preserved Ejection Fraction.	True
+B20	36331190	True	2023	Empagliflozin in Patients with Chronic Kidney Disease.	True
+B21	2781282	True	1989	Contragestion and other clinical applications of RU 486, an antiprogesterone at the receptor.	False
+B21	10846319	True	2000	The development of mifepristone: a pharmaceutical drama in three acts.	True
+B21	2991327	True	1985	Successful treatment of Cushing's syndrome with the glucocorticoid antagonist RU 486.	False
+B21	22466348	True	2012	Mifepristone, a glucocorticoid receptor antagonist, produces clinical and metabolic benefits in patients with Cushing's syndrome.	True
+B22	6291475	True	1982	Ketoconazole blocks testosterone synthesis.	False
+B22	6287893	True	1982	Ketoconazole blocks adrenal steroid synthesis.	False
+B22	3023421	True	1986	Use of ketoconazole in the treatment of Cushing's syndrome.	False
+B22	31542384	True	2019	Efficacy and safety of levoketoconazole in the treatment of endogenous Cushing's syndrome (SONICS): a phase 3, multicentre, open-label, single-arm trial.	True
+B22	36085339	True	2022	Levoketoconazole in the treatment of patients with endogenous Cushing's syndrome: a double-blind, placebo-controlled, randomized withdrawal study (LOGICS).	True
+B23	22660810	True	2012	Colchicine use is associated with decreased prevalence of myocardial infarction in patients with gout.	True
+B23	23265346	True	2013	Low-dose colchicine for secondary prevention of cardiovascular disease.	True
+B23	28845751	True	2017	Antiinflammatory Therapy with Canakinumab for Atherosclerotic Disease.	False
+B23	31733140	True	2019	Efficacy and Safety of Low-Dose Colchicine after Myocardial Infarction.	True
+B23	32865380	True	2020	Colchicine in Patients with Chronic Coronary Disease.	True
+B23	39555823	True	2025	Colchicine in Acute Myocardial Infarction.	True
+B24	10471456	True	1999	The effect of spironolactone on morbidity and mortality in patients with severe heart failure. Randomized Aldactone Evaluation Study Investigators.	True
+B24	1828192	True	1991	Pathological hypertrophy and cardiac interstitium. Fibrosis and renin-angiotensin-aldosterone system.	False
+B24	24716680	True	2014	Spironolactone for heart failure with preserved ejection fraction.	True
+B25	8263415	True	1993	Ursodeoxycholic acid in the Ursidae: biliary bile acids of bears, pandas, and related carnivores.	True
+B25	4006646	True	1985	Gallstone dissolution with ursodeoxycholic acid in patients with chronic active hepatitis and two years follow-up. A pilot study.	True
+B25	2882236	True	1987	Is ursodeoxycholic acid an effective treatment for primary biliary cirrhosis?	True
+B25	1674105	True	1991	A multicenter, controlled trial of ursodiol for the treatment of primary biliary cirrhosis. UDCA-PBC Study Group.	True
+B25	8174890	True	1994	Ursodeoxycholic acid in the treatment of primary biliary cirrhosis.	True
+B26	9469621	True	1997	Enzyme-controlling medicines: introduction.	False
+B26	25559460	True	2015	Tranexamic acid--an old drug still going strong and making a revival.	True
+B26	5563236	True	1971	Treatment of menorrhagia.	False
+B26	20859150	True	2010	Tranexamic acid treatment for heavy menstrual bleeding: a randomized controlled trial.	True
+B26	20554319	True	2010	Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage (CRASH-2): a randomised, placebo-controlled trial.	True
+B26	28456509	True	2017	Effect of early tranexamic acid administration on mortality, hysterectomy, and other morbidities in women with post-partum haemorrhage (WOMAN): an international, randomised, double-blind, placebo-controlled trial.	True
+B27	6767889	True	1980	Alteration of ethanol self-administration by naltrexone.	True
+B27	3951334	True	1986	Naltrexone blocks the post-shock increase of ethanol consumption.	True
+B27	1345133	True	1992	Naltrexone in the treatment of alcohol dependence.	True
+B27	1444726	True	1992	Naltrexone and coping skills therapy for alcohol dependence. A controlled study.	True
+B27	17110818	True	2006	The status of naltrexone in the treatment of alcohol dependence: specific effects on heavy drinking.	True
+C01	9438854	True	1998	Gain-of-function mutations of c-kit in human gastrointestinal stromal tumors.	False
+C01	11287975	True	2001	Effect of the tyrosine kinase inhibitor STI571 in a patient with a metastatic gastrointestinal stromal tumor.	False
+C01	12181401	True	2002	Efficacy and safety of imatinib mesylate in advanced gastrointestinal stromal tumors.	True
+C02	21812414	True	2011	Structure based drug design of crizotinib (PF-02341066), a potent and selective dual inhibitor of mesenchymal-epithelial transition factor (c-MET) kinase and anaplastic lymphoma kinase (ALK).	True
+C02	18089725	True	2007	Cytoreductive antitumor activity of PF-2341066, a novel inhibitor of anaplastic lymphoma kinase and c-Met, in experimental models of anaplastic large-cell lymphoma.	False
+C02	17625570	True	2007	Identification of the transforming EML4-ALK fusion gene in non-small-cell lung cancer.	False
+C02	20979469	True	2010	Anaplastic lymphoma kinase inhibition in non-small-cell lung cancer.	False
+C03	26028255	True	2015	PD-1 Blockade in Tumors with Mismatch-Repair Deficiency.	False
+C03	28596308	True	2017	Mismatch repair deficiency predicts response of solid tumors to PD-1 blockade.	False
+C04	20728210	True	2010	Trastuzumab in combination with chemotherapy versus chemotherapy alone for treatment of HER2-positive advanced gastric or gastro-oesophageal junction cancer (ToGA): a phase 3, open-label, randomised controlled trial.	True
+C04	18441328	True	2008	HER2 in gastric cancer: a new prognostic factor and a novel therapeutic target.	False
+C04	18422971	True	2008	Assessment of a HER2 scoring system for gastric cancer: results from a validation study.	False
+C05	15829966	True	2005	Specific killing of BRCA2-deficient tumours with inhibitors of poly(ADP-ribose) polymerase.	False
+C05	15829967	True	2005	Targeting the DNA repair defect in BRCA mutant cells as a therapeutic strategy.	False
+C05	26510020	True	2015	DNA-Repair Defects and Olaparib in Metastatic Prostate Cancer.	True
+C05	32343890	True	2020	Olaparib for Metastatic Castration-Resistant Prostate Cancer.	True
+C06	3412740	True	1988	Phase II evaluation of Ly156758 in metastatic breast cancer.	False
+C06	3689979	True	1987	Effects of anti-estrogens on bone in castrated and intact female rats.	False
+C06	10376571	True	1999	The effect of raloxifene on risk of breast cancer in postmenopausal women: results from the MORE randomized trial. Multiple Outcomes of Raloxifene Evaluation.	True
+C06	15572757	True	2004	Continuing outcomes relevant to Evista: breast cancer incidence in postmenopausal osteoporotic women in a randomized trial of raloxifene.	True
+C06	16754727	True	2006	Effects of tamoxifen vs raloxifene on the risk of developing invasive breast cancer and other disease outcomes: the NSABP Study of Tamoxifen and Raloxifene (STAR) P-2 trial.	True
+C07	6066766	True	1967	A new derivative of triphenylethylene: effect on implantation and mode of action in rats.	False
+C07	5115829	True	1971	A new anti-oestrogenic agent in late breast cancer. An early clinical appraisal of ICI46474.	False
+C07	16402113	True	2006	Tamoxifen (ICI46,474) as a targeted therapy to treat and prevent breast cancer.	True
+C07	33151906	True	2021	50th anniversary of the first clinical trial with ICI 46,474 (tamoxifen): then what happened?	True
+C08	20018391	True	2010	The development of antiretroviral therapy and its impact on the HIV-1/AIDS pandemic.	False
+C08	2413459	True	1985	3'-Azido-3'-deoxythymidine (BW A509U): an antiviral agent that inhibits the infectivity and cytopathic effect of human T-lymphotropic virus type III/lymphadenopathy-associated virus in vitro.	False
+C08	3299089	True	1987	The efficacy of azidothymidine (AZT) in the treatment of patients with AIDS and AIDS-related complex. A double-blind, placebo-controlled trial.	False
+C08	7935654	True	1994	Reduction of maternal-infant transmission of human immunodeficiency virus type 1 with zidovudine treatment. Pediatric AIDS Clinical Trials Group Protocol 076 Study Group.	True
+C09	23645104	True	2013	A drug from poison: how the therapeutic effect of arsenic trioxide on acute promyelocytic leukemia was discovered.	True
+C09	9129042	True	1997	Use of arsenic trioxide (As2O3) in the treatment of acute promyelocytic leukemia (APL): II. Clinical efficacy and pharmacokinetics in relapsed patients.	True
+C09	9801394	True	1998	Complete remission after treatment of acute promyelocytic leukemia with arsenic trioxide.	True
+C09	23841729	True	2013	Retinoic acid and arsenic trioxide for acute promyelocytic leukemia.	True
+C09	20378816	True	2010	Arsenic trioxide controls the fate of the PML-RARalpha oncoprotein by directly binding PML.	True
+C10	6930676	True	1980	Induction of differentiation of the human promyelocytic leukemia cell line (HL-60) by retinoic acid.	False
+C10	3165295	True	1988	Use of all-trans retinoic acid in the treatment of acute promyelocytic leukemia.	False
+C10	18299451	True	2008	Acute promyelocytic leukemia: from highly fatal to highly curable.	False
+C11	6199670	True	1984	Augmentation of fetal-hemoglobin production in anemic monkeys by hydroxyurea.	True
+C11	6205021	True	1984	Hydroxyurea enhances fetal hemoglobin production in sickle cell anemia.	True
+C11	7715639	True	1995	Effect of hydroxyurea on the frequency of painful crises in sickle cell anemia. Investigators of the Multicenter Study of Hydroxyurea in Sickle Cell Anemia.	True
+C12	20219092	True	2010	The development of drugs for treatment of sleeping sickness: a historical review.	False
+C12	6775372	True	1980	Polyamine metabolism: a potential therapeutic target in trypanosomes.	False
+C12	3938090	True	1985	Treatment of gambiense sleeping sickness in the Sudan with oral DFMO (DL-alpha-difluoromethylornithine), an inhibitor of ornithine decarboxylase; first field trial.	False
+C12	19559476	True	2009	Nifurtimox-eflornithine combination therapy for second-stage African Trypanosoma brucei gambiense trypanosomiasis: a multicentre, randomised, phase III, non-inferiority trial.	True
+C13	16730362	True	2006	Development of miltefosine as an oral treatment for leishmaniasis.	True
+C13	3606662	True	1987	The activity of alkyl phosphorylcholines and related derivatives against Leishmania donovani.	False
+C13	10588964	True	1999	Miltefosine, an oral agent, for the treatment of Indian visceral leishmaniasis.	True
+C13	12456849	True	2002	Oral miltefosine for Indian visceral leishmaniasis.	True
+C13	22833634	True	2012	Miltefosine: a review of its pharmacology and therapeutic efficacy in the treatment of leishmaniasis.	True
+C14	33590450	True	2021	Lonafarnib: First Approval.	True
+C14	12714972	True	2003	Recurrent de novo point mutations in lamin A cause Hutchinson-Gilford progeria syndrome.	False
+C14	16129833	True	2005	Inhibiting farnesylation of progerin prevents the characteristic nuclear blebbing of Hutchinson-Gilford progeria syndrome.	False
+C14	23012407	True	2012	Clinical trial of a farnesyltransferase inhibitor in children with Hutchinson-Gilford progeria syndrome.	False
+C14	29710166	True	2018	Association of Lonafarnib Treatment vs No Treatment With Mortality Rate in Patients With Hutchinson-Gilford Progeria Syndrome.	True
+C15	9728330	True	1998	From toxicological problem to therapeutic use: the discovery of the mode of action of 2-(2-nitro-4-trifluoromethylbenzoyl)-1,3-cyclohexanedione (NTBC), its toxicology and development as a drug.	False
+C15	1383656	True	1992	Treatment of hereditary tyrosinaemia type I by inhibition of 4-hydroxyphenylpyruvate dioxygenase.	False
+C15	32822600	True	2020	Efficacy and safety of once-daily nitisinone for patients with alkaptonuria (SONIA 2): an international, multicentre, open-label, randomised controlled trial.	True
+C16	3264071	True	1988	Aminosugar derivatives as potential anti-human immunodeficiency virus agents.	False
+C16	7905523	True	1994	The safety and efficacy of combination N-butyl-deoxynojirimycin (SC-48334) and zidovudine in patients with HIV-1 infection and 200-500 CD4 cells/mm3.	False
+C16	8132559	True	1994	N-butyldeoxynojirimycin is a novel inhibitor of glycolipid biosynthesis.	False
+C16	10801168	True	2000	Novel oral treatment of Gaucher's disease with N-butyldeoxynojirimycin (OGT 918) to decrease substrate biosynthesis.	False
+C17	1102508	True	1975	Rapamycin (AY-22,989), a new antifungal antibiotic. I. Taxonomy of the producing streptomycete and isolation of the active principle.	False
+C17	10823953	True	2000	Mutations in the tuberous sclerosis complex gene TSC2 are a cause of sporadic pulmonary lymphangioleiomyomatosis.	False
+C17	18184959	True	2008	Sirolimus for angiomyolipoma in tuberous sclerosis complex or lymphangioleiomyomatosis.	True
+C17	21410393	True	2011	Efficacy and safety of sirolimus in lymphangioleiomyomatosis.	True
+C18	16453317	True	2006	Rapamycin causes regression of astrocytomas in tuberous sclerosis complex.	False
+C18	21047224	True	2010	Everolimus for subependymal giant-cell astrocytomas in tuberous sclerosis.	True
+C18	23158522	True	2013	Efficacy and safety of everolimus for subependymal giant cell astrocytomas associated with tuberous sclerosis complex (EXIST-1): a multicentre, randomised, placebo-controlled phase 3 trial.	True
+C19	18559524	True	2008	BIBF 1120: triple angiokinase inhibitor with sustained receptor blockade and good antitumor efficacy.	False
+C19	17301095	True	2007	Inhibition of PDGF, VEGF and FGF signalling attenuates fibrosis.	False
+C19	21992121	True	2011	Efficacy of a tyrosine kinase inhibitor in idiopathic pulmonary fibrosis.	False
+C19	24836310	True	2014	Efficacy and safety of nintedanib in idiopathic pulmonary fibrosis.	True
+C20	28615223	True	2017	Daratumumab yields rapid and deep hematologic responses in patients with heavily pretreated AL amyloidosis.	True
+C20	34192431	True	2021	Daratumumab-Based Treatment for Immunoglobulin Light-Chain Amyloidosis.	True
+C21	10893291	True	2000	Activity of thalidomide in AIDS-related Kaposi's sarcoma.	False
+C21	27863194	True	2016	Pomalidomide for Symptomatic Kaposi's Sarcoma in People With and Without HIV Infection: A Phase I/II Study.	True
+C21	34862247	True	2022	Safety, Activity, and Long-term Outcomes of Pomalidomide in the Treatment of Kaposi Sarcoma among Individuals with or without HIV Infection.	True
+C22	24711661	True	2014	Activity of therapeutic JAK 1/2 blockade in graft-versus-host disease.	False
+C22	26228813	True	2015	Ruxolitinib in corticosteroid-refractory graft-versus-host disease after allogeneic stem cell transplantation: a multicenter survey.	True
+C22	32160294	True	2020	Ruxolitinib for the treatment of steroid-refractory acute GVHD (REACH1): a multicenter, open-label phase 2 trial.	True
+C22	32320566	True	2020	Ruxolitinib for Glucocorticoid-Refractory Acute Graft-versus-Host Disease.	True
+C23	15936441	True	2005	Systemic bevacizumab (Avastin) therapy for neovascular age-related macular degeneration twelve-week results of an uncontrolled open-label clinical study.	True
+C23	16156152	True	2005	Optical coherence tomography findings after an intravitreal injection of bevacizumab (avastin) for neovascular age-related macular degeneration.	True
+C23	21526923	True	2011	Ranibizumab and bevacizumab for neovascular age-related macular degeneration.	True
+C23	23870813	True	2013	Alternative treatments to inhibit VEGF in age-related choroidal neovascularisation: 2-year findings of the IVAN randomised controlled trial.	False
+C24	9244237	True	1997	Paclitaxel inhibits arterial smooth muscle cell proliferation and migration in vitro and in vivo using local drug delivery.	True
+C24	14724301	True	2004	A polymer-based, paclitaxel-eluting stent in patients with coronary artery disease.	True
+C25	14799481	True	1951	Therapeutic suppression of tissue reactivity. II. Effect of aminopterin in rheumatoid arthritis and psoriasis.	False
+C25	29848356	True	2018	Methotrexate: who would have predicted its importance in rheumatoid arthritis?	True
+C25	3883172	True	1985	Efficacy of low-dose methotrexate in rheumatoid arthritis.	True
+C25	23874006	True	2013	Methotrexate in rheumatoid arthritis: a quarter century of development.	True
+C26	11257159	True	2001	Sustained improvement in rheumatoid arthritis following a protocol designed to deplete B lymphocytes.	False
+C26	15201414	True	2004	Efficacy of B-cell-targeted therapy with rituximab in patients with rheumatoid arthritis.	True
+C26	16947627	True	2006	Rituximab for rheumatoid arthritis refractory to anti-tumor necrosis factor therapy: Results of a multicenter, randomized, double-blind, placebo-controlled, phase III trial evaluating primary efficacy and safety at twenty-four weeks.	True
+C27	14968122	True	2004	Native state stabilization by NSAIDs inhibits transthyretin amyloidogenesis from the most common familial disease variants.	False
+C27	17107884	True	2006	Orally administered diflunisal stabilizes transthyretin against dissociation required for amyloidogenesis.	True
+C27	24368466	True	2013	Repurposing diflunisal for familial amyloid polyneuropathy: a randomized clinical trial.	True
+C27	26734952	True	2016	First European consensus for diagnosis, management, and treatment of transthyretin familial amyloid polyneuropathy.	False
+C28	14874500	True	1951	Treatment of lupus erythematosus with mepacrine.	False
+C28	8803902	True	1996	The history of antimalarials.	False
+C28	1984192	True	1991	A randomized study of the effect of withdrawing hydroxychloroquine sulfate in systemic lupus erythematosus.	True
+C28	32034323	True	2020	Mechanisms of action of hydroxychloroquine and chloroquine: implications for rheumatology.	True
+D01	32032529	True	2020	Baricitinib as potential treatment for 2019-nCoV acute respiratory disease.	True
+D01	32113509	True	2020	COVID-19: combining antiviral and anti-inflammatory treatments.	False
+D01	33306283	True	2021	Baricitinib plus Remdesivir for Hospitalized Adults with Covid-19.	True
+D01	34480861	True	2021	Efficacy and safety of baricitinib for the treatment of hospitalised adults with COVID-19 (COV-BARRIER): a randomised, double-blind, parallel-group, placebo-controlled phase 3 trial.	True
+D02	28745999	True	2017	Trial of Tocilizumab in Giant-Cell Arteritis.	True
+D02	26952547	True	2016	Tocilizumab for induction and maintenance of remission in giant cell arteritis: a phase 2, randomised, double-blind, placebo-controlled trial.	True
+D02	8216422	True	1993	Correlation of interleukin-6 production and disease activity in polymyalgia rheumatica and giant cell arteritis.	False
+D02	21243547	True	2011	Rapid induction of remission in large vessel vasculitis by IL-6 blockade. A case series.	False
+D03	16899778	True	2006	Neonatal-onset multisystem inflammatory disease responsive to interleukin-1beta inhibition.	False
+D03	12815153	True	2003	Interleukin-1-receptor antagonist in the Muckle-Wells syndrome.	False
+D03	11687797	True	2001	Mutation of a new gene encoding a putative pyrin-like protein causes familial cold autoinflammatory syndrome and Muckle-Wells syndrome.	False
+D03	12032915	True	2002	Chronic infantile neurological cutaneous and articular syndrome is caused by mutations in CIAS1, a gene highly expressed in polymorphonuclear cells and chondrocytes.	False
+D04	23688323	True	2013	Dupilumab in persistent asthma with elevated eosinophil levels.	True
+D04	29782217	True	2018	Dupilumab Efficacy and Safety in Moderate-to-Severe Uncontrolled Asthma.	True
+D04	29782224	True	2018	Efficacy and Safety of Dupilumab in Glucocorticoid-Dependent Severe Asthma.	True
+D04	25006719	True	2014	Dupilumab treatment in adults with moderate-to-severe atopic dermatitis.	True
+D05	23432142	True	2013	Omalizumab for the treatment of chronic idiopathic or spontaneous urticaria.	True
+D05	17718108	True	2007	Effect of omalizumab on patients with chronic urticaria.	True
+D05	18774392	True	2008	Treatment of chronic autoimmune urticaria with omalizumab.	True
+D05	23810097	True	2013	Omalizumab in patients with symptomatic chronic idiopathic/spontaneous urticaria despite standard combination therapy.	True
+D06	28514601	True	2017	Mepolizumab or Placebo for Eosinophilic Granulomatosis with Polyangiitis.	True
+D06	20513524	True	2010	Mepolizumab as a steroid-sparing treatment option in patients with Churg-Strauss syndrome.	True
+D06	21893636	True	2011	Targeting interleukin-5 in refractory and relapsing Churg-Strauss syndrome.	False
+D06	11191542	True	2000	Effects of an interleukin-5 blocking monoclonal antibody on eosinophils, airway hyper-responsiveness, and the late asthmatic response.	False
+D06	17872493	True	2007	A study to evaluate safety and efficacy of mepolizumab in patients with moderate persistent asthma.	True
+D07	32483554	True	2020	Remdesivir: A Review of Its Discovery and Development Leading to Emergency Use Authorization for Treatment of COVID-19.	True
+D07	22446091	True	2012	Synthesis and antiviral activity of a series of 1'-substituted 4-aza-7,9-dideazaadenosine C-nucleosides.	False
+D07	28659436	True	2017	Broad-spectrum antiviral GS-5734 inhibits both epidemic and zoonotic coronaviruses.	False
+D07	31774950	True	2019	A Randomized, Controlled Trial of Ebola Virus Disease Therapeutics.	False
+D07	32445440	True	2020	Remdesivir for the Treatment of Covid-19 - Final Report.	True
+D07	35512728	True	2022	Remdesivir and three other drugs for hospitalised patients with COVID-19: final results of the WHO Solidarity randomised trial and updated meta-analyses.	True
+D07	34032279	True	2022	Japan's Special Approval for Emergency System During the COVID-19 Pandemic.	False
+D08	32678530	True	2021	Dexamethasone in Hospitalized Patients with Covid-19.	True
+D09	21321478	True	2011	Ivermectin, 'wonder drug' from Japan: the human use perspective.	True
+D09	6123884	True	1982	Efficacy and tolerance of ivermectin in human onchocerciasis.	True
+D09	27243156	True	2016	Ivermectin: A Reflection on Simplicity (Nobel Lecture).	True
+D10	13430770	True	1957	A new series of phenazines (rimino-compounds) with high antituberculosis activity.	False
+D10	22020137	True	2012	Clofazimine: current status and future prospects.	True
+D10	20442432	True	2010	Short, highly effective, and inexpensive standardized treatment of multidrug-resistant tuberculosis.	False
+D10	30865791	True	2019	A Trial of a Shorter Regimen for Rifampin-Resistant Tuberculosis.	False
+D11	21864166	True	2011	Azithromycin for prevention of exacerbations of COPD.	True
+D11	18723437	True	2008	Long-term erythromycin therapy is associated with decreased chronic obstructive pulmonary disease exacerbations.	False
+D11	9620913	True	1998	Improvement of survival in patients with diffuse panbronchiolitis treated with low-dose erythromycin.	False
+D11	14519709	True	2003	Azithromycin in patients with cystic fibrosis chronically infected with Pseudomonas aeruginosa: a randomized controlled trial.	True
+D12	11172831	True	2001	Use of an aromatase inhibitor for induction of ovulation in patients with an inadequate response to clomiphene citrate.	False
+D12	25006718	True	2014	Letrozole versus clomiphene for infertility in the polycystic ovary syndrome.	True
+D12	30052961	True	2018	Recommendations from the international evidence-based guideline for the assessment and management of polycystic ovary syndrome.	False
+D12	37580314	True	2023	Recommendations From the 2023 International Evidence-based Guideline for the Assessment and Management of Polycystic Ovary Syndrome.	False
+D13	27192671	True	2016	Danazol Treatment for Telomere Diseases.	True
+D13	19561322	True	2009	Sex hormones, acting on the TERT gene, increase telomerase activity in human primary hematopoietic cells.	False
+D13	41953763	True	2026	Efficacy and safety of danazol for pulmonary fibrosis or bone-marrow failure associated with telomere-related gene mutation.	True
+D13	41115243	True	2026	Danazol treatment for telomere biology disorders: long-term results of a phase 1/2 study.	True
+D14	19578116	True	2009	Identification and characterization of ambroxol as an enzyme enhancement agent for Gaucher disease.	True
+D14	19846850	True	2009	Multicenter analysis of glucocerebrosidase mutations in Parkinson's disease.	False
+D14	31930374	True	2020	Ambroxol for the Treatment of Patients With Parkinson Disease With and Without Glucocerebrosidase Gene Mutations: A Nonrandomized, Noncontrolled Trial.	True
+D14	40587145	True	2025	Ambroxol as a Treatment for Parkinson Disease Dementia: A Randomized Clinical Trial.	True
+D14	27859541	True	2016	Ambroxol effects in glucocerebrosidase and α-synuclein transgenic mice.	True
+D15	25383758	True	2015	Terazosin activates Pgk1 and Hsp90 to promote stress resistance.	True
+D15	31524631	True	2019	Enhancing glycolysis attenuates Parkinson's disease progression in models and clinical databases.	False
+D15	33523098	True	2021	Association of Glycolysis-Enhancing α-1 Blockers With Risk of Developing Parkinson Disease.	False
+D15	34894470	True	2022	A pilot to assess target engagement of terazosin in Parkinson's disease.	True
+D15	36054705	True	2022	Use of Glycolysis-Enhancing Drugs and Risk of Parkinson's Disease.	False
+D16	35572351	True	2021	Endophenotype-based in silico network medicine discovery combined with insurance record data mining identifies sildenafil as a candidate drug for Alzheimer's disease.	True
+D16	36330433	True	2022	No association between initiation of phosphodiesterase-5 inhibitors and risk of incident Alzheimer's disease and related dementia: results from the Drug Repurposing for Effective Alzheimer's Medicines study.	False
+D16	38324745	True	2024	Phosphodiesterase Type 5 Inhibitors in Men With Erectile Dysfunction and the Risk of Alzheimer Disease: A Cohort Study.	False
+D16	37217663	True	2023	Comparator choices in pharmacoepidemiology studies of Alzheimer's disease.	False
+D16	16883306	True	2006	Sildenafil: from angina to erectile dysfunction to pulmonary hypertension and beyond.	True
+D17	38598572	True	2024	Trial of Lixisenatide in Early Parkinson's Disease.	True
+D17	39919773	True	2025	Exenatide once a week versus placebo as a potential disease-modifying treatment for people with Parkinson's disease in the UK: a phase 3, multicentre, double-blind, parallel-group, randomised, placebo-controlled trial.	False
+D17	33011770	True	2020	Diabetes medications and risk of Parkinson's disease: a cohort study of patients with diabetes.	False
+D17	26141845	True	2015	Neuroprotective effects of lixisenatide and liraglutide in the 1-methyl-4-phenyl-1,2,3,6-tetrahydropyridine mouse model of Parkinson's disease.	True
+D18	42156546	True	2026	A multi-agent system for automating scientific discovery.	False
+D18	25414122	True	2014	Ripasudil: first global approval.	True
+D19	21849665	True	2011	Discovery and preclinical validation of drug indications using compendia of public gene expression data.	False
+D19	28100397	True	2017	Replication Study: Discovery and preclinical validation of drug indications using compendia of public gene expression data.	False
+D19	25939392	True	2015	Registered report: Discovery and preclinical validation of drug indications using compendia of public gene expression data.	False
+D19	21849664	True	2011	Computational repositioning of the anticonvulsant topiramate for inflammatory bowel disease.	False
+D20	31408438	True	2019	Identifying and targeting pathogenic PI3K/AKT/mTOR signaling in IL-6-blockade-refractory idiopathic multicentric Castleman disease.	False
+D20	42964130	True	2026	Add-on sirolimus in refractory iMCD-TAFRO: a TAFRO-enriched 8-patient case series with paired single-cell profiling.	True
+D20	30181172	True	2018	International, evidence-based consensus treatment guidelines for idiopathic multicentric Castleman disease.	False
+E01	32150618	True	2020	In Vitro Antiviral Activity and Projection of Optimized Dosing Design of Hydroxychloroquine for the Treatment of Severe Acute Respiratory Syndrome Coronavirus 2 (SARS-CoV-2).	True
+E01	32194981	True	2020	Hydroxychloroquine, a less toxic derivative of chloroquine, is effective in inhibiting SARS-CoV-2 infection in vitro.	True
+E01	32205204	True	2020	RETRACTED: Hydroxychloroquine and azithromycin as a treatment of COVID-19: results of an open-label non-randomized clinical trial.	True
+E01	39730229	True	2025	"Retraction notice to ""Hydroxychloroquine and azithromycin as a treatment of COVID-19: results of an open-label non-randomized clinical trial"" [International Journal of Antimicrobial Agents 56 (2020), 105949]."	True
+E01	33031652	True	2020	Effect of Hydroxychloroquine in Hospitalized Patients with Covid-19.	True
+E02	32251768	True	2020	The FDA-approved drug ivermectin inhibits the replication of SARS-CoV-2 in vitro.	True
+E02	32378737	True	2020	The Approved Dose of Ivermectin Alone is not the Ideal Dose for the Treatment of COVID-19.	True
+E02	35353979	True	2022	Effect of Early Treatment with Ivermectin among Patients with Covid-19.	True
+E02	36269852	True	2022	Effect of Ivermectin vs Placebo on Time to Sustained Recovery in Outpatients With Mild to Moderate COVID-19: A Randomized Clinical Trial.	True
+E02	36807465	True	2023	Effect of Higher-Dose Ivermectin for 6 Days vs Placebo on Time to Sustained Recovery in Outpatients With COVID-19: A Randomized Clinical Trial.	True
+E02	38431155	True	2024	Ivermectin for COVID-19 in adults in the community (PRINCIPLE): An open, randomised, controlled, adaptive platform trial of short- and longer-term outcomes.	True
+E02	36070710	True	2022	Randomized Trial of Metformin, Ivermectin, and Fluvoxamine for Covid-19.	True
+E02	35071686	True	2022	Ivermectin for COVID-19: Addressing Potential Bias and Medical Fraud.	True
+E02	34341573	True	2021	Flawed ivermectin preprint highlights challenges of COVID drug studies.	True
+E03	30728287	True	2019	Modulation of the sigma-1 receptor-IRE1 pathway is beneficial in preclinical models of inflammation and sepsis.	False
+E03	33180097	True	2020	Fluvoxamine vs Placebo and Clinical Deterioration in Outpatients With Symptomatic COVID-19: A Randomized Clinical Trial.	True
+E03	34717820	True	2022	Effect of early treatment with fluvoxamine on risk of emergency care and hospitalisation among patients with COVID-19: the TOGETHER randomised, platform clinical trial.	True
+E03	36633838	True	2023	Effect of Fluvoxamine vs Placebo on Time to Sustained Recovery in Outpatients With Mild to Moderate COVID-19: A Randomized Clinical Trial.	True
+E03	37976072	True	2023	Higher-Dose Fluvoxamine and Time to Sustained Recovery in Outpatients With COVID-19: The ACTIV-6 Randomized Clinical Trial.	True
+E03	37622035	True	2023	The STOP COVID 2 Study: Fluvoxamine vs Placebo for Outpatients With Symptomatic COVID-19, a Fully Remote Randomized Controlled Trial.	True
+E03	36070710	True	2022	Randomized Trial of Metformin, Ivermectin, and Fluvoxamine for Covid-19.	True
+E04	15849206	True	2005	Metformin and reduced risk of cancer in diabetic patients.	True
+E04	23173135	True	2012	Metformin and the risk of cancer: time-related biases in observational studies.	True
+E04	35608580	True	2022	Effect of Metformin vs Placebo on Invasive Disease-Free Survival in Patients With Breast Cancer: The MA.32 Randomized Clinical Trial.	True
+E05	16601194	True	2006	Losartan, an AT1 antagonist, prevents aortic aneurysm in a mouse model of Marfan syndrome.	True
+E05	25405392	True	2014	Atenolol versus losartan in children and young adults with Marfan's syndrome.	True
+E05	36049495	True	2022	Angiotensin receptor blockers and β blockers in Marfan syndrome: an individual patient data meta-analysis of randomised trials.	False
+E05	36322642	True	2022	2022 ACC/AHA Guideline for the Diagnosis and Management of Aortic Disease: A Report of the American Heart Association/American College of Cardiology Joint Committee on Clinical Practice Guidelines.	False
+E06	18492290	True	2008	Glucagon-like peptide 1 receptor stimulation reverses key deficits in distinct rodent models of Parkinson's disease.	False
+E06	23728174	True	2013	Exenatide and the treatment of patients with Parkinson's disease.	True
+E06	28781108	True	2017	Exenatide once weekly versus placebo in Parkinson's disease: a randomised, double-blind, placebo-controlled trial.	True
+E06	39919773	True	2025	Exenatide once a week versus placebo as a potential disease-modifying treatment for people with Parkinson's disease in the UK: a phase 3, multicentre, double-blind, parallel-group, randomised, placebo-controlled trial.	True
+E07	35229024	True	2022	Treatment with glucagon-like peptide-1 receptor agonists and incidence of dementia: Data from pooled double-blind randomized controlled trials and nationwide disease and prescription registers.	False
+E07	39445596	True	2024	Associations of semaglutide with first-time diagnosis of Alzheimer's disease in patients with type 2 diabetes: Target trial emulation using nationwide real-world data in the US.	True
+E07	39780249	True	2025	evoke and evoke+: design of two large-scale, double-blind, placebo-controlled, phase 3 studies evaluating efficacy, safety, and tolerability of semaglutide in early-stage symptomatic Alzheimer's disease.	True
+E07	41865758	True	2026	Efficacy and safety of oral semaglutide 14 mg (flexible dose) in early-stage symptomatic Alzheimer's disease (evoke and evoke+): two phase 3, randomised, placebo-controlled trials.	True
+E07	42785112	True	2026	Evoke (+) trials of semaglutide for early alzheimer's disease: Innovations, lessons, and implications.	True
+E08	28855077	True	2017	Effect of interleukin-1β inhibition with canakinumab on incident lung cancer in patients with atherosclerosis: exploratory results from a randomised, double-blind, placebo-controlled trial.	True
+E08	38039427	True	2024	Canakinumab Versus Placebo in Combination With First-Line Pembrolizumab Plus Chemotherapy for Advanced Non-Small-Cell Lung Cancer: Results From the CANOPY-1 Trial.	True
+E08	38354535	True	2024	Canakinumab in combination with docetaxel compared with docetaxel alone for the treatment of advanced non-small cell lung cancer following platinum-based doublet chemotherapy and immunotherapy (CANOPY-2): A multicenter, randomized, double-blind, phase 3 trial.	True
+E08	37788412	True	2024	Canakinumab as Adjuvant Therapy in Patients With Completely Resected Non-Small-Cell Lung Cancer: Results From the CANOPY-A Double-Blind, Randomized Clinical Trial.	True
+E09	32877582	True	2020	Trial of Sodium Phenylbutyrate-Taurursodiol for Amyotrophic Lateral Sclerosis.	True
+E09	35577511	True	2022	Effect of sodium phenylbutyrate/taurursodiol on tracheostomy/ventilation-free survival and hospitalisation in amyotrophic lateral sclerosis: long-term results from the CENTAUR trial.	True
+E10	24251381	True	2014	Targeting chelatable iron as a therapeutic modality in Parkinson's disease.	False
+E10	36449420	True	2022	Trial of Deferiprone in Parkinson's Disease.	True
+E11	24655729	True	2014	Effect of high-dose simvastatin on brain atrophy and disability in secondary progressive multiple sclerosis (MS-STAT): a randomised, placebo-controlled, phase 2 trial.	True
+E11	41045938	True	2025	Effect of repurposed simvastatin on disability progression in secondary progressive multiple sclerosis (MS-STAT2): a phase 3, randomised, double-blind, placebo-controlled trial.	True
+E11	42370465	True	2026	Evaluating the effectiveness of simvastatin in slowing the progression of disability in secondary progressive multiple sclerosis: a synopsis of MS-STAT2, a multicentre, randomised controlled, double-blind, phase 3 clinical trial.	True
+E12	11462798	True	2001	Antihistamine agent Dimebon as a novel neuroprotector and a cognition enhancer.	False
+E12	18640457	True	2008	Effect of dimebon on cognition, activities of daily living, behaviour, and global function in patients with mild-to-moderate Alzheimer's disease: a randomised, double-blind, placebo-controlled study.	False
+E12	21031168	True	2010	The rise and fall of Dimebon.	False
+E12	22778847	True	2010	ACS chemical neuroscience molecule spotlight on dimebon.	False
+E12	25897825	True	2015	Latrepirdine for Alzheimer's disease.	True
+E13	21849664	True	2011	Computational repositioning of the anticonvulsant topiramate for inflammatory bowel disease.	True
+E13	24504592	True	2014	Topiramate use does not reduce flares of inflammatory bowel disease.	True
+E14	10874062	True	2000	The effect of celecoxib, a cyclooxygenase-2 inhibitor, in familial adenomatous polyposis.	True
+E15	10732660	True	2000	The alpha1-adrenergic antagonist prazosin ameliorates combat trauma nightmares in veterans with posttraumatic stress disorder: a report of 4 cases.	True
+E15	12562588	True	2003	Reduction of nightmares and other PTSD symptoms in combat veterans by prazosin: a placebo-controlled study.	True
+E15	17069768	True	2007	A parallel group placebo controlled study of prazosin for trauma nightmares and sleep disturbance in combat veterans with post-traumatic stress disorder.	True
+E15	23846759	True	2013	A trial of prazosin for combat trauma PTSD with nightmares in active-duty soldiers returned from Iraq and Afghanistan.	True
+E15	29414272	True	2018	Trial of Prazosin for Post-Traumatic Stress Disorder in Military Veterans.	True
+E15	29852917	True	2018	Position Paper for the Treatment of Nightmare Disorder in Adults: An American Academy of Sleep Medicine Position Paper.	False
+E15	39828080	True	2025	Factors impacting prazosin efficacy for nightmares and insomnia in PTSD patients - a systematic review and meta-regression analysis.	True

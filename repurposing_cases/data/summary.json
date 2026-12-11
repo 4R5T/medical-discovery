@@ -1,0 +1,124 @@
+{
+ "n_cases": 118,
+ "n_success_set": 103,
+ "n_failure_set": 15,
+ "evidence_success_set": {
+  "A1": 90,
+  "C": 6,
+  "B": 4,
+  "D": 2,
+  "A2": 1
+ },
+ "evidence_failure_set": {
+  "N": 14,
+  "D": 1
+ },
+ "route_primary_success": {
+  "MECHANISM": 45,
+  "CLINICAL_OBSERVATION": 18,
+  "ANIMAL_MODEL": 14,
+  "SIDE_EFFECT": 6,
+  "TRIAL_SECONDARY_SIGNAL": 5,
+  "COMPUTATIONAL": 4,
+  "CLASS_EXTRAPOLATION": 3,
+  "SCREENING": 3,
+  "GENETICS": 2,
+  "BIOMARKER": 2,
+  "TRADITIONAL": 1
+ },
+ "route_primary_success_A_B": {
+  "MECHANISM": 42,
+  "CLINICAL_OBSERVATION": 18,
+  "ANIMAL_MODEL": 13,
+  "SIDE_EFFECT": 6,
+  "TRIAL_SECONDARY_SIGNAL": 5,
+  "CLASS_EXTRAPOLATION": 3,
+  "GENETICS": 2,
+  "BIOMARKER": 2,
+  "SCREENING": 2,
+  "TRADITIONAL": 1,
+  "COMPUTATIONAL": 1
+ },
+ "route_any_success": {
+  "MECHANISM": 75,
+  "CLINICAL_OBSERVATION": 35,
+  "ANIMAL_MODEL": 25,
+  "CLASS_EXTRAPOLATION": 16,
+  "SIDE_EFFECT": 11,
+  "GENETICS": 9,
+  "TRIAL_SECONDARY_SIGNAL": 6,
+  "SCREENING": 6,
+  "COMPUTATIONAL": 5,
+  "EPIDEMIOLOGY": 4,
+  "BIOMARKER": 4,
+  "TRADITIONAL": 2
+ },
+ "info_type_success": {
+  "known_biology": 52,
+  "human_phenotype": 29,
+  "experiment": 17,
+  "computational": 4,
+  "traditional": 1
+ },
+ "info_type_success_A_B": {
+  "known_biology": 49,
+  "human_phenotype": 29,
+  "experiment": 15,
+  "traditional": 1,
+  "computational": 1
+ },
+ "route_primary_failure": {
+  "ANIMAL_MODEL": 5,
+  "MECHANISM": 5,
+  "TRIAL_SECONDARY_SIGNAL": 2,
+  "EPIDEMIOLOGY": 1,
+  "COMPUTATIONAL": 1,
+  "CLINICAL_OBSERVATION": 1
+ },
+ "failure_mode": {
+  "early_small_or_surrogate": 8,
+  "model_not_translated": 3,
+  "exploratory_signal_not_replicated": 2,
+  "exposure_not_achievable": 1,
+  "observational_bias": 1
+ },
+ "moa_link_success_A_B": {
+  "SAME_TARGET_OTHER_PHYSIOLOGY": 46,
+  "UNCLEAR": 18,
+  "SHARED_PATHWAY": 16,
+  "OFF_TARGET": 11,
+  "PATHOGEN_SHARED": 4
+ },
+ "repurposing_type_success": {
+  "REPURPOSE": 37,
+  "REFORM+REPURPOSE": 25,
+  "EXPAND": 22,
+  "RESCUE": 13,
+  "EXPAND+REFORM": 4,
+  "REFORM+RESCUE": 1,
+  "REPURPOSE+RESCUE": 1
+ },
+ "drug_type": {
+  "small molecule": 95,
+  "monoclonal antibody": 10,
+  "peptide": 6,
+  "combination": 2,
+  "nucleoside analogue": 2,
+  "toxin": 1,
+  "other": 1,
+  "protein": 1
+ },
+ "years_to_new_use_median_A1": 10.5,
+ "years_to_new_use_iqr_A1": [
+  6.0,
+  22.75
+ ],
+ "years_to_new_use_n_A1": 82,
+ "new_year_from_2024_success": [
+  "B18",
+  "C23",
+  "D17",
+  "D18"
+ ],
+ "validation_problems": []
+}
